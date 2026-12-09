@@ -58,6 +58,14 @@
   .tips li{margin-bottom:5px}
   .tips a{color:var(--accent)}
   .quick{flex:none!important;padding:8px 10px;font-size:13px}
+  .info{background:none;color:var(--accent);padding:0 6px;font-size:20px;vertical-align:middle;text-transform:none}
+  dialog{border:0;border-radius:14px;padding:16px;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  dialog h3{margin:0 0 8px}
+  dialog table td,dialog table th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+  dialog table td:last-child{text-align:left;font-weight:400}
+  dialog tr.hl td{background:#f6ead7;font-weight:600}
+  .range{font-size:28px;font-weight:700;color:var(--accent);margin:4px 0}
 </style>
 </head>
 <body>
@@ -124,6 +132,13 @@
   </div>
 
   <div class="card">
+    <h2>Rijstijd bulk <button type="button" class="info" id="info-btn" aria-label="Toon de temperatuurtabel">ⓘ</button></h2>
+    <div class="range" id="bulk-range">–</div>
+    <div id="bulk-note" class="hint" style="margin:0"></div>
+    <div class="hint">Indicatie op basis van online tabellen, tot het deeg 50 tot 75 % is gegroeid. Kijk naar het deeg, niet alleen naar de klok. Tik op ⓘ voor de tabel.</div>
+  </div>
+
+  <div class="card">
     <h2>Opslaan in logboek</h2>
     <label for="name">Naam van de bak</label>
     <input id="name" type="text" placeholder="bijv. Volkoren landbrood">
@@ -132,6 +147,46 @@
     <input id="photo-new" type="file" accept="image/*">
     <div style="height:10px"></div>
     <button class="block" id="save">Opslaan in logboek</button>
+  </div>
+</section>
+
+<!-- ============ STARTER ============ -->
+<section id="view-starter" class="hide">
+  <div class="card">
+    <h2>Starter voeden</h2>
+    <label for="s_amount">Hoeveel starter wil je na het voeden (g)?</label>
+    <input id="s_amount" type="number" inputmode="decimal" value="100">
+    <button type="button" class="secondary quick" id="s_from_recipe" style="margin-top:8px">Neem de starter uit het recept over</button>
+    <div style="height:12px"></div>
+    <label for="s_temp">Temperatuur tijdens het rijzen van de starter (°C)</label>
+    <input id="s_temp" type="number" inputmode="decimal" value="24">
+    <div class="chips" data-chips="s_temp">
+      <button type="button" class="chip" data-v="20">20°</button><button type="button" class="chip" data-v="22">22°</button>
+      <button type="button" class="chip" data-v="24">24°</button><button type="button" class="chip" data-v="26">26°</button>
+      <button type="button" class="chip" data-v="28">28°</button>
+    </div>
+    <div style="height:12px"></div>
+    <label for="s_hours">Na hoeveel uur wil je de starter gebruiken?</label>
+    <input id="s_hours" type="number" inputmode="decimal" value="8">
+    <div class="chips" data-chips="s_hours">
+      <button type="button" class="chip" data-v="4">4 u</button><button type="button" class="chip" data-v="6">6 u</button>
+      <button type="button" class="chip" data-v="8">8 u</button><button type="button" class="chip" data-v="12">12 u</button>
+      <button type="button" class="chip" data-v="16">16 u</button><button type="button" class="chip" data-v="24">24 u</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Zo voed je hem</h2>
+    <div id="s_warn" class="warn hide"></div>
+    <div class="hint" style="margin:0">Voedingsverhouding (starter : meel : water)</div>
+    <div class="range" id="s_ratio">–</div>
+    <table id="s_result"></table>
+    <div class="hint" id="s_peak"></div>
+    <ul class="tips">
+      <li>Weeg de oude starter af, voeg meel en water toe, roer goed en laat afgedekt staan op de gekozen temperatuur.</li>
+      <li>De piek is het moment dat de starter het hoogst staat, met een koepel die net begint in te zakken. Kijk daarop in plaats van alleen op de klok: de sterkte van je starter en het soort meel veranderen de tijd.</li>
+      <li>Gebruik de starter op of vlak voor zijn piek voor het beste resultaat.</li>
+      <li>Een grotere voedingsverhouding (meer meel en water per deel oude starter) duurt langer, en warmer is sneller. Dat is hoe de tijd hier wordt bepaald; de tijden komen uit online tabellen en zijn schattingen.</li>
+    </ul>
   </div>
 </section>
 
@@ -144,8 +199,21 @@
 
 <nav>
   <button id="tab-calc" class="on">🧮 Rekenen</button>
+  <button id="tab-starter">🥣 Starter</button>
   <button id="tab-log">📖 Logboek</button>
 </nav>
+
+<dialog id="bulk-dialog">
+  <h3>Rijstijd bulk bij deegtemperatuur</h3>
+  <table id="bulk-table"></table>
+  <p class="hint">Gemiddelde van drie online tabellen voor wit meel, 20 % starter, rijs tot 50 tot 75 % groei:
+    <a href="https://dough-lab.com/resources/charts" target="_blank" rel="noopener">Dough Lab</a>,
+    <a href="https://www.fermentcalculator.com/sourdough/sourdough-charts" target="_blank" rel="noopener">Ferment Calculator</a> en
+    <a href="https://sourdougharchive.com/sourdough-bulk-fermentation-chart/" target="_blank" rel="noopener">Sourdough Archive</a>.
+    De bronnen wijken een paar tienden uur tot een uur van elkaar af. Dit is nog niet de tabel uit je eigen PDF.</p>
+  <p class="hint">In de app wordt de tijd aangepast voor jouw percentage starter (meer starter is sneller) en volkoren (sneller, ongeveer 25 % bij 100 % volkoren). De deegtemperatuur voor de tabel is het gemiddelde tijdens de rijs: het deeg zakt langzaam naar de keukentemperatuur (een bron noemt een derde van het verschil, gebruikt in deze app).</p>
+  <button type="button" class="block" id="bulk-close">Sluiten</button>
+</dialog>
 
 <input id="photo-edit" type="file" accept="image/*" class="hide">
 
@@ -235,6 +303,8 @@ function renderResult() {
   w.classList.toggle("hide", r.warnings.length === 0);
   w.innerHTML = r.warnings.join("<br><br>");
   renderTemp(r);
+  renderBulk(readInputs());
+  renderStarter();
   return r;
 }
 
@@ -254,7 +324,82 @@ function renderTemp(r) {
   else note.textContent = "Warm koud kraanwater (rond 10 tot 15 °C) bij met warm water tot je dit bereikt.";
 }
 
-["flour","hyd","starter","wg","salt","shyd","stype","room","ddt","sttemp","mix"].forEach(id =>
+/* ---------- Rijstijd bulk ---------- */
+// Gemiddelde van drie online tabellen (wit meel, 20 % starter, 50-75 % groei). Dit is een indicatie.
+const BULK = [ // deegtemperatuur °C, uren laag, uren hoog
+  [18, 7, 10], [21, 5.5, 8], [24, 4, 6], [27, 3, 4.5], [29, 2.25, 3.5]
+];
+function bulkHours(temp) {
+  const first = BULK[0], last = BULK[BULK.length - 1];
+  if (temp <= first[0]) { const f = Math.pow(2, (first[0] - temp) / 8); return [first[1] * f, first[2] * f]; }
+  if (temp >= last[0])  { const f = Math.pow(2, (last[0] - temp) / 8);  return [last[1] * f,  last[2] * f]; }
+  for (let k = 0; k < BULK.length - 1; k++) {
+    const a = BULK[k], b = BULK[k + 1];
+    if (temp >= a[0] && temp <= b[0]) {
+      const t = (temp - a[0]) / (b[0] - a[0]);
+      return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    }
+  }
+}
+const half = x => Math.round(x * 2) / 2;
+const fmtH = x => String(half(x)).replace(".", ",");
+
+function renderBulk(i) {
+  // Het deeg koelt tijdens de rijs af richting de keukentemperatuur: gemiddeld een derde van het verschil.
+  const avg = i.ddt - Math.max(0, i.ddt - i.room) / 3;
+  let [lo, hi] = bulkHours(avg);
+  const sf = Math.pow(20 / Math.max(i.starter, 1), 0.9);   // meer starter = sneller
+  const wf = 1 - 0.25 * Math.min(i.wg, 100) / 100;          // volkoren = sneller
+  lo *= sf * wf; hi *= sf * wf;
+  document.getElementById("bulk-range").textContent = fmtH(lo) + " tot " + fmtH(hi) + " uur";
+  document.getElementById("bulk-note").textContent =
+    "Bij deeg van ongeveer " + Math.round(avg * 10) / 10 + " °C gemiddeld tijdens de rijs, " + i.starter + " % starter en " + i.wg + " % volkoren.";
+  return { avg, lo, hi };
+}
+
+document.getElementById("bulk-table").innerHTML =
+  "<tr><th>Deegtemp.</th><th>Rijstijd (uur)</th></tr>" +
+  BULK.map(([t, a, b]) => `<tr><td>${t} °C</td><td>${String(a).replace(".", ",")} tot ${String(b).replace(".", ",")}</td></tr>`).join("");
+document.getElementById("info-btn").onclick = () => document.getElementById("bulk-dialog").showModal();
+document.getElementById("bulk-close").onclick = () => document.getElementById("bulk-dialog").close();
+
+/* ---------- Starter voeden ---------- */
+// Piektijd bij 24 °C ≈ 5 u + 1,3 u per extra deel (1:1:1 ≈ 5 u, 1:5:5 ≈ 10 u, 1:10:10 ≈ 17 u);
+// tijd halveert per 8 °C warmer. Schatting op basis van online tabellen.
+function peakHours(R, temp) { return (5 + 1.3 * (R - 1)) * Math.pow(2, (24 - temp) / 8); }
+
+function renderStarter() {
+  const G = n("s_amount"), T = n("s_temp"), H = n("s_hours"), h = n("shyd") / 100;
+  const warn = document.getElementById("s_warn"), ratio = document.getElementById("s_ratio");
+  const res = document.getElementById("s_result"), peak = document.getElementById("s_peak");
+  const msgs = [];
+  const f = Math.pow(2, (24 - T) / 8);
+  let R = 1 + (H / f - 5) / 1.3;
+  ratio.textContent = "–"; res.innerHTML = ""; peak.textContent = "";
+  if (G <= 0 || H <= 0) { warn.classList.add("hide"); return; }
+  if (R < 1) msgs.push("Zo snel is de starter bij " + T + " °C niet klaar: zelfs 1:1:1 duurt ongeveer " + fmtH(5 * f) + " uur. Kies een warmere plek of meer tijd. Hieronder staat 1:1:1.");
+  if (R > 20) msgs.push("Dat is veel tijd voor een gewone voeding (meer dan 1:20:20). Zet de starter koeler, of voed hem later; hieronder staat 1:20:20.");
+  R = Math.min(20, Math.max(1, Math.round(R * 2) / 2));
+  const old = G / (1 + R * (1 + h));
+  const flour = R * old, water = R * old * h;
+  ratio.textContent = "1 : " + String(R).replace(".", ",") + " : " + String(R * h).replace(".", ",");
+  res.innerHTML =
+    `<tr><td>Oude starter</td><td>${round(old)} g</td></tr>` +
+    `<tr><td>Meel</td><td>${round(flour)} g</td></tr>` +
+    `<tr><td>Water</td><td>${round(water)} g</td></tr>` +
+    `<tr class="total"><td>Totaal na voeden</td><td>${round(G)} g</td></tr>`;
+  const exp = peakHours(R, T);
+  peak.textContent = "Verwachte piek bij " + T + " °C: ongeveer " + fmtH(exp) + " uur (afgerond op een voedingsverhouding in halve stappen).";
+  if (old < 5) msgs.push("Er is maar " + round(old) + " g oude starter nodig: weeg heel precies, of maak meer starter.");
+  warn.classList.toggle("hide", msgs.length === 0);
+  warn.innerHTML = msgs.join("<br><br>");
+}
+document.getElementById("s_from_recipe").onclick = () => {
+  document.getElementById("s_amount").value = Math.ceil(calculate(readInputs()).starter);
+  renderResult();
+};
+
+["flour","hyd","starter","wg","salt","shyd","stype","room","ddt","sttemp","mix","s_amount","s_temp","s_hours"].forEach(id =>
   document.getElementById(id).addEventListener("input", renderResult));
 document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", ev => {
   const c = ev.target.closest(".chip"); if (!c) return;
@@ -415,15 +560,16 @@ document.getElementById("photo-edit").addEventListener("change", async ev => {
 
 /* ---------- Navigatie ---------- */
 function show(which) {
-  document.getElementById("view-calc").classList.toggle("hide", which !== "calc");
-  document.getElementById("view-log").classList.toggle("hide", which !== "log");
-  document.getElementById("tab-calc").classList.toggle("on", which === "calc");
-  document.getElementById("tab-log").classList.toggle("on", which === "log");
-  document.getElementById("title").textContent = which === "calc" ? "Zuurdesem Rekenhulp" : "Logboek";
+  for (const v of ["calc", "starter", "log"]) {
+    document.getElementById("view-" + v).classList.toggle("hide", which !== v);
+    document.getElementById("tab-" + v).classList.toggle("on", which === v);
+  }
+  document.getElementById("title").textContent = { calc: "Zuurdesem Rekenhulp", starter: "Starter voeden", log: "Logboek" }[which];
   if (which === "log") renderLog();
   window.scrollTo(0, 0);
 }
 document.getElementById("tab-calc").onclick = () => show("calc");
+document.getElementById("tab-starter").onclick = () => show("starter");
 document.getElementById("tab-log").onclick = () => show("log");
 
 renderResult();

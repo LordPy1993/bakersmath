@@ -37,5 +37,20 @@
 - **Besluit:** een knop "📷 Foto" direct op elke bak zonder foto in het logboek (naast de bestaande knop in de uitgeklapte bak).
 - **Consequenties:** de foto wordt verkleind en bewaard in dezelfde IndexedDB-regel; bestaande bakken hebben geen watertemperatuur (die staat pas in nieuwe bakken).
 
+## Besluit 5 — Rijstijd bulk uit online tabellen, met info-knop (voorlopig, PDF niet gelezen)
+- **Datum / door:** 2026-12-09; gevraagd door Noud (tabel opnemen, rijstijd tonen bij de gekozen instelling, info-knopje met de tabel); gebouwd door Claude. Nog niet door Noud goedgekeurd.
+- **Context:** Noud wees naar een tabel (Google-afbeeldingen en `TSJ-Dough-Temping-Guide.pdf`). Google blokkeerde de afbeeldingenpagina met een CAPTCHA (niet omzeild) en de PDF kon in deze omgeving niet worden uitgelezen (geen PDF-tool met toegang; een Python-pakket installeren is niet toegestaan). De inhoud van Nouds eigen tabel is dus niet gezien.
+- **Overwogen opties:** (1) wachten op een screenshot van Nouds tabel; (2) nu al bouwen met het gemiddelde van drie online tabellen ([Dough Lab](https://dough-lab.com/resources/charts), [Ferment Calculator](https://www.fermentcalculator.com/sourdough/sourdough-charts), [Sourdough Archive](https://sourdougharchive.com/sourdough-bulk-fermentation-chart/)) en vervangen zodra Nouds tabel beschikbaar is.
+- **Besluit:** optie 2, expliciet gelabeld in de app ("nog niet de tabel uit je eigen PDF"). Rijen (deegtemp. → uren, 20 % starter, wit meel, 50–75 % groei): 18 °C 7–10; 21 °C 5,5–8; 24 °C 4–6; 27 °C 3–4,5; 29 °C 2,25–3,5; buiten de tabel halveert/verdubbelt de tijd per 8 °C (aanname uit de bronnen).
+- **Aanpassingen (schattingen van Claude):** meer of minder starter: tijd × (20 / starter %)^0,9; volkoren: tot 25 % sneller bij 100 %; deegtemperatuur tijdens de rijs = deegtemp. na mengen minus een derde van het verschil met de keuken (afgeleid uit een voorbeeld op Dough Lab: 80 → 68 °F gemiddeld 76 °F).
+- **Consequenties:** de uren zijn een indicatie (bronnen verschillen tot een uur); kijk naar het deeg. Zodra Noud de tabel levert (screenshot of de waarden), vervang ik `BULK` in `index.html` en werk ik dit besluit bij.
+
+## Besluit 6 — Aparte module "Starter voeden"
+- **Datum / door:** 2026-12-09; gevraagd door Noud (invullen hoeveel starter, temperatuur tijdens rijzen, na hoeveel uur gebruiken); gebouwd door Claude. Nog niet door Noud goedgekeurd.
+- **Overwogen opties:** vaste voedingsverhoudingen laten kiezen (1:1:1, 1:5:5…) of de verhouding berekenen uit de gewenste tijd. Gekozen: berekenen, omdat Noud de tijd als invoer geeft.
+- **Besluit:** piektijd bij 24 °C ≈ 5 u + 1,3 u per extra deel (1:1:1 ≈ 5 u, 1:5:5 ≈ 10 u, 1:10:10 ≈ 17 u), per 8 °C warmer de helft van de tijd. Dit is een lijn door online tabellen (o.a. [Sourdough Archive](https://sourdougharchive.com/sourdough-starter-feeding-ratio-chart/), [Proof It](https://proofit-app.com/en/blog/sourdough-starter-feeding-schedule)), die onderling sterk verschillen; geen bron test deze combinaties duidelijk. De app rondt de verhouding af op halve stappen (max 1:20:20) en toont de verwachte piektijd. Voedinghydratatie volgt het veld "Starterhydratatie" (standaard 100 %). De starterhoeveelheid uit het recept kan met één knop worden overgenomen.
+- **Consequenties:** schatting; de piek (koepel begint in te zakken) is leidend. Bij een te korte tijd (korter dan 1:1:1 haalt) of te lange tijd meldt de app dat in plaats van te rekenen met een onmogelijke verhouding. Het logboek bewaart de starterinstellingen niet.
+
 ## Nog open
+- Nouds eigen tabel (`TSJ-Dough-Temping-Guide.pdf`) in de app overnemen: kan zodra de waarden als screenshot of tekst in de chat staan.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.
