@@ -74,6 +74,9 @@
   .fbdone{color:var(--ok)}
   .fbitem{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
   .fbitem:last-child{border-bottom:0}
+  .gif{display:block;width:100%;border-radius:12px;background:#efe5d3}
+  .gif.wide{max-height:210px;object-fit:cover}
+  .gif.tall{max-height:380px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -82,6 +85,9 @@
 
 <!-- ============ REKENEN ============ -->
 <section id="view-calc">
+  <div class="card" style="padding:8px">
+    <img class="gif wide" src="media/bread.gif" alt="Handen tillen een gebakken brood boven een afkoelrooster" loading="lazy">
+  </div>
   <div class="card">
     <h2>Invoer</h2>
     <div class="grid">
@@ -162,6 +168,10 @@
 
 <!-- ============ STARTER ============ -->
 <section id="view-starter" class="hide">
+  <div class="card" style="padding:8px">
+    <img class="gif tall" src="media/starter.gif" alt="Starter in een glazen pot met elastiekjes om het niveau te markeren, terwijl hij rijst" loading="lazy">
+    <div class="hint" style="padding:0 6px 4px">Tip: een elastiekje om de pot laat zien hoe ver de starter stijgt.</div>
+  </div>
   <div class="card">
     <h2>Starter voeden</h2>
     <label for="s_amount">Hoeveel starter wil je na het voeden (g)?</label>
@@ -207,7 +217,8 @@
   <details class="card" id="fb-box" style="padding:14px">
     <summary id="fb-sum" style="cursor:pointer;font-weight:600">Feedback</summary>
     <div id="fb-list"></div>
-    <button type="button" class="secondary block" id="fb-export" style="margin-top:10px">Feedback exporteren (CSV)</button>
+    <button type="button" class="secondary block" id="fb-copy" style="margin-top:10px">Feedback kopiëren als tekst</button>
+    <div class="hint">De feedback blijft alleen in de app op deze telefoon. Kopieer hem als tekst om hem in de chat met Claude te plakken; er komt geen bestand op je computer.</div>
   </details>
 </section>
 
@@ -623,25 +634,22 @@ document.querySelectorAll(".fb").forEach(box => {
 
 async function renderFeedback() {
   const list = await allFb();
-  document.getElementById("fb-sum").textContent = "Feedback (" + list.length + ")";
+  const goed = list.filter(f => f.rating === "goed").length;
+  document.getElementById("fb-sum").textContent = "Feedback (" + list.length + (list.length ? ": " + goed + " goed, " + (list.length - goed) + " slecht" : "") + ")";
   document.getElementById("fb-list").innerHTML = list.length ? list.map(f => `
     <div class="fbitem"><b>${f.rating === "goed" ? "👍" : "👎"} ${esc(FB[f.module] ? FB[f.module].label : f.module)}</b> · ${fmtDate(f.date)}
       ${f.reason ? "<br>" + esc(f.reason) : ""}
       ${f.actual != null ? "<br><span class=hint>Werkelijk: " + f.actual + "</span>" : ""}</div>`).join("")
     : '<div class="hint">Nog geen feedback. Geef die onder een berekening met 👍 of 👎.</div>';
 }
-document.getElementById("fb-export").onclick = async () => {
+document.getElementById("fb-copy").onclick = async () => {
   const list = (await allFb()).reverse();
-  if (!list.length) { alert("Nog geen feedback om te exporteren."); return; }
-  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-  const rows = [["datum", "module", "oordeel", "reden", "werkelijk", "invoer", "uitkomst"].join(";")]
-    .concat(list.map(f => [new Date(f.date).toISOString(), f.module, f.rating, f.reason, f.actual,
-      JSON.stringify(f.inputs), JSON.stringify(f.result)].map(q).join(";")));
-  const blob = new Blob(["\ufeff" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "zuurdesem-feedback.csv";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  if (!list.length) { alert("Nog geen feedback om te kopiëren."); return; }
+  const text = list.map(f => [new Date(f.date).toISOString().slice(0, 16).replace("T", " "), f.module, f.rating,
+    f.reason ? "reden: " + f.reason : "", f.actual != null ? "werkelijk: " + f.actual : "",
+    "invoer: " + JSON.stringify(f.inputs), "uitkomst: " + JSON.stringify(f.result)].filter(Boolean).join(" | ")).join("\n");
+  try { await navigator.clipboard.writeText(text); alert("Gekopieerd: " + list.length + " feedbackregel(s). Plak ze in de chat."); }
+  catch (e) { prompt("Kopiëren lukte niet automatisch. Selecteer en kopieer deze tekst:", text); }
 };
 
 /* ---------- Navigatie ---------- */

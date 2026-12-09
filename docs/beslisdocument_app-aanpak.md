@@ -57,8 +57,14 @@
 - **Context:** de tijden in het tabblad Starter en de watertemperatuur zijn schattingen (zie besluit 3 en 6). Noud laat die zoals ze zijn en wil eerst gegevens verzamelen. Noud besliste daarbij: "laat het maar zoals het is" voor de starterberekening.
 - **Overwogen opties:** (1) alleen een feedbackknop bij het tabblad Starter; (2) bij alle drie de rekenkaarten (watertemperatuur, rijstijd bulk, starter voeden). Gekozen: 2, omdat alle drie op schattingen of aannames rusten.
 - **Besluit:** onder elke kaart "Klopte dit?" met 👍 Goed / 👎 Slecht, een optionele reden en een optioneel veld met de werkelijke waarde (gemeten deegtemperatuur, werkelijke rijstijd, werkelijke tijd tot de piek). Bij elke feedback worden de ingevulde instellingen en de uitkomst van dat moment mee bewaard.
-- **Opslag en gebruik:** lokaal in IndexedDB op de telefoon (versie 2 van de database, tweede opslag "feedback"; bestaande logboekgegevens blijven staan). Onderaan het Logboek staat de lijst en een CSV-export (puntkomma-gescheiden, geschikt voor Excel) om de gegevens te analyseren.
-- **Consequenties:** de feedback verlaat de telefoon alleen via de export; er is geen server. Wissen van de Chrome-sitegegevens wist ook de feedback. Aanpassen van de formules op basis van de feedback is een apart, nog niet gepland, vervolg.
+- **Opslag en gebruik:** lokaal in IndexedDB op de telefoon (versie 2 van de database, tweede opslag "feedback"; bestaande logboekgegevens blijven staan). Onderaan het Logboek staat de lijst (oorspronkelijk met CSV-export, zie herziening).
+- **Herziening (2026-12-09, Noud):** Noud wil geen CSV-bestand op zijn pc en vroeg of verzamelen in de app volstaat. Antwoord: de feedback wordt al in de app (op de telefoon) verzameld; alleen om hem te kunnen gebruiken voor aanpassing van de formules moet hij bij Claude terechtkomen. De CSV-export is daarom vervangen door een knop "Feedback kopiëren als tekst" (klembord, geen bestand), die Noud in de chat kan plakken. De kop van het feedbackblok toont het aantal goed/slecht.
+- **Consequenties:** de feedback verlaat de telefoon alleen via de kopieerknop; er is geen server. Wissen van de Chrome-sitegegevens wist ook de feedback. Aanpassen van de formules op basis van de feedback is een apart, nog niet gepland, vervolg.
+
+## Besluit 8 — Twee GIF's van Noud in de app
+- **Datum / door:** 2026-12-09; gevraagd door Noud; uitgevoerd door Claude.
+- **Besluit:** `starter.gif` (starter in een pot met elastiekjes) bovenaan het tabblad Starter, met de tip dat een elastiekje het niveau laat zien; `bread.gif` (brood boven een afkoelrooster) bovenaan het tabblad Rekenen. Bestanden uit Nouds Downloads-map gekopieerd naar `media/` (afmetingen kloppen met de in de chat geplakte beelden: 426×640 en 516×278).
+- **Consequenties:** de twee GIF's zijn samen ongeveer 4,7 MB en worden pas geladen bij het openen van de pagina (lazy), niet vooraf gecached. Het zijn Nouds eigen bestanden; de repository is publiek, dus de GIF's zijn ook publiek zichtbaar.
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
