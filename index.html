@@ -3,84 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8a5a2b">
+<meta name="theme-color" content="#F2B632">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
-<title>Zuurdesem Rekenhulp</title>
+<title>STINKBROOD</title>
 <style>
   :root{
-    --bg:#faf5ec; --card:#fff; --ink:#2b2118; --muted:#7a6a58; --line:#e6dccb;
-    --accent:#8a5a2b; --accent-ink:#fff; --warn:#b3261e; --ok:#3b6b3b;
+    --mustard:#F2B632; --crust:#D9792B; --green:#7CB518; --deepgreen:#3F6B0A; --pale:#FFD66B;
+    --bg:#FFF4D6; --card:#FFFFFF; --ink:#2A1A10; --muted:#6B5444; --line:rgba(42,26,16,.28);
+    --warn:#8A1C14; --ok:#3F6B0A; --shadow:3px 3px 0 var(--ink);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-  header{background:var(--accent);color:#fff;padding:14px 16px;font-size:18px;font-weight:600;position:sticky;top:0;z-index:5}
-  main{max-width:640px;margin:0 auto;padding:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-  h2{font-size:15px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
-  input,select,textarea{width:100%;font:inherit;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  html,body{margin:0;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{background-color:var(--bg);background-image:radial-gradient(rgba(42,26,16,.09) 1.5px,transparent 1.5px);background-size:18px 18px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  header{background:var(--mustard);border-bottom:3px solid var(--ink);padding:8px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+  .brand{margin:0;font-size:29px;font-weight:900;line-height:1;letter-spacing:.01em;padding:4px 8px 8px 2px;white-space:nowrap}
+  .brand span{display:inline-block;color:var(--bg);
+    text-shadow:-2px -2px 0 #2A1A10,2px -2px 0 #2A1A10,-2px 2px 0 #2A1A10,2px 2px 0 #2A1A10,0 -2px 0 #2A1A10,0 2px 0 #2A1A10,-2px 0 0 #2A1A10,2px 0 0 #2A1A10,
+      3px 4px 0 #2A1A10,3px 5px 0 #7CB518,4px 6px 0 #7CB518,5px 7px 0 #2A1A10}
+  .brand span:nth-child(odd){transform:rotate(-5deg) translateY(1px)}
+  .brand span:nth-child(even){transform:rotate(4deg) translateY(-2px)}
+  .brand span:nth-child(3n){color:var(--pale)}
+  header .sub{margin-left:auto;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  main{max-width:640px;margin:0 auto;padding:14px 12px}
+  .card{background:var(--card);border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px;margin-bottom:16px}
+  h2{font-size:14px;margin:0 0 12px;color:var(--ink);text-transform:uppercase;letter-spacing:.07em;font-weight:900;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:12px;height:12px;background:var(--green);border:2.5px solid var(--ink);border-radius:4px;flex:none;transform:rotate(12deg)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 10px;border:2.5px solid var(--ink);border-radius:12px;background:#FFFDF6;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--mustard);outline-offset:1px;box-shadow:2px 2px 0 var(--ink)}
   textarea{min-height:70px;resize:vertical}
   .full{grid-column:1/-1}
-  button{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
-  button.secondary{background:#efe5d3;color:var(--ink)}
-  button.danger{background:#fbe9e7;color:var(--warn)}
+  button{font:inherit;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--mustard);color:var(--ink);font-weight:800;cursor:pointer;box-shadow:var(--shadow);transition:transform .06s,box-shadow .06s}
+  button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  button.secondary{background:#FFFFFF}
+  button.danger{background:#FFD9D4;color:var(--warn)}
   button.block{width:100%}
   .row{display:flex;gap:8px;flex-wrap:wrap}
   .row>*{flex:1}
   table{width:100%;border-collapse:collapse}
-  td{padding:7px 0;border-bottom:1px solid var(--line)}
-  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-  tr.sub td{color:var(--muted);font-weight:400;font-size:14px}
-  tr.total td{border-bottom:0;font-size:17px}
-  .warn{background:#fdecea;color:var(--warn);border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
-  nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  nav button{flex:1;border-radius:0;background:none;color:var(--muted);padding:14px 0}
-  nav button.on{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+  td{padding:8px 0;border-bottom:2px dashed var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+  tr.sub td{color:var(--muted);font-weight:500;font-size:14px}
+  tr.sub td:last-child{font-weight:600}
+  tr.total td{border-bottom:0;font-size:18px;font-weight:900;padding-top:12px}
+  .warn{background:#FFD9D4;color:var(--warn);border:2.5px solid var(--warn);border-radius:12px;padding:10px;margin-bottom:10px;font-size:14px;font-weight:600}
+  nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+  nav button{flex:1;border:0;border-right:2.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);padding:14px 0;box-shadow:none;font-size:15px}
+  nav button:last-child{border-right:0}
+  nav button:active{transform:none;background:var(--pale)}
+  nav button.on{background:var(--mustard)}
   .entry{padding:0;overflow:hidden}
   .entry summary{list-style:none;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
   .entry summary::-webkit-details-marker{display:none}
-  .thumb{width:56px;height:56px;border-radius:10px;background:#efe5d3;object-fit:cover;flex:none;display:grid;place-items:center;font-size:24px}
-  .entry .t{font-weight:600}
+  .thumb{width:56px;height:56px;border:2.5px solid var(--ink);border-radius:12px;background:var(--pale);object-fit:cover;flex:none;display:grid;place-items:center;font-size:24px}
+  .entry .t{font-weight:800}
   .entry .s{font-size:13px;color:var(--muted)}
   .entry .body{padding:0 14px 14px}
-  .entry img.big{width:100%;border-radius:10px;margin:8px 0}
-  .empty{text-align:center;color:var(--muted);padding:40px 10px}
+  .entry img.big{width:100%;border:2.5px solid var(--ink);border-radius:12px;margin:8px 0}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;font-weight:600}
   .hide{display:none}
   .hint{font-size:12px;color:var(--muted);margin-top:6px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .chip{background:#efe5d3;color:var(--ink);padding:9px 12px;border-radius:999px;font-weight:600;font-size:15px}
-  .chip.on{background:var(--accent);color:var(--accent-ink)}
-  .big-temp{font-size:34px;font-weight:700;color:var(--accent);margin:4px 0}
-  .tips{margin:10px 0 0;padding-left:18px;font-size:14px}
-  .tips li{margin-bottom:5px}
-  .tips a{color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{background:#FFFFFF;color:var(--ink);padding:8px 12px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+  .chip.on{background:var(--green)}
+  .big-temp,.range{display:inline-block;font-size:34px;font-weight:900;line-height:1.15;margin:4px 0;background:linear-gradient(transparent 58%,var(--pale) 58%);padding:0 4px}
+  .range{font-size:28px}
+  .tips{margin:12px 0 0;padding-left:18px;font-size:14px}
+  .tips li{margin-bottom:6px}
+  .tips a,dialog a{color:var(--deepgreen);font-weight:700}
   .quick{flex:none!important;padding:8px 10px;font-size:13px}
-  .info{background:none;color:var(--accent);padding:0 6px;font-size:20px;vertical-align:middle;text-transform:none}
-  dialog{border:0;border-radius:14px;padding:16px;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
-  dialog::backdrop{background:rgba(0,0,0,.45)}
-  dialog h3{margin:0 0 8px}
-  dialog table td,dialog table th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
-  dialog table td:last-child{text-align:left;font-weight:400}
-  dialog tr.hl td{background:#f6ead7;font-weight:600}
-  .range{font-size:28px;font-weight:700;color:var(--accent);margin:4px 0}
-  .fb{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-  .fbq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .info{background:var(--pale);color:var(--ink);padding:0 9px;font-size:18px;line-height:1.3;vertical-align:middle;text-transform:none;border-radius:999px;box-shadow:2px 2px 0 var(--ink)}
+  dialog{border:3px solid var(--ink);border-radius:16px;padding:16px;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+  dialog::backdrop{background:rgba(42,26,16,.55)}
+  dialog h3{margin:0 0 8px;font-weight:900}
+  dialog table td,dialog table th{padding:6px 4px;border-bottom:2px dashed var(--line);text-align:left;font-size:14px}
+  dialog table td:last-child{text-align:left;font-weight:600}
+  .fb{border-top:2.5px dashed var(--line);margin-top:14px;padding-top:12px}
+  .fbq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--muted)}
   .fbq .quick{flex:none}
-  .quick.sel{background:var(--accent);color:var(--accent-ink)}
+  .quick.sel{background:var(--green)}
   .fbform{margin-top:10px}.fbform label{margin-top:8px}
-  .fbdone{color:var(--ok)}
-  .fbitem{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+  .fbdone{color:var(--ok);font-weight:700}
+  .fbitem{border-bottom:2px dashed var(--line);padding:8px 0;font-size:14px}
   .fbitem:last-child{border-bottom:0}
-  .gif{display:block;width:100%;border-radius:12px;background:#efe5d3}
+  .gif{display:block;width:100%;border:2.5px solid var(--ink);border-radius:12px;background:var(--pale)}
   .gif.wide{max-height:210px;object-fit:cover}
   .gif.tall{max-height:380px;object-fit:contain}
+  #lazy{text-align:center;font-style:italic;font-weight:800;background:var(--pale);border:2.5px dashed var(--ink);border-radius:12px;padding:10px;margin-top:14px;transform:rotate(-1.2deg)}
 </style>
 </head>
 <body>
-<header id="title">Zuurdesem Rekenhulp</header>
+<header><h1 class="brand" aria-label="STINKBROOD"><span aria-hidden="true">S</span><span aria-hidden="true">T</span><span aria-hidden="true">I</span><span aria-hidden="true">N</span><span aria-hidden="true">K</span><span aria-hidden="true">B</span><span aria-hidden="true">R</span><span aria-hidden="true">O</span><span aria-hidden="true">O</span><span aria-hidden="true">D</span></h1><div id="title" class="sub">Rekenen</div></header>
 <main>
 
 <!-- ============ REKENEN ============ -->
@@ -107,7 +122,7 @@
     <h2>Wat je afweegt</h2>
     <div id="warn" class="warn hide"></div>
     <table id="result"></table>
-    <div id="lazy" class="hide" style="text-align:center;font-style:italic;color:var(--accent);margin-top:12px">Volgende keer lekker hoofdrekenen, lui zwijn.</div>
+    <div id="lazy" class="hide">Volgende keer lekker hoofdrekenen, lui zwijn.</div>
   </div>
 
   <div class="card">
@@ -142,6 +157,7 @@
       <li>Meet het water en het deeg met een keukenthermometer. Meng kraanwater warm en koud tot je de temperatuur hebt.</li>
       <li>Is het deeg na het mengen warmer dan gewenst, zet het dan 15 tot 30 minuten in de koelkast aan het begin van de bulk. Is het een paar graden te koud, reken dan op een veel langere rijs.</li>
       <li>Koeler en langzamer rijzen (rond 21 °C of koude rijs in de koelkast) geeft meer smaak. Een Nederlandse keuken van 18 tot 20 °C vraagt dus meestal langere rijstijden dan in recepten staat: kijk naar het deeg, niet naar de klok.</li>
+      <li>Hang je je bijbal in de mosterd en verbrand je je bijbal, dan was de mosterd waarschijnlijk te warm. Of dit iets met je watertemperatuur te maken heeft, moet je zelf even uitzoeken.</li>
       <li>Bronnen: <a href="https://www.theperfectloaf.com/the-importance-of-dough-temperature/" target="_blank" rel="noopener">The Perfect Loaf</a>, <a href="https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature" target="_blank" rel="noopener">King Arthur</a>. Mijn berekening weegt het gewicht en de warmtecapaciteit van meel, starter en water mee. Dat is nauwkeuriger dan de ×3- of ×4-vuistregel, die bij een koude starter te veel water-warmte geeft. De opwarming door een machine is een schatting (+3 °C).</li>
     </ul>
     <div class="fb" data-module="water"></div>
@@ -169,10 +185,6 @@
 
 <!-- ============ STARTER ============ -->
 <section id="view-starter" class="hide">
-  <div class="card" style="padding:8px">
-    <img class="gif tall" src="media/starter.gif" alt="Starter in een glazen pot met elastiekjes om het niveau te markeren, terwijl hij rijst" loading="lazy">
-    <div class="hint" style="padding:0 6px 4px">Tip: een elastiekje om de pot laat zien hoe ver de starter stijgt.</div>
-  </div>
   <div class="card">
     <h2>Starter voeden</h2>
     <label for="s_amount">Hoeveel starter wil je na het voeden (g)?</label>
@@ -209,6 +221,10 @@
       <li>Een grotere voedingsverhouding (meer meel en water per deel oude starter) duurt langer, en warmer is sneller. Dat is hoe de tijd hier wordt bepaald; de tijden komen uit online tabellen en zijn schattingen.</li>
     </ul>
     <div class="fb" data-module="starter"></div>
+  </div>
+  <div class="card" style="padding:8px">
+    <img class="gif tall" src="media/starter.gif" alt="Starter in een glazen pot met elastiekjes om het niveau te markeren, terwijl hij rijst" loading="lazy">
+    <div class="hint" style="padding:0 6px 4px">Tip: een elastiekje om de pot laat zien hoe ver de starter stijgt.</div>
   </div>
 </section>
 
@@ -662,7 +678,7 @@ function show(which) {
     document.getElementById("view-" + v).classList.toggle("hide", which !== v);
     document.getElementById("tab-" + v).classList.toggle("on", which === v);
   }
-  document.getElementById("title").textContent = { calc: "Zuurdesem Rekenhulp", starter: "Starter voeden", log: "Logboek" }[which];
+  document.getElementById("title").textContent = { calc: "Rekenen", starter: "Starter", log: "Logboek" }[which];
   if (which === "log") { renderLog(); renderFeedback(); }
   window.scrollTo(0, 0);
 }

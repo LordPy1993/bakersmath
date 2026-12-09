@@ -63,13 +63,24 @@
 
 ## Besluit 8 — Twee GIF's van Noud in de app
 - **Datum / door:** 2026-12-09; gevraagd door Noud; uitgevoerd door Claude.
-- **Besluit:** `starter.gif` (starter in een pot met elastiekjes) bovenaan het tabblad Starter, met de tip dat een elastiekje het niveau laat zien; `bread.gif` (brood boven een afkoelrooster) bovenaan het tabblad Rekenen. Bestanden uit Nouds Downloads-map gekopieerd naar `media/` (afmetingen kloppen met de in de chat geplakte beelden: 426×640 en 516×278).
+- **Besluit:** `starter.gif` (starter in een pot met elastiekjes), met de tip dat een elastiekje het niveau laat zien; eerst bovenaan het tabblad Starter, daarna op verzoek van Noud (2026-12-09) verplaatst naar helemaal onderaan dat tabblad; `bread.gif` (brood boven een afkoelrooster) bovenaan het tabblad Rekenen. Bestanden uit Nouds Downloads-map gekopieerd naar `media/` (afmetingen kloppen met de in de chat geplakte beelden: 426×640 en 516×278).
 - **Consequenties:** de twee GIF's zijn samen ongeveer 4,7 MB en worden pas geladen bij het openen van de pagina (lazy), niet vooraf gecached. Het zijn Nouds eigen bestanden; de repository is publiek, dus de GIF's zijn ook publiek zichtbaar.
 
 ## Besluit 9 — Grapje onder de uitkomst
 - **Datum / door:** 2026-12-09; gevraagd door Noud ("volgende keer lekker hoofdrekenen, lui zwijn", te tonen wanneer alle getallen zijn ingevuld); uitgevoerd door Claude.
 - **Besluit:** de tekst "Volgende keer lekker hoofdrekenen, lui zwijn." staat onder de uitkomst op het tabblad Rekenen en verschijnt zodra alle acht getalvelden (meel, hydratatie, starter, volkoren, zout, starterhydratatie, keukentemperatuur, deegtemperatuur) een geldig getal bevatten.
 - **Consequenties:** omdat de velden vooraf zijn ingevuld, is de tekst bijna altijd zichtbaar; hij verdwijnt alleen als je een veld leegmaakt. Wil Noud dat hij pas verschijnt nadat hij alle velden zelf heeft aangepast, dan is dat een kleine wijziging.
+
+## Besluit 10 — Naam STINKBROOD en vormgeving: alleen het woord, geen logo
+- **Datum / door:** 2026-12-09; Noud: de app heet STINKBROOD en kreeg de opdracht om een leuk logo te verzinnen, later ingetrokken.
+- **Overwogen opties:** (1) een logo met een misselijke boule, groene stinklijnen en een vlieg (door Claude ontworpen); (2) alleen het woord "STINKBROOD" in een opvallende letterstijl.
+- **Besluit:** Noud vond het logo niks ("ik vind dit logo niks") en koos optie 2. Het logobestand is verwijderd. De balk toont het woord in sticker-letters (crème en lichtgeel, donkere rand, groene schaduw, letters afwisselend gekanteld). Het app-icoon is hetzelfde woord in twee regels (STINK / BROOD) op een gele ondergrond.
+- **Vormgeving:** sticker-stijl: dikke donkere randen, harde schaduwen, mosterdgeel, kruimel/broodoranje en stinkgroen, met een stippelpatroon op de achtergrond; contrast tekst op geel/wit is donkerbruin. De tabbladen heten nu Rekenen, Starter en Logboek; de app-naam in manifest en titel is STINKBROOD.
+- **Consequenties:** de database heet nog `zuurdesem` (bewust niet hernoemd, zodat bestaand logboek en feedback blijven staan). Het icoon is met het systeemlettertype van de ontwikkelcomputer getekend; de letters in de balk gebruiken het systeemlettertype van de telefoon en kunnen daardoor iets anders aanvoelen.
+
+## Besluit 11 — Mosterd-tip bij de watertemperatuur
+- **Datum / door:** 2026-12-09; gevraagd door Noud, tekst van Noud (grap); letterlijk overgenomen met kleine taalcorrectie.
+- **Besluit:** als extra tip onder de watertemperatuur, vóór de bronnenregel. Het is geen advies uit een bron en staat los van de berekening.
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.

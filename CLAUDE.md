@@ -1,7 +1,7 @@
-# Zuurdesem Rekenhulp: Project Root
+# STINKBROOD: Project Root
 
 ## Project Overview
-Telefoon-app (PWA, getest voor een Samsung Galaxy A54) voor Noud: berekent de hoeveelheden voor een zuurdesembrood in bakkerspercentages, met een logboek van gebruikte hoeveelheden en een foto per gebakken brood.
+STINKBROOD is een telefoon-app (PWA, getest voor een Samsung Galaxy A54) voor Noud: berekent de hoeveelheden voor een zuurdesembrood in bakkerspercentages, met een logboek van gebruikte hoeveelheden en een foto per gebakken brood.
 
 ## Repository Structure
 ```
@@ -9,7 +9,8 @@ Telefoon-app (PWA, getest voor een Samsung Galaxy A54) voor Noud: berekent de ho
 ├── index.html               # De hele app: rekenen (calculate()), logboek, opslag (IndexedDB)
 ├── sw.js                    # Service worker: offline gebruik
 ├── manifest.webmanifest     # Installeerbaar op het startscherm
-├── icons/                   # App-icoon 192 en 512 px
+├── icons/                   # App-icoon 192 en 512 px (het woord STINKBROOD, geen logo-afbeelding)
+├── media/                   # De twee GIF's (starter en brood)
 ├── docs/                    # Plannen en beslisdocumenten (zie "Plan en besluit")
 └── CLAUDE.md                # Dit bestand
 ```
