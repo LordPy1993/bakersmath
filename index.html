@@ -154,8 +154,25 @@
     <div id="lazy" class="hide">Volgende keer lekker hoofdrekenen, lui zwijn.</div>
   </div>
 
-  <div class="card hide" id="volk-plan">
-    <h2>Stappenplan 100% volkoren</h2>
+  <details class="card tipcard" id="plan">
+  <summary id="plan-title">Stappenplan Tartine-stijl</summary>
+  <div class="tbody">
+  <div id="sd-plan">
+    <div class="hint" style="margin:0 0 10px">Stappenplan in de stijl van Tartine, zoals Maurizio Leo (The Perfect Loaf) het uitwerkt: <span id="sd-sum"></span> De hoeveelheden komen uit je invoer. De verdeling over starter, autolyse en mengen volgt zijn verhoudingen (daar 1000 g meel: 70 % wit, 30 % volkoren, 79 % hydratatie, 250 g levain). Tijden zijn vanaf het begin van de dag; de avond ervoor staat eerst. Zijn recept maakt 2 broden.</div>
+    <ol>
+      <li><b>Avond ervoor, levain:</b> meng <b class="v" data-v="sdOld">–</b> g oude starter, <b class="v" data-v="sdFlour">–</b> g volkorenmeel en <b class="v" data-v="sdWater">–</b> g water (samen <b class="v" data-v="lvTotal">–</b> g levain, het bedrag dat je hierboven als starter afweegt). Dek licht af en laat een nacht op het aanrecht staan. Leo voedt zijn starter met roggemeel; het boek gebruikt half volkoren en half wit.</li>
+      <li><b>Autolyse, 0 u:</b> doe het levain in een grote kom, voeg <b class="v" data-v="sdAWater">–</b> g water toe en verdeel het met de hand. Voeg <b class="v" data-v="sdAWg">–</b> g volkorenmeel en <b class="v" data-v="sdAWhite">–</b> g witmeel toe en meng tot er geen droog meel is. Deksel erop en 30 minuten rusten. Een meel-water-rust, geen echte autolyse; later laat hij het levain er zelf weg.</li>
+      <li><b>Mengen, na 30 minuten:</b> strooi <b class="v" data-v="salt">–</b> g zout over het deeg, giet er <b class="v" data-v="sdMix">–</b> g water bij en knijp het erdoor. Dan met de hand rond de kom uitrekken en vouwen (pakken, trekken, duwen), 5 tot 10 keer, tot het deeg heel plakkerig en samenhangend is. Overbrengen naar een bak (samen <b class="v" data-v="dough">–</b> g deeg).</li>
+      <li><b>Bulk, ongeveer 4 uur:</b> vier keer rekken en vouwen, om de 30 minuten (na 30, 60, 90 en 120 minuten), flink. Dan ongeveer 2 uur rusten. Mik op 20 tot 30 % groei met veel kleine luchtbelletjes. De tijd hangt van je keukentemperatuur af; kijk ook naar de bulktijd hieronder.</li>
+      <li><b>Voorvormen:</b> zonder meel op het werkblad, het deeg in 2 helften (bij een klein brood: laat het heel), de randen naar binnen vouwen, omdraaien en tot een losse bol rollen. 30 minuten rusten onder een omgekeerde kom. Is de bol plat uitgelopen, vorm dan nog een keer voor en laat 40 minuten rusten.</li>
+      <li><b>Eindvorm:</b> bestuif de bovenkant, draai om, vouw in derden en draai de bol over een schoon werkblad voor spanning. Leg met de naad omhoog in een mandje met rijstmeel.</li>
+      <li><b>Koude rijs:</b> mandje in een plastic zak in de koelkast. Het boek noemt 8 uur, Leo vindt 18 tot 20 uur het mooist (opener kruim, meer smaak). Direct uit de koelkast bakken.</li>
+      <li><b>Bakken:</b> oven op 230 °C met het rek onderin; brood op bakpapier in de hete Dutch oven (Leo gebruikt een Lodge combo cooker), insnijden, deksel erop. 20 minuten met deksel, dan 35 minuten zonder, tot donkerbruin. Hij zegt dat dit anders is dan in het boek door zijn hoogte en klimaat. Een inwendige temperatuur noemt het recept niet.</li>
+      <li><b>Afkoelen:</b> minstens 1 uur op een rooster voor het snijden.</li>
+    </ol>
+    <div class="src">Bron: <a href="https://www.theperfectloaf.com/tartine-sourdough-country-loaf-bread-recipe" target="_blank" rel="noopener">Tartine Sourdough Country Bread Recipe, Maurizio Leo</a>, een aangepaste versie; het boek van Chad Robertson heb ik niet kunnen lezen. Het recept noemt geen temperaturen voor water, keuken of koelkast: gebruik hierboven de berekende watertemperatuur. De levain-verdeling (12 % oude starter) volgt zijn 31 g op 257 g.</div>
+  </div>
+  <div id="volk-plan" class="hide">
     <div class="hint" style="margin:0 0 10px">Samengevat uit het artikel. De hoeveelheden hieronder komen uit je invoer: <span id="plan-sum"></span> De verdeling over starter, autolyse en mengen volgt de verhoudingen uit het artikel (daar 917 g meel voor 2 broden van 900 g). Tijden zijn vanaf het begin van de dag. Volkoren rijst sneller en neemt meer water op dan wit meel, en geeft een dichter brood. Het artikel raadt dit niet aan als eerste brood.</div>
     <ol>
       <li><b>Stevige starter (levain), 0 u:</b> <b class="v" data-v="lvFlour">–</b> g volkorenmeel, <b class="v" data-v="lvWater">–</b> g water van ongeveer 26 °C en <b class="v" data-v="lvStarter">–</b> g starter tot een stevige bal kneden (65 % hydratatie). Laat 3 tot 4 uur rijzen bij ongeveer 26 °C, tot hij verdrievoudigd is, een koepel heeft en naar ei ruikt. Een vloeibare starter kan ook: neem dan minder water in het deeg.</li>
@@ -170,6 +187,8 @@
     </ol>
     <div class="src">Bron: <a href="https://matthewjamesduffy.com/100-whole-wheat-sourdough/" target="_blank" rel="noopener">100% Whole Wheat Sourdough, Matthew James Duffy</a>. De app rekent zout als 2,1 % van het totale meel (19 g op 917 g); het artikel noemt 2,2 % van het autolyse-meel. Bij ander meel kan de hoeveelheid water anders uitpakken: het artikel gebruikt steengemalen meel en zegt dat fijner gemalen meel meer water opneemt.</div>
   </div>
+  </div>
+  </details>
 
   <div class="card">
     <h2>Watertemperatuur</h2>
@@ -527,10 +546,18 @@ function renderPlan(r) {
     aWater: Math.max(0, r.addWater - lvWater - mixTotal),
     mix: mixTotal / 2, salt: r.salt, dough: r.doughWeight
   };
-  document.querySelectorAll("#volk-plan .v").forEach(el => {
+  // Tartine-stijl (Leo): levain = ~12 % oude starter, rest meel en water volgens de starterhydratatie; 5 % van het meel als water bij het zout
+  const sh = n("shyd") / 100, S = r.starter, sdMix = 0.05 * r.F;
+  Object.assign(vals, {
+    sdOld: 0.12 * S, sdFlour: 0.88 * S / (1 + sh), sdWater: 0.88 * S * sh / (1 + sh), lvTotal: S,
+    sdAWater: Math.max(0, r.addWater - sdMix), sdAWg: Math.max(0, r.addWg), sdAWhite: Math.max(0, r.addWhite), sdMix: sdMix
+  });
+  document.querySelectorAll("#plan .v").forEach(el => {
     const key = el.dataset.v;
     el.textContent = key === "wTemp" ? (r.waterTemp == null ? "–" : Math.round(r.waterTemp)) : round(vals[key]);
   });
+  document.getElementById("sd-sum").textContent =
+    round(r.F) + " g meel, " + round(r.totalWater) + " g water, " + round(r.starter) + " g starter, " + round(r.salt) + " g zout.";
   document.getElementById("plan-sum").textContent =
     round(r.F) + " g meel, " + round(r.totalWater) + " g water, " + round(r.starter) + " g starter, " + round(r.salt) + " g zout.";
 }
@@ -603,6 +630,8 @@ function setKind(k) {
   for (const id of ["flour", "hyd", "starter", "wg", "salt", "shyd", "stype", "ddt"]) document.getElementById(id).value = v[id];
   document.querySelectorAll("#kinds .chip").forEach(c => c.classList.toggle("on", c.dataset.kind === k));
   document.getElementById("volk-plan").classList.toggle("hide", k !== "wg100");
+  document.getElementById("sd-plan").classList.toggle("hide", k === "wg100");
+  document.getElementById("plan-title").textContent = k === "wg100" ? "Stappenplan 100% volkoren" : "Stappenplan Tartine-stijl";
   document.getElementById("bulk-art").classList.toggle("hide", k !== "wg100");
   document.getElementById("kind-note").textContent = k === "wg100"
     ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 7,5 % starter), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
