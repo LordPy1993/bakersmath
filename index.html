@@ -50,6 +50,14 @@
   .empty{text-align:center;color:var(--muted);padding:40px 10px}
   .hide{display:none}
   .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{background:#efe5d3;color:var(--ink);padding:9px 12px;border-radius:999px;font-weight:600;font-size:15px}
+  .chip.on{background:var(--accent);color:var(--accent-ink)}
+  .big-temp{font-size:34px;font-weight:700;color:var(--accent);margin:4px 0}
+  .tips{margin:10px 0 0;padding-left:18px;font-size:14px}
+  .tips li{margin-bottom:5px}
+  .tips a{color:var(--accent)}
+  .quick{flex:none!important;padding:8px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -77,6 +85,42 @@
     <h2>Wat je afweegt</h2>
     <div id="warn" class="warn hide"></div>
     <table id="result"></table>
+  </div>
+
+  <div class="card">
+    <h2>Watertemperatuur</h2>
+    <label for="room">Temperatuur van je keuken (°C)</label>
+    <input id="room" type="number" inputmode="decimal" value="20">
+    <div class="chips" data-chips="room">
+      <button type="button" class="chip" data-v="16">16°</button><button type="button" class="chip" data-v="18">18°</button>
+      <button type="button" class="chip" data-v="20">20°</button><button type="button" class="chip" data-v="22">22°</button>
+      <button type="button" class="chip" data-v="24">24°</button><button type="button" class="chip" data-v="26">26°</button>
+      <button type="button" class="chip" data-v="28">28°</button>
+    </div>
+    <div style="height:12px"></div>
+    <label for="ddt">Gewenste deegtemperatuur na het mengen (°C)</label>
+    <input id="ddt" type="number" inputmode="decimal" value="26">
+    <div class="chips" data-chips="ddt">
+      <button type="button" class="chip" data-v="24">24° rustig, meer smaak</button>
+      <button type="button" class="chip" data-v="26">26° standaard</button>
+      <button type="button" class="chip" data-v="28">28° snel</button>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div><label for="sttemp">Starter is</label>
+        <select id="sttemp"><option value="room">Op kamertemp.</option><option value="cold">Uit de koelkast</option></select></div>
+      <div><label for="mix">Mengen</label>
+        <select id="mix"><option value="hand">Met de hand</option><option value="machine">Met machine</option></select></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="hint" style="margin:0">Gebruik water van</div>
+    <div class="big-temp" id="wtemp">–</div>
+    <div id="wnote" class="hint" style="margin:0 0 4px"></div>
+    <ul class="tips">
+      <li>Meet het water en het deeg met een keukenthermometer. Meng kraanwater warm en koud tot je de temperatuur hebt.</li>
+      <li>Is het deeg na het mengen warmer dan gewenst, zet het dan 15 tot 30 minuten in de koelkast aan het begin van de bulk. Is het een paar graden te koud, reken dan op een veel langere rijs.</li>
+      <li>Koeler en langzamer rijzen (rond 21 °C of koude rijs in de koelkast) geeft meer smaak. Een Nederlandse keuken van 18 tot 20 °C vraagt dus meestal langere rijstijden dan in recepten staat: kijk naar het deeg, niet naar de klok.</li>
+      <li>Bronnen: <a href="https://www.theperfectloaf.com/the-importance-of-dough-temperature/" target="_blank" rel="noopener">The Perfect Loaf</a>, <a href="https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature" target="_blank" rel="noopener">King Arthur</a>. Mijn berekening weegt het gewicht en de warmtecapaciteit van meel, starter en water mee. Dat is nauwkeuriger dan de ×3- of ×4-vuistregel, die bij een koude starter te veel water-warmte geeft. De opwarming door een machine is een schatting (+3 °C).</li>
+    </ul>
   </div>
 
   <div class="card">
@@ -139,19 +183,36 @@ function calculate(i) {
   const salt        = F * (i.salt / 100);
   const doughWeight = F + totalWater + salt;   // starter zit al in meel + water
 
+  // Watertemperatuur via een warmtebalans: de gewenste deegtemperatuur is het
+  // gewogen gemiddelde van water, meel en starter (water houdt ~2,3x zoveel warmte vast
+  // per gram als droog meel). Salt wordt verwaarloosd.
+  const CF = 0.43;                                   // warmtecapaciteit meel t.o.v. water
+  const room = i.room, tStarter = i.sttemp === "cold" ? 5 : room;
+  const friction = i.mix === "machine" ? 3 : 0;      // schatting: opwarming door mengen (°C)
+  const flourAdd = addWg + addWhite;
+  const starterCap = starterFlour * CF + starterWater;
+  const cap = addWater + flourAdd * CF + starterCap;
+  let waterTemp = null;
+  if (addWater > 0.5) {
+    waterTemp = ((i.ddt - friction) * cap - flourAdd * CF * room - starterCap * tStarter) / addWater;
+  }
+
   const warnings = [];
   if (addWater < 0) warnings.push("Toe te voegen water is negatief: de starter bevat al meer water dan de hydratatie toelaat. Verlaag de starter of verhoog de hydratatie.");
   if (addWg < 0)    warnings.push("Toe te voegen volkoren is negatief: de starter (volkoren) bevat meer meel dan het volkorenpercentage. Verhoog het volkorenpercentage of verlaag de starter.");
   if (addWhite < 0) warnings.push("Toe te voegen witmeel is negatief: de starter (wit) bevat meer meel dan het witmeel-aandeel. Verlaag het volkorenpercentage of de starter.");
 
-  return { F, starter, starterFlour, starterWater, totalWater, addWater, addWg, addWhite, salt, doughWeight, warnings };
+  return { F, starter, starterFlour, starterWater, totalWater, addWater, addWg, addWhite, salt, doughWeight, waterTemp, warnings };
 }
 
 function readInputs() {
   return {
     flour: n("flour"), hyd: n("hyd"), starter: n("starter"),
     wg: n("wg"), salt: n("salt"), shyd: n("shyd"),
-    stype: document.getElementById("stype").value
+    stype: document.getElementById("stype").value,
+    room: n("room"), ddt: n("ddt"),
+    sttemp: document.getElementById("sttemp").value,
+    mix: document.getElementById("mix").value
   };
 }
 
@@ -173,11 +234,33 @@ function renderResult() {
   const w = document.getElementById("warn");
   w.classList.toggle("hide", r.warnings.length === 0);
   w.innerHTML = r.warnings.join("<br><br>");
+  renderTemp(r);
   return r;
 }
 
-["flour","hyd","starter","wg","salt","shyd","stype"].forEach(id =>
+function renderTemp(r) {
+  const el = document.getElementById("wtemp"), note = document.getElementById("wnote");
+  document.querySelectorAll(".chips").forEach(g => {
+    const cur = parseFloat(document.getElementById(g.dataset.chips).value);
+    g.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", parseFloat(c.dataset.v) === cur));
+  });
+  const t = r.waterTemp;
+  if (t == null) { el.textContent = "–"; note.textContent = "Geen water om toe te voegen: de temperatuur is niet te regelen."; return; }
+  const shown = Math.round(t);
+  el.textContent = shown + " °C";
+  if (t > 40) note.textContent = "Dit is te heet voor de starter. Gebruik maximaal ongeveer 40 °C; het deeg wordt dan koeler dan gewenst. Gebruik warmere ruimte of een lagere deegtemperatuur.";
+  else if (t < 4) note.textContent = "Kouder dan kraanwater kan zijn. Gebruik ijskoud water (met ijs) en een koelere rijsplek, of kies een hogere deegtemperatuur.";
+  else if (t < 10) note.textContent = "Kouder dan kraanwater: gebruik water uit de koelkast.";
+  else note.textContent = "Warm koud kraanwater (rond 10 tot 15 °C) bij met warm water tot je dit bereikt.";
+}
+
+["flour","hyd","starter","wg","salt","shyd","stype","room","ddt","sttemp","mix"].forEach(id =>
   document.getElementById(id).addEventListener("input", renderResult));
+document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", ev => {
+  const c = ev.target.closest(".chip"); if (!c) return;
+  const inp = document.getElementById(g.dataset.chips);
+  inp.value = c.dataset.v; renderResult();
+}));
 
 /* ---------- Opslag (IndexedDB) ---------- */
 let dbp;
@@ -267,7 +350,8 @@ async function renderLog() {
     return `
     <details class="card entry" data-id="${e.id}">
       <summary>${thumb}<div><div class="t">${esc(e.name)}</div>
-        <div class="s">${fmtDate(e.date)} · ${round(r.F)} g meel · ${i.hyd}% hydratatie</div></div></summary>
+        <div class="s">${fmtDate(e.date)} · ${round(r.F)} g meel · ${i.hyd}% hydratatie</div></div>
+        ${e.photo ? "" : `<button type="button" class="secondary quick" data-photo="${e.id}" style="margin-left:auto">📷 Foto</button>`}</summary>
       <div class="body">
         ${big}
         <table>
@@ -276,6 +360,7 @@ async function renderLog() {
           <tr><td>Volkorenmeel erbij</td><td>${round(r.addWg)} g</td></tr>
           <tr><td>Witmeel erbij</td><td>${round(r.addWhite)} g</td></tr>
           <tr><td>Zout</td><td>${round(r.salt)} g</td></tr>
+          ${r.waterTemp != null && i.room != null ? `<tr><td>Watertemperatuur</td><td>${Math.round(r.waterTemp)} °C</td></tr>` : ""}
           <tr class="sub"><td>Totaal meel / water</td><td>${round(r.F)} / ${round(r.totalWater)} g</td></tr>
           <tr class="total"><td>Deeggewicht</td><td>${round(r.doughWeight)} g</td></tr>
         </table>
@@ -304,8 +389,10 @@ document.getElementById("log").addEventListener("click", async ev => {
   }
   if (b.dataset.reuse) {
     const e = await get(b.dataset.reuse);
-    for (const k of ["flour","hyd","starter","wg","salt","shyd","stype"]) document.getElementById(k).value = e.inputs[k];
+    for (const k of ["flour","hyd","starter","wg","salt","shyd","stype","room","ddt","sttemp","mix"])
+      if (e.inputs[k] != null) document.getElementById(k).value = e.inputs[k];
     document.getElementById("name").value = e.name;
+    renderResult();
     show("calc");
   }
 });

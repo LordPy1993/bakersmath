@@ -22,5 +22,20 @@
 - **Besluit:** zout is 2 % van het totale meel (instelbaar); overige formules behouden maar met de aannames zichtbaar.
 - **Consequenties:** zoutgewicht wijkt 0,2 g per 100 g starter af van het oude script.
 
+## Besluit 3 — Watertemperatuur: warmtebalans in plaats van de ×3/×4-vuistregel
+- **Datum / door:** 2026-12-09; gevraagd door Noud ("kunnen aanklikken welke watertemperatuur ik moet gebruiken op basis van mijn keukentemperatuur, met tips van het internet"), uitgewerkt door Claude; formule en doelwaarden nog niet expliciet door Noud goedgekeurd.
+- **Context:** de gangbare methode is de gewenste deegtemperatuur (DDT): water = DDT × 3 (of × 4 met starter) − (keuken + meel + starter + wrijving). Bronnen: [King Arthur](https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature), [The Perfect Loaf](https://www.theperfectloaf.com/the-importance-of-dough-temperature/). Doeltemperatuur voor zuurdesem volgens de gevonden bronnen: 24–27 °C (King Arthur noemt 24–26 °C / 75–78 °F voor gistdeeg); één bron mikt op 28 °C.
+- **Overwogen opties:**
+  1. Vuistregel ×3 / ×4: simpel, maar zonder rekening met gewichten. Een forum-reactie op The Fresh Loaf merkt op dat hij bij een koude starter te hoge watertemperaturen geeft. Met alle ingrediënten op 20 °C en doel 26 °C geeft ×4 zonder wrijving 44 °C, terwijl een warmtebalans 31 °C geeft.
+  2. Warmtebalans op gewicht (gekozen): de deegtemperatuur is het gewogen gemiddelde van water, meel en starter. Warmtecapaciteit van meel is aangenomen op 0,43 × die van water (schatting uit gangbare waarden; niet in de bronnen bevestigd). Zout wordt verwaarloosd. Terugrekenen geeft precies de gewenste deegtemperatuur.
+  3. Vaste watertemperatuur (±30 °C): te grof voor een koele Nederlandse keuken.
+- **Besluit:** optie 2. Invoer: keukentemperatuur (aanklikbaar 16–28 °C), doeltemperatuur (24 rustig / 26 standaard / 28 snel), starter op kamertemperatuur of uit de koelkast (aangenomen 5 °C), mengen met de hand (0 °C) of machine (+3 °C, schatting; niet uit bronnen).
+- **Consequenties:** de uitkomst is een benadering; meten met een thermometer blijft nodig. Boven 40 °C waarschuwt de app (grens is een algemene vuistregel, niet uit de gevonden bronnen). De tips (koeler = meer smaak; te warm deeg 15–30 min in de koelkast; bij 18–20 °C langere rijstijden) komen uit The Perfect Loaf; de Nederlandse bronnen noemen geen deegtemperaturen.
+
+## Besluit 4 — Foto later toevoegen zichtbaarder maken
+- **Datum / door:** 2026-12-09; Noud wil de foto later kunnen toevoegen. Dat kon al, maar zat verborgen in de uitgeklapte bak.
+- **Besluit:** een knop "📷 Foto" direct op elke bak zonder foto in het logboek (naast de bestaande knop in de uitgeklapte bak).
+- **Consequenties:** de foto wordt verkleind en bewaard in dezelfde IndexedDB-regel; bestaande bakken hebben geen watertemperatuur (die staat pas in nieuwe bakken).
+
 ## Nog open
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.
