@@ -52,6 +52,14 @@
 - **Besluit:** piektijd bij 24 °C ≈ 5 u + 1,3 u per extra deel (1:1:1 ≈ 5 u, 1:5:5 ≈ 10 u, 1:10:10 ≈ 17 u), per 8 °C warmer de helft van de tijd. Dit is een lijn door online tabellen (o.a. [Sourdough Archive](https://sourdougharchive.com/sourdough-starter-feeding-ratio-chart/), [Proof It](https://proofit-app.com/en/blog/sourdough-starter-feeding-schedule)), die onderling sterk verschillen; geen bron test deze combinaties duidelijk. De app rondt de verhouding af op halve stappen (max 1:20:20) en toont de verwachte piektijd. Voedinghydratatie volgt het veld "Starterhydratatie" (standaard 100 %). De starterhoeveelheid uit het recept kan met één knop worden overgenomen.
 - **Consequenties:** schatting; de piek (koepel begint in te zakken) is leidend. Bij een te korte tijd (korter dan 1:1:1 haalt) of te lange tijd meldt de app dat in plaats van te rekenen met een onmogelijke verhouding. Het logboek bewaart de starterinstellingen niet.
 
+## Besluit 7 — Feedbackknop (goed/slecht + reden) om de modules later bij te stellen
+- **Datum / door:** 2026-12-09; gevraagd door Noud ("een knop goed/slecht + reden, om gegevens te verzamelen en de module op aan te passen"); gebouwd door Claude. Nog niet expliciet goedgekeurd.
+- **Context:** de tijden in het tabblad Starter en de watertemperatuur zijn schattingen (zie besluit 3 en 6). Noud laat die zoals ze zijn en wil eerst gegevens verzamelen. Noud besliste daarbij: "laat het maar zoals het is" voor de starterberekening.
+- **Overwogen opties:** (1) alleen een feedbackknop bij het tabblad Starter; (2) bij alle drie de rekenkaarten (watertemperatuur, rijstijd bulk, starter voeden). Gekozen: 2, omdat alle drie op schattingen of aannames rusten.
+- **Besluit:** onder elke kaart "Klopte dit?" met 👍 Goed / 👎 Slecht, een optionele reden en een optioneel veld met de werkelijke waarde (gemeten deegtemperatuur, werkelijke rijstijd, werkelijke tijd tot de piek). Bij elke feedback worden de ingevulde instellingen en de uitkomst van dat moment mee bewaard.
+- **Opslag en gebruik:** lokaal in IndexedDB op de telefoon (versie 2 van de database, tweede opslag "feedback"; bestaande logboekgegevens blijven staan). Onderaan het Logboek staat de lijst en een CSV-export (puntkomma-gescheiden, geschikt voor Excel) om de gegevens te analyseren.
+- **Consequenties:** de feedback verlaat de telefoon alleen via de export; er is geen server. Wissen van de Chrome-sitegegevens wist ook de feedback. Aanpassen van de formules op basis van de feedback is een apart, nog niet gepland, vervolg.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.

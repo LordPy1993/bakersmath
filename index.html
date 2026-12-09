@@ -66,6 +66,14 @@
   dialog table td:last-child{text-align:left;font-weight:400}
   dialog tr.hl td{background:#f6ead7;font-weight:600}
   .range{font-size:28px;font-weight:700;color:var(--accent);margin:4px 0}
+  .fb{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  .fbq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .fbq .quick{flex:none}
+  .quick.sel{background:var(--accent);color:var(--accent-ink)}
+  .fbform{margin-top:10px}.fbform label{margin-top:8px}
+  .fbdone{color:var(--ok)}
+  .fbitem{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+  .fbitem:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -129,6 +137,7 @@
       <li>Koeler en langzamer rijzen (rond 21 °C of koude rijs in de koelkast) geeft meer smaak. Een Nederlandse keuken van 18 tot 20 °C vraagt dus meestal langere rijstijden dan in recepten staat: kijk naar het deeg, niet naar de klok.</li>
       <li>Bronnen: <a href="https://www.theperfectloaf.com/the-importance-of-dough-temperature/" target="_blank" rel="noopener">The Perfect Loaf</a>, <a href="https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature" target="_blank" rel="noopener">King Arthur</a>. Mijn berekening weegt het gewicht en de warmtecapaciteit van meel, starter en water mee. Dat is nauwkeuriger dan de ×3- of ×4-vuistregel, die bij een koude starter te veel water-warmte geeft. De opwarming door een machine is een schatting (+3 °C).</li>
     </ul>
+    <div class="fb" data-module="water"></div>
   </div>
 
   <div class="card">
@@ -136,6 +145,7 @@
     <div class="range" id="bulk-range">–</div>
     <div id="bulk-note" class="hint" style="margin:0"></div>
     <div class="hint">Volgens de Dough Temping Guide van The Sourdough Journey. De gids noemt de klok zelf de minst nauwkeurige methode: kijk naar de groei van het deeg. Tik op ⓘ voor de waarden.</div>
+    <div class="fb" data-module="bulk"></div>
   </div>
 
   <div class="card">
@@ -187,12 +197,18 @@
       <li>Gebruik de starter op of vlak voor zijn piek voor het beste resultaat.</li>
       <li>Een grotere voedingsverhouding (meer meel en water per deel oude starter) duurt langer, en warmer is sneller. Dat is hoe de tijd hier wordt bepaald; de tijden komen uit online tabellen en zijn schattingen.</li>
     </ul>
+    <div class="fb" data-module="starter"></div>
   </div>
 </section>
 
 <!-- ============ LOGBOEK ============ -->
 <section id="view-log" class="hide">
   <div id="log"></div>
+  <details class="card" id="fb-box" style="padding:14px">
+    <summary id="fb-sum" style="cursor:pointer;font-weight:600">Feedback</summary>
+    <div id="fb-list"></div>
+    <button type="button" class="secondary block" id="fb-export" style="margin-top:10px">Feedback exporteren (CSV)</button>
+  </details>
 </section>
 
 </main>
@@ -408,24 +424,29 @@ document.querySelectorAll(".chips").forEach(g => g.addEventListener("click", ev 
 let dbp;
 function db() {
   if (!dbp) dbp = new Promise((res, rej) => {
-    const q = indexedDB.open("zuurdesem", 1);
-    q.onupgradeneeded = () => q.result.createObjectStore("log", { keyPath: "id" });
+    const q = indexedDB.open("zuurdesem", 2);
+    q.onupgradeneeded = () => {
+      for (const name of ["log", "feedback"])
+        if (!q.result.objectStoreNames.contains(name)) q.result.createObjectStore(name, { keyPath: "id" });
+    };
     q.onsuccess = () => res(q.result);
     q.onerror = () => rej(q.error);
   });
   return dbp;
 }
-async function tx(mode, fn) {
+async function tx(mode, fn, store = "log") {
   const d = await db();
   return new Promise((res, rej) => {
-    const t = d.transaction("log", mode);
-    const out = fn(t.objectStore("log"));
+    const t = d.transaction(store, mode);
+    const out = fn(t.objectStore(store));
     t.oncomplete = () => res(out && out.result);
     t.onerror = () => rej(t.error);
   });
 }
 const putEntry = e => tx("readwrite", s => s.put(e));
 const delEntry = id => tx("readwrite", s => s.delete(id));
+const putFb = e => tx("readwrite", s => s.put(e), "feedback");
+const allFb = () => tx("readonly", s => s.getAll(), "feedback").then(a => a.sort((x, y) => y.date - x.date));
 const allEntries = () => tx("readonly", s => s.getAll()).then(a => a.sort((x, y) => y.date - x.date));
 
 /* Foto verkleinen zodat het logboek niet vol loopt */
@@ -555,6 +576,74 @@ document.getElementById("photo-edit").addEventListener("change", async ev => {
   } catch (err) { alert("Foto toevoegen mislukt: " + err.message); }
 });
 
+/* ---------- Feedback ---------- */
+const txt = id => document.getElementById(id).innerText.replace(/\s+/g, " ").trim();
+const FB = {
+  water:   { label: "Watertemperatuur", actual: "Gemeten deegtemperatuur na het mengen (°C)",
+             ctx: () => { const i = readInputs(); return { inputs: i, result: { waterTemp: calculate(i).waterTemp } }; } },
+  bulk:    { label: "Rijstijd bulk", actual: "Werkelijke rijstijd tot het deeg klaar was (uur)",
+             ctx: () => { const i = readInputs(); return { inputs: { ddt: i.ddt, starter: i.starter, wg: i.wg, hyd: i.hyd }, result: { tekst: txt("bulk-range"), uitleg: txt("bulk-note") } }; } },
+  starter: { label: "Starter voeden", actual: "Werkelijke tijd tot de piek (uur)",
+             ctx: () => ({ inputs: { gram: n("s_amount"), temp: n("s_temp"), uren: n("s_hours"), shyd: n("shyd") },
+                           result: { verhouding: txt("s_ratio"), bedragen: txt("s_result"), piek: txt("s_peak") } }) }
+};
+document.querySelectorAll(".fb").forEach(box => {
+  const m = box.dataset.module, cfg = FB[m];
+  let rating = null;
+  box.innerHTML = `
+    <div class="fbq"><span>Klopte dit?</span>
+      <button type="button" class="secondary quick" data-r="goed">👍 Goed</button>
+      <button type="button" class="secondary quick" data-r="slecht">👎 Slecht</button></div>
+    <div class="fbform hide">
+      <label>Waarom? (optioneel)</label><textarea></textarea>
+      <label>${cfg.actual} (optioneel)</label><input type="number" inputmode="decimal">
+      <button type="button" class="block" data-save style="margin-top:10px">Feedback opslaan</button>
+    </div>
+    <div class="fbdone hint"></div>`;
+  const form = box.querySelector(".fbform"), done = box.querySelector(".fbdone");
+  box.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+    rating = b.dataset.r; done.textContent = "";
+    box.querySelectorAll("[data-r]").forEach(x => x.classList.toggle("sel", x === b));
+    form.classList.remove("hide");
+    box.querySelector("textarea").placeholder = rating === "slecht" ? "Wat ging er mis?" : "Wat ging goed?";
+  });
+  box.querySelector("[data-save]").onclick = async () => {
+    const actual = parseFloat(box.querySelector("input").value.replace(",", "."));
+    try {
+      await putFb({ id: Date.now(), date: Date.now(), module: m, rating,
+        reason: box.querySelector("textarea").value.trim(),
+        actual: Number.isFinite(actual) ? actual : null, ...cfg.ctx() });
+    } catch (e) { alert("Opslaan mislukt: " + e.message); return; }
+    box.querySelector("textarea").value = ""; box.querySelector("input").value = "";
+    box.querySelectorAll("[data-r]").forEach(x => x.classList.remove("sel"));
+    form.classList.add("hide"); rating = null;
+    done.textContent = "Bedankt, je feedback is opgeslagen (zie Logboek, onderaan).";
+  };
+});
+
+async function renderFeedback() {
+  const list = await allFb();
+  document.getElementById("fb-sum").textContent = "Feedback (" + list.length + ")";
+  document.getElementById("fb-list").innerHTML = list.length ? list.map(f => `
+    <div class="fbitem"><b>${f.rating === "goed" ? "👍" : "👎"} ${esc(FB[f.module] ? FB[f.module].label : f.module)}</b> · ${fmtDate(f.date)}
+      ${f.reason ? "<br>" + esc(f.reason) : ""}
+      ${f.actual != null ? "<br><span class=hint>Werkelijk: " + f.actual + "</span>" : ""}</div>`).join("")
+    : '<div class="hint">Nog geen feedback. Geef die onder een berekening met 👍 of 👎.</div>';
+}
+document.getElementById("fb-export").onclick = async () => {
+  const list = (await allFb()).reverse();
+  if (!list.length) { alert("Nog geen feedback om te exporteren."); return; }
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = [["datum", "module", "oordeel", "reden", "werkelijk", "invoer", "uitkomst"].join(";")]
+    .concat(list.map(f => [new Date(f.date).toISOString(), f.module, f.rating, f.reason, f.actual,
+      JSON.stringify(f.inputs), JSON.stringify(f.result)].map(q).join(";")));
+  const blob = new Blob(["\ufeff" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "zuurdesem-feedback.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
 /* ---------- Navigatie ---------- */
 function show(which) {
   for (const v of ["calc", "starter", "log"]) {
@@ -562,7 +651,7 @@ function show(which) {
     document.getElementById("tab-" + v).classList.toggle("on", which === v);
   }
   document.getElementById("title").textContent = { calc: "Zuurdesem Rekenhulp", starter: "Starter voeden", log: "Logboek" }[which];
-  if (which === "log") renderLog();
+  if (which === "log") { renderLog(); renderFeedback(); }
   window.scrollTo(0, 0);
 }
 document.getElementById("tab-calc").onclick = () => show("calc");
