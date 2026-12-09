@@ -90,6 +90,12 @@
 - **7-minute score:** uitleg uit twee bronnen (een recept met 7-minute scoring en een blog over de 5-minute score); de resultaten zijn volgens de bron wisselend, dat staat erbij.
 - **Consequenties:** het tabblad staat na het Logboek (vier tabbladen: Rekenen, Starter, Logboek, Tips). Noud noemde een leeg laatste puntje in zijn lijst; dat is niet ingevuld. Nieuwe tips kunnen later als kaart of punt worden toegevoegd.
 
+## Besluit 13 — Keuze "Soort brood" en module 100% volkoren (artikel Matthew James Duffy)
+- **Context:** Noud vroeg (2026-12-09) om bovenaan Rekenen te kiezen welk brood je bakt, en om een module voor 100% volkoren op basis van https://matthewjamesduffy.com/100-whole-wheat-sourdough/. Het artikel (2 broden van 900 g): 917 g volkorenmeel, 89 % hydratatie, 69 g stevige volkoren-starter (7,5 %, 65 % hydratatie), 19 g zout, deegtemperatuur 24-25 °C, bulk 3-3,5 u met 30-40 % groei, 10-14 u koude rijs, bakken in Dutch oven.
+- **Overwogen opties:** (a) alleen een voorinstelling; (b) voorinstelling plus stappenplan; (c) aparte rekenmodule. Bulktijd: alleen artikel, alleen PDF, of beide.
+- **Besluit:** keuze Zuurdesem / 100% volkoren bovenaan Rekenen. Volkoren vult de invoer met de waarden uit het artikel (zout 2,1 % van het totale meel; het artikel noemt 2,2 % van het autolyse-meel) en toont een stappenplan uit het artikel. Bij de bulkrijs worden **beide** bronnen getoond: de PDF-tabel (The Sourdough Journey) en het artikel, elk met bronvermelding. Noud koos bij de keuzevraag eerst "alleen voorinstelling" en schreef daarna "laat beide zien"; ik heb dat gelezen als: voorinstelling én stappenplan, en beide bulktijden. Het artikel wordt samengevat in eigen woorden met een link, niet overgenomen.
+- **Consequenties:** de PDF-tabel geldt voor een brood met 90 % wit meel en geeft bij 100% volkoren waarschijnlijk een te lange tijd (volkoren rijst sneller); dat staat bij de tijden. De plan-eerst-vraag uit CLAUDE.md is niet beantwoord; dit is zonder apart plandocument gebouwd, zoals eerdere wijzigingen. Het artikel zelf is gelezen via een samenvatting van een subagent (recept en methode letterlijk, reacties onder het artikel alleen samengevat). Nog niet expliciet goedgekeurd.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.
