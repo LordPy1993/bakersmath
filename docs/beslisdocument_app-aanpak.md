@@ -66,6 +66,11 @@
 - **Besluit:** `starter.gif` (starter in een pot met elastiekjes) bovenaan het tabblad Starter, met de tip dat een elastiekje het niveau laat zien; `bread.gif` (brood boven een afkoelrooster) bovenaan het tabblad Rekenen. Bestanden uit Nouds Downloads-map gekopieerd naar `media/` (afmetingen kloppen met de in de chat geplakte beelden: 426×640 en 516×278).
 - **Consequenties:** de twee GIF's zijn samen ongeveer 4,7 MB en worden pas geladen bij het openen van de pagina (lazy), niet vooraf gecached. Het zijn Nouds eigen bestanden; de repository is publiek, dus de GIF's zijn ook publiek zichtbaar.
 
+## Besluit 9 — Grapje onder de uitkomst
+- **Datum / door:** 2026-12-09; gevraagd door Noud ("volgende keer lekker hoofdrekenen, lui zwijn", te tonen wanneer alle getallen zijn ingevuld); uitgevoerd door Claude.
+- **Besluit:** de tekst "Volgende keer lekker hoofdrekenen, lui zwijn." staat onder de uitkomst op het tabblad Rekenen en verschijnt zodra alle acht getalvelden (meel, hydratatie, starter, volkoren, zout, starterhydratatie, keukentemperatuur, deegtemperatuur) een geldig getal bevatten.
+- **Consequenties:** omdat de velden vooraf zijn ingevuld, is de tekst bijna altijd zichtbaar; hij verdwijnt alleen als je een veld leegmaakt. Wil Noud dat hij pas verschijnt nadat hij alle velden zelf heeft aangepast, dan is dat een kleine wijziging.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.

@@ -107,6 +107,7 @@
     <h2>Wat je afweegt</h2>
     <div id="warn" class="warn hide"></div>
     <table id="result"></table>
+    <div id="lazy" class="hide" style="text-align:center;font-style:italic;color:var(--accent);margin-top:12px">Volgende keer lekker hoofdrekenen, lui zwijn.</div>
   </div>
 
   <div class="card">
@@ -326,6 +327,9 @@ function renderResult() {
   const w = document.getElementById("warn");
   w.classList.toggle("hide", r.warnings.length === 0);
   w.innerHTML = r.warnings.join("<br><br>");
+  const allFilled = ["flour","hyd","starter","wg","salt","shyd","room","ddt"]
+    .every(id => Number.isFinite(parseFloat(String(document.getElementById(id).value).replace(",", "."))));
+  document.getElementById("lazy").classList.toggle("hide", !allFilled);
   renderTemp(r);
   renderBulk(readInputs());
   renderStarter();
