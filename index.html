@@ -135,7 +135,7 @@
     <h2>Rijstijd bulk <button type="button" class="info" id="info-btn" aria-label="Toon de temperatuurtabel">ⓘ</button></h2>
     <div class="range" id="bulk-range">–</div>
     <div id="bulk-note" class="hint" style="margin:0"></div>
-    <div class="hint">Indicatie op basis van online tabellen, tot het deeg 50 tot 75 % is gegroeid. Kijk naar het deeg, niet alleen naar de klok. Tik op ⓘ voor de tabel.</div>
+    <div class="hint">Indicatie op basis van de Dough Temping Guide van The Sourdough Journey. De gids zelf noemt de klok de minst nauwkeurige methode: kijk naar de groei van het deeg. Tik op ⓘ voor de waarden.</div>
   </div>
 
   <div class="card">
@@ -206,12 +206,12 @@
 <dialog id="bulk-dialog">
   <h3>Rijstijd bulk bij deegtemperatuur</h3>
   <table id="bulk-table"></table>
-  <p class="hint">Gemiddelde van drie online tabellen voor wit meel, 20 % starter, rijs tot 50 tot 75 % groei:
-    <a href="https://dough-lab.com/resources/charts" target="_blank" rel="noopener">Dough Lab</a>,
-    <a href="https://www.fermentcalculator.com/sourdough/sourdough-charts" target="_blank" rel="noopener">Ferment Calculator</a> en
-    <a href="https://sourdougharchive.com/sourdough-bulk-fermentation-chart/" target="_blank" rel="noopener">Sourdough Archive</a>.
-    De bronnen wijken een paar tienden uur tot een uur van elkaar af. Dit is nog niet de tabel uit je eigen PDF.</p>
-  <p class="hint">In de app wordt de tijd aangepast voor jouw percentage starter (meer starter is sneller) en volkoren (sneller, ongeveer 25 % bij 100 % volkoren). De deegtemperatuur voor de tabel is het gemiddelde tijdens de rijs: het deeg zakt langzaam naar de keukentemperatuur (een bron noemt een derde van het verschil, gebruikt in deze app).</p>
+  <p class="hint">Dit zijn vier ankerwaarden uit de Dough Temping Guide van
+    <a href="https://www.thesourdoughjourney.com" target="_blank" rel="noopener">The Sourdough Journey</a> (2024). De app berekent de temperaturen
+    ertussen. De volledige tabel (80 tot 65 °F, per graad) staat in hun gids; die neem ik hier niet over omdat de gids herverspreiding verbiedt.</p>
+  <p class="hint">Het recept in de gids: 90 % broodmeel en 10 % volkoren, 75 % hydratatie, 20 % starter, en de tijd telt vanaf het moment dat de starter erin gaat.
+    De app past de tijd aan voor jouw percentage starter (meer is sneller) en volkoren (meer is sneller): dat zijn schattingen van mij, niet van de gids.</p>
+  <p class="hint">De deegtemperatuur voor de tabel is het gemiddelde tijdens de rijs. Het deeg zakt langzaam naar de keukentemperatuur; ik reken met een derde van het verschil (afgeleid uit een voorbeeld van een online bron, niet uit de gids). Andere online tabellen geven kortere tijden, bijvoorbeeld 4 tot 6 uur bij 24 °C: de bronnen verschillen, dus gebruik de uren als startpunt.</p>
   <button type="button" class="block" id="bulk-close">Sluiten</button>
 </dialog>
 
@@ -325,19 +325,18 @@ function renderTemp(r) {
 }
 
 /* ---------- Rijstijd bulk ---------- */
-// Gemiddelde van drie online tabellen (wit meel, 20 % starter, 50-75 % groei). Dit is een indicatie.
-const BULK = [ // deegtemperatuur °C, uren laag, uren hoog
-  [18, 7, 10], [21, 5.5, 8], [24, 4, 6], [27, 3, 4.5], [29, 2.25, 3.5]
-];
-function bulkHours(temp) {
+// Ankerwaarden uit de Dough Temping Guide van The Sourdough Journey (2024): deegtemp. °C, uren, doelgroei %.
+// Recept in de gids: 90 % broodmeel + 10 % volkoren, 75 % hydratatie, 20 % starter. Tussenwaarden worden berekend.
+const BULK = [[19, 16, 95], [23, 8, 55], [24, 7, 50], [27, 5.5, 30]];
+function bulkAt(temp) {
   const first = BULK[0], last = BULK[BULK.length - 1];
-  if (temp <= first[0]) { const f = Math.pow(2, (first[0] - temp) / 8); return [first[1] * f, first[2] * f]; }
-  if (temp >= last[0])  { const f = Math.pow(2, (last[0] - temp) / 8);  return [last[1] * f,  last[2] * f]; }
+  if (temp <= first[0]) return { h: first[1], rise: first[2], capped: true };            // "16+ uur, 100 %+" in de gids
+  if (temp >= last[0])  return { h: last[1] * Math.pow(2, (last[0] - temp) / 8), rise: last[2], capped: false };
   for (let k = 0; k < BULK.length - 1; k++) {
     const a = BULK[k], b = BULK[k + 1];
     if (temp >= a[0] && temp <= b[0]) {
       const t = (temp - a[0]) / (b[0] - a[0]);
-      return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+      return { h: a[1] + (b[1] - a[1]) * t, rise: a[2] + (b[2] - a[2]) * t, capped: false };
     }
   }
 }
@@ -347,19 +346,20 @@ const fmtH = x => String(half(x)).replace(".", ",");
 function renderBulk(i) {
   // Het deeg koelt tijdens de rijs af richting de keukentemperatuur: gemiddeld een derde van het verschil.
   const avg = i.ddt - Math.max(0, i.ddt - i.room) / 3;
-  let [lo, hi] = bulkHours(avg);
-  const sf = Math.pow(20 / Math.max(i.starter, 1), 0.9);   // meer starter = sneller
-  const wf = 1 - 0.25 * Math.min(i.wg, 100) / 100;          // volkoren = sneller
-  lo *= sf * wf; hi *= sf * wf;
-  document.getElementById("bulk-range").textContent = fmtH(lo) + " tot " + fmtH(hi) + " uur";
+  const r = bulkAt(avg);
+  const sf = Math.pow(20 / Math.max(i.starter, 1), 0.9);                    // meer starter = sneller (schatting)
+  const wf = 1 - 0.25 * (Math.min(i.wg, 100) - 10) / 100;                   // gids: 10 % volkoren; meer = sneller (schatting)
+  const h = r.h * sf * wf;
+  document.getElementById("bulk-range").textContent = r.capped ? "16 uur of meer" : "ongeveer " + fmtH(h) + " uur";
   document.getElementById("bulk-note").textContent =
-    "Bij deeg van ongeveer " + Math.round(avg * 10) / 10 + " °C gemiddeld tijdens de rijs, " + i.starter + " % starter en " + i.wg + " % volkoren.";
-  return { avg, lo, hi };
+    "Rijs tot ongeveer " + Math.round(r.rise / 5) * 5 + " % groei" + (r.capped ? " of meer" : "") + ". Deeg van gemiddeld " +
+    Math.round(avg * 10) / 10 + " °C tijdens de rijs, " + i.starter + " % starter en " + i.wg + " % volkoren.";
+  return { avg, h, rise: r.rise };
 }
 
 document.getElementById("bulk-table").innerHTML =
-  "<tr><th>Deegtemp.</th><th>Rijstijd (uur)</th></tr>" +
-  BULK.map(([t, a, b]) => `<tr><td>${t} °C</td><td>${String(a).replace(".", ",")} tot ${String(b).replace(".", ",")}</td></tr>`).join("");
+  "<tr><th>Deegtemp.</th><th>Rijstijd</th><th>Groei</th></tr>" +
+  BULK.slice().reverse().map(([t, hh, r]) => `<tr><td>${t} °C</td><td>${String(hh).replace(".", ",")} uur</td><td>${r} %</td></tr>`).join("");
 document.getElementById("info-btn").onclick = () => document.getElementById("bulk-dialog").showModal();
 document.getElementById("bulk-close").onclick = () => document.getElementById("bulk-dialog").close();
 
