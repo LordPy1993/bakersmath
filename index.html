@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>Zuurdesem Rekenhulp</title>
+<style>
+  :root{
+    --bg:#faf5ec; --card:#fff; --ink:#2b2118; --muted:#7a6a58; --line:#e6dccb;
+    --accent:#8a5a2b; --accent-ink:#fff; --warn:#b3261e; --ok:#3b6b3b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  header{background:var(--accent);color:#fff;padding:14px 16px;font-size:18px;font-weight:600;position:sticky;top:0;z-index:5}
+  main{max-width:640px;margin:0 auto;padding:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  h2{font-size:15px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:70px;resize:vertical}
+  .full{grid-column:1/-1}
+  button{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
+  button.secondary{background:#efe5d3;color:var(--ink)}
+  button.danger{background:#fbe9e7;color:var(--warn)}
+  button.block{width:100%}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row>*{flex:1}
+  table{width:100%;border-collapse:collapse}
+  td{padding:7px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  tr.sub td{color:var(--muted);font-weight:400;font-size:14px}
+  tr.total td{border-bottom:0;font-size:17px}
+  .warn{background:#fdecea;color:var(--warn);border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
+  nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  nav button{flex:1;border-radius:0;background:none;color:var(--muted);padding:14px 0}
+  nav button.on{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+  .entry{padding:0;overflow:hidden}
+  .entry summary{list-style:none;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+  .entry summary::-webkit-details-marker{display:none}
+  .thumb{width:56px;height:56px;border-radius:10px;background:#efe5d3;object-fit:cover;flex:none;display:grid;place-items:center;font-size:24px}
+  .entry .t{font-weight:600}
+  .entry .s{font-size:13px;color:var(--muted)}
+  .entry .body{padding:0 14px 14px}
+  .entry img.big{width:100%;border-radius:10px;margin:8px 0}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px}
+  .hide{display:none}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header id="title">Zuurdesem Rekenhulp</header>
+<main>
+
+<!-- ============ REKENEN ============ -->
+<section id="view-calc">
+  <div class="card">
+    <h2>Invoer</h2>
+    <div class="grid">
+      <div><label for="flour">Totaal meel (g)</label><input id="flour" type="number" inputmode="decimal" value="500" min="0"></div>
+      <div><label for="hyd">Hydratatie (%)</label><input id="hyd" type="number" inputmode="decimal" value="75" min="0"></div>
+      <div><label for="starter">Starter (% van meel)</label><input id="starter" type="number" inputmode="decimal" value="20" min="0"></div>
+      <div><label for="wg">Volkoren (% van meel)</label><input id="wg" type="number" inputmode="decimal" value="30" min="0"></div>
+      <div><label for="salt">Zout (% van meel)</label><input id="salt" type="number" inputmode="decimal" value="2" min="0" step="0.1"></div>
+      <div><label for="shyd">Starterhydratatie (%)</label><input id="shyd" type="number" inputmode="decimal" value="100" min="0"></div>
+      <div class="full"><label for="stype">Starter is gevoed met</label>
+        <select id="stype"><option value="wg">Volkorenmeel</option><option value="white">Witmeel</option></select></div>
+    </div>
+    <div class="hint">Percentages zijn bakkerspercentages: altijd t.o.v. het totale meel, inclusief het meel in de starter.</div>
+  </div>
+
+  <div class="card">
+    <h2>Wat je afweegt</h2>
+    <div id="warn" class="warn hide"></div>
+    <table id="result"></table>
+  </div>
+
+  <div class="card">
+    <h2>Opslaan in logboek</h2>
+    <label for="name">Naam van de bak</label>
+    <input id="name" type="text" placeholder="bijv. Volkoren landbrood">
+    <div style="height:10px"></div>
+    <label for="photo-new">Foto (optioneel, kan ook later)</label>
+    <input id="photo-new" type="file" accept="image/*">
+    <div style="height:10px"></div>
+    <button class="block" id="save">Opslaan in logboek</button>
+  </div>
+</section>
+
+<!-- ============ LOGBOEK ============ -->
+<section id="view-log" class="hide">
+  <div id="log"></div>
+</section>
+
+</main>
+
+<nav>
+  <button id="tab-calc" class="on">🧮 Rekenen</button>
+  <button id="tab-log">📖 Logboek</button>
+</nav>
+
+<input id="photo-edit" type="file" accept="image/*" class="hide">
+
+<script>
+"use strict";
+
+/* ---------- Wiskunde ---------- */
+const n = id => {
+  const v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
+  return Number.isFinite(v) ? v : 0;
+};
+const round = x => Math.round(x * 10) / 10;
+
+/** Alle percentages als getal in %, bijv. 75 voor 75 %. */
+function calculate(i) {
+  const F  = i.flour;
+  const h  = i.hyd / 100;
+  const sp = i.starter / 100;
+  const wp = i.wg / 100;
+  const sh = i.shyd / 100;
+
+  const starter      = F * sp;                 // gewicht starter
+  const starterFlour = starter / (1 + sh);     // meel in de starter
+  const starterWater = starter - starterFlour; // water in de starter
+
+  const totalWater = F * h;
+  const addWater   = totalWater - starterWater;
+
+  const wgTotal    = F * wp;
+  const whiteTotal = F - wgTotal;
+  // Het meel in de starter telt mee voor de soort meel waarmee hij gevoed is.
+  const addWg      = wgTotal    - (i.stype === "wg"    ? starterFlour : 0);
+  const addWhite   = whiteTotal - (i.stype === "white" ? starterFlour : 0);
+
+  const salt        = F * (i.salt / 100);
+  const doughWeight = F + totalWater + salt;   // starter zit al in meel + water
+
+  const warnings = [];
+  if (addWater < 0) warnings.push("Toe te voegen water is negatief: de starter bevat al meer water dan de hydratatie toelaat. Verlaag de starter of verhoog de hydratatie.");
+  if (addWg < 0)    warnings.push("Toe te voegen volkoren is negatief: de starter (volkoren) bevat meer meel dan het volkorenpercentage. Verhoog het volkorenpercentage of verlaag de starter.");
+  if (addWhite < 0) warnings.push("Toe te voegen witmeel is negatief: de starter (wit) bevat meer meel dan het witmeel-aandeel. Verlaag het volkorenpercentage of de starter.");
+
+  return { F, starter, starterFlour, starterWater, totalWater, addWater, addWg, addWhite, salt, doughWeight, warnings };
+}
+
+function readInputs() {
+  return {
+    flour: n("flour"), hyd: n("hyd"), starter: n("starter"),
+    wg: n("wg"), salt: n("salt"), shyd: n("shyd"),
+    stype: document.getElementById("stype").value
+  };
+}
+
+function renderResult() {
+  const r = calculate(readInputs());
+  const rows = [
+    ["Starter", r.starter],
+    ["Water erbij", r.addWater],
+    ["Volkorenmeel erbij", r.addWg],
+    ["Witmeel erbij", r.addWhite],
+    ["Zout", r.salt],
+  ].map(([k, v]) => `<tr><td>${k}</td><td>${round(v)} g</td></tr>`).join("");
+  const subs = [
+    ["Totaal meel", r.F],
+    ["Totaal water", r.totalWater],
+  ].map(([k, v]) => `<tr class="sub"><td>${k}</td><td>${round(v)} g</td></tr>`).join("");
+  document.getElementById("result").innerHTML =
+    rows + subs + `<tr class="total"><td>Totaal deeggewicht</td><td>${round(r.doughWeight)} g</td></tr>`;
+  const w = document.getElementById("warn");
+  w.classList.toggle("hide", r.warnings.length === 0);
+  w.innerHTML = r.warnings.join("<br><br>");
+  return r;
+}
+
+["flour","hyd","starter","wg","salt","shyd","stype"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderResult));
+
+/* ---------- Opslag (IndexedDB) ---------- */
+let dbp;
+function db() {
+  if (!dbp) dbp = new Promise((res, rej) => {
+    const q = indexedDB.open("zuurdesem", 1);
+    q.onupgradeneeded = () => q.result.createObjectStore("log", { keyPath: "id" });
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error);
+  });
+  return dbp;
+}
+async function tx(mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction("log", mode);
+    const out = fn(t.objectStore("log"));
+    t.oncomplete = () => res(out && out.result);
+    t.onerror = () => rej(t.error);
+  });
+}
+const putEntry = e => tx("readwrite", s => s.put(e));
+const delEntry = id => tx("readwrite", s => s.delete(id));
+const allEntries = () => tx("readonly", s => s.getAll()).then(a => a.sort((x, y) => y.date - x.date));
+
+/* Foto verkleinen zodat het logboek niet vol loopt */
+function shrink(file, max = 1280) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(new Error("Foto kon niet verwerkt worden")), "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Geen geldige afbeelding")); };
+    img.src = url;
+  });
+}
+
+/* ---------- Opslaan ---------- */
+const fmtDate = ts => new Date(ts).toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("save").addEventListener("click", async () => {
+  const inputs = readInputs();
+  const result = calculate(inputs);
+  const nameEl = document.getElementById("name");
+  const fileEl = document.getElementById("photo-new");
+  const entry = {
+    id: Date.now(),
+    date: Date.now(),
+    name: nameEl.value.trim() || "Brood " + new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "numeric" }),
+    notes: "",
+    inputs, result,
+    photo: null
+  };
+  try {
+    if (fileEl.files[0]) entry.photo = await shrink(fileEl.files[0]);
+    await putEntry(entry);
+  } catch (e) { alert("Opslaan mislukt: " + e.message); return; }
+  nameEl.value = ""; fileEl.value = "";
+  show("log");
+});
+
+/* ---------- Logboek ---------- */
+const urls = [];
+async function renderLog() {
+  urls.splice(0).forEach(u => URL.revokeObjectURL(u));
+  const list = await allEntries();
+  const box = document.getElementById("log");
+  if (!list.length) {
+    box.innerHTML = `<div class="empty">Nog geen bakken in je logboek.<br>Bereken een recept en sla het op.</div>`;
+    return;
+  }
+  box.innerHTML = list.map(e => {
+    const r = e.result, i = e.inputs;
+    let thumb = `<div class="thumb">🍞</div>`, big = "";
+    if (e.photo) {
+      const u = URL.createObjectURL(e.photo); urls.push(u);
+      thumb = `<img class="thumb" src="${u}" alt="">`;
+      big = `<img class="big" src="${u}" alt="Foto van ${esc(e.name)}">`;
+    }
+    return `
+    <details class="card entry" data-id="${e.id}">
+      <summary>${thumb}<div><div class="t">${esc(e.name)}</div>
+        <div class="s">${fmtDate(e.date)} · ${round(r.F)} g meel · ${i.hyd}% hydratatie</div></div></summary>
+      <div class="body">
+        ${big}
+        <table>
+          <tr><td>Starter</td><td>${round(r.starter)} g</td></tr>
+          <tr><td>Water erbij</td><td>${round(r.addWater)} g</td></tr>
+          <tr><td>Volkorenmeel erbij</td><td>${round(r.addWg)} g</td></tr>
+          <tr><td>Witmeel erbij</td><td>${round(r.addWhite)} g</td></tr>
+          <tr><td>Zout</td><td>${round(r.salt)} g</td></tr>
+          <tr class="sub"><td>Totaal meel / water</td><td>${round(r.F)} / ${round(r.totalWater)} g</td></tr>
+          <tr class="total"><td>Deeggewicht</td><td>${round(r.doughWeight)} g</td></tr>
+        </table>
+        <div class="hint">Starter ${i.starter}% · volkoren ${i.wg}% · zout ${i.salt}% · starter ${i.shyd}% hydratatie (${i.stype === "wg" ? "volkoren" : "wit"})</div>
+        <div style="height:10px"></div>
+        <label>Notities</label>
+        <textarea data-notes="${e.id}" placeholder="Hoe was de rijs, korst, kruim…">${esc(e.notes || "")}</textarea>
+        <div style="height:10px"></div>
+        <div class="row">
+          <button class="secondary" data-photo="${e.id}">📷 ${e.photo ? "Foto vervangen" : "Foto toevoegen"}</button>
+          <button class="secondary" data-reuse="${e.id}">Opnieuw gebruiken</button>
+          <button class="danger" data-del="${e.id}">Verwijderen</button>
+        </div>
+      </div>
+    </details>`;
+  }).join("");
+}
+
+let photoTarget = null;
+document.getElementById("log").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const get = async id => (await allEntries()).find(e => e.id === +id);
+  if (b.dataset.photo) { photoTarget = +b.dataset.photo; document.getElementById("photo-edit").click(); }
+  if (b.dataset.del) {
+    if (confirm("Deze bak definitief verwijderen uit het logboek?")) { await delEntry(+b.dataset.del); renderLog(); }
+  }
+  if (b.dataset.reuse) {
+    const e = await get(b.dataset.reuse);
+    for (const k of ["flour","hyd","starter","wg","salt","shyd","stype"]) document.getElementById(k).value = e.inputs[k];
+    document.getElementById("name").value = e.name;
+    show("calc");
+  }
+});
+document.getElementById("log").addEventListener("change", async ev => {
+  const t = ev.target.closest("textarea[data-notes]"); if (!t) return;
+  const e = (await allEntries()).find(x => x.id === +t.dataset.notes);
+  e.notes = t.value; await putEntry(e);
+});
+document.getElementById("photo-edit").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if (!f || photoTarget == null) return;
+  try {
+    const e = (await allEntries()).find(x => x.id === photoTarget);
+    e.photo = await shrink(f); await putEntry(e);
+    const open = photoTarget;
+    await renderLog();
+    const d = document.querySelector(`details[data-id="${open}"]`); if (d) d.open = true;
+  } catch (err) { alert("Foto toevoegen mislukt: " + err.message); }
+});
+
+/* ---------- Navigatie ---------- */
+function show(which) {
+  document.getElementById("view-calc").classList.toggle("hide", which !== "calc");
+  document.getElementById("view-log").classList.toggle("hide", which !== "log");
+  document.getElementById("tab-calc").classList.toggle("on", which === "calc");
+  document.getElementById("tab-log").classList.toggle("on", which === "log");
+  document.getElementById("title").textContent = which === "calc" ? "Zuurdesem Rekenhulp" : "Logboek";
+  if (which === "log") renderLog();
+  window.scrollTo(0, 0);
+}
+document.getElementById("tab-calc").onclick = () => show("calc");
+document.getElementById("tab-log").onclick = () => show("log");
+
+renderResult();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
