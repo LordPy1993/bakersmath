@@ -191,8 +191,9 @@
   </div>
   </details>
 
-  <div class="card">
-    <h2>Watertemperatuur</h2>
+  <details class="card tipcard" id="card-water">
+    <summary>Watertemperatuur</summary>
+    <div class="tbody">
     <label for="room">Temperatuur van je keuken (°C)</label>
     <input id="room" type="number" inputmode="decimal" value="20">
     <div class="chips" data-chips="room">
@@ -227,10 +228,12 @@
       <li>Bronnen: <a href="https://www.theperfectloaf.com/the-importance-of-dough-temperature/" target="_blank" rel="noopener">The Perfect Loaf</a>, <a href="https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature" target="_blank" rel="noopener">King Arthur</a>. Mijn berekening weegt het gewicht en de warmtecapaciteit van meel, starter en water mee. Dat is nauwkeuriger dan de ×3- of ×4-vuistregel, die bij een koude starter te veel water-warmte geeft. De opwarming door een machine is een schatting (+3 °C).</li>
     </ul>
     <div class="fb" data-module="water"></div>
-  </div>
+    </div>
+  </details>
 
-  <div class="card">
-    <h2>Rijstijd bulk <button type="button" class="info" id="info-btn" aria-label="Toon de temperatuurtabel">ⓘ</button></h2>
+  <details class="card tipcard" id="card-bulk">
+    <summary>Rijstijd bulk <button type="button" class="info" id="info-btn" aria-label="Toon de temperatuurtabel">ⓘ</button></summary>
+    <div class="tbody">
     <div class="range" id="bulk-range">–</div>
     <div id="bulk-note" class="hint" style="margin:0"></div>
     <div id="bulk-art" class="hide">
@@ -241,7 +244,8 @@
     <div class="hint"><b>Tussendoor bijstellen:</b> meet af en toe de temperatuur van het deeg (of je keuken) tijdens de bulk. Wijkt die af van wat je hierboven koos, vul dan de gemeten deegtemperatuur in bij "Gewenste deegtemperatuur" en de tabel geeft een nieuwe tijd. Is het deeg warmer, dan gaat het sneller; koeler, dan duurt het langer. <b>Maar laat het ook los:</b> de tabel is een hulpmiddel om te leren. Probeer steeds meer op gevoel te bakken: kijk, voel en ruik hoe het deeg ervoor staat.</div>
     <div class="hint">Volgens de Dough Temping Guide van The Sourdough Journey. De gids noemt de klok zelf de minst nauwkeurige methode: kijk naar de groei van het deeg. Tik op ⓘ voor de waarden.</div>
     <div class="fb" data-module="bulk"></div>
-  </div>
+    </div>
+  </details>
 
   <div class="card">
     <h2>Opslaan in logboek</h2>
@@ -654,7 +658,7 @@ function renderBulk(i) {
 document.getElementById("bulk-table").innerHTML =
   "<tr><th>Deegtemp.</th><th>Rijstijd</th><th>Groei</th></tr>" +
   BULK.slice().reverse().map(([t, hh, r]) => `<tr><td>${t} °C</td><td>${String(hh).replace(".", ",")} uur</td><td>${r} %</td></tr>`).join("");
-document.getElementById("info-btn").onclick = () => document.getElementById("bulk-dialog").showModal();
+document.getElementById("info-btn").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); document.getElementById("bulk-dialog").showModal(); };
 document.getElementById("bulk-close").onclick = () => document.getElementById("bulk-dialog").close();
 
 /* ---------- Soort brood ---------- */
