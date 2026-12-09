@@ -82,6 +82,14 @@
 - **Datum / door:** 2026-12-09; gevraagd door Noud, tekst van Noud (grap); letterlijk overgenomen met kleine taalcorrectie.
 - **Besluit:** als extra tip onder de watertemperatuur, vóór de bronnenregel. Het is geen advies uit een bron en staat los van de berekening.
 
+## Besluit 12 — Tabblad "Tips" met baktips per thema
+- **Datum / door:** 2026-12-09; gevraagd door Noud (lijst met baktips per thema, als tab na het Logboek, met zijn voorbeelden: brood niet meteen snijden, kerntemperatuur meten, stoom, klok loslaten, insnijtechniek met schematische afbeeldingen, 7 minute score); uitgewerkt door Claude op basis van zoekresultaten. Nog niet expliciet goedgekeurd.
+- **Thema's:** Na het bakken (niet meteen snijden, kerntemperatuur), Stoom in je oven, Laat de klok los (uit Nouds PDF van The Sourdough Journey, aangevuld met een paar als "suggestie" gemarkeerde ideeën), Insnijden, Probeer eens: de 7-minute score. Elk thema staat in een uitklapbare kaart met bronlinks.
+- **Bronnen en onzekerheid:** de bronnen verschillen onderling (o.a. kerntemperatuur: ongeveer 88–91 °C volgens King Arthur voor gewoon brood tegenover 96–99 °C voor dichte of vochtige broden en voor zuurdesem volgens een andere gids; insnijhoek 30–45°; diepte ¼–½ inch, in de app 6 mm tot 1,2 cm). Dat staat erbij. Tijden voor afkoelen komen van bakblogs en forums, niet uit metingen. Over ijsklontjes in een hete pan (door Noud genoemd) vond ik geen bron; dat staat er zo bij.
+- **Schematische afbeeldingen:** de gevonden bronnen bevatten wel foto's en tekeningen, maar die zijn van henzelf (auteursrecht, en de repository is publiek). Daarom staan er twee eigen, eenvoudig getekende schema's in de app (vier insnijpatronen, en de messchuinte 90° tegenover 30–45°), met links naar de bronnen voor de echte foto's.
+- **7-minute score:** uitleg uit twee bronnen (een recept met 7-minute scoring en een blog over de 5-minute score); de resultaten zijn volgens de bron wisselend, dat staat erbij.
+- **Consequenties:** het tabblad staat na het Logboek (vier tabbladen: Rekenen, Starter, Logboek, Tips). Noud noemde een leeg laatste puntje in zijn lijst; dat is niet ingevuld. Nieuwe tips kunnen later als kaart of punt worden toegevoegd.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.

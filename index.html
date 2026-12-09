@@ -50,7 +50,7 @@
   tr.total td{border-bottom:0;font-size:18px;font-weight:900;padding-top:12px}
   .warn{background:#FFD9D4;color:var(--warn);border:2.5px solid var(--warn);border-radius:12px;padding:10px;margin-bottom:10px;font-size:14px;font-weight:600}
   nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-  nav button{flex:1;border:0;border-right:2.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);padding:14px 0;box-shadow:none;font-size:15px}
+  nav button{flex:1;border:0;border-right:2.5px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);padding:14px 0;box-shadow:none;font-size:13px}
   nav button:last-child{border-right:0}
   nav button:active{transform:none;background:var(--pale)}
   nav button.on{background:var(--mustard)}
@@ -92,6 +92,20 @@
   .gif.wide{max-height:210px;object-fit:cover}
   .gif.tall{max-height:380px;object-fit:contain}
   #lazy{text-align:center;font-style:italic;font-weight:800;background:var(--pale);border:2.5px dashed var(--ink);border-radius:12px;padding:10px;margin-top:14px;transform:rotate(-1.2deg)}
+  .tipcard{padding:0;overflow:hidden}
+  .tipcard>summary{list-style:none;padding:14px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.07em}
+  .tipcard>summary::-webkit-details-marker{display:none}
+  .tipcard>summary::before{content:"";width:12px;height:12px;background:var(--green);border:2.5px solid var(--ink);border-radius:4px;flex:none;transform:rotate(12deg)}
+  .tipcard>summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}
+  .tipcard[open]>summary::after{content:"\2212"}
+  .tipcard .tbody{padding:0 14px 14px;font-size:15px}
+  .tipcard .tbody p{margin:0 0 10px}
+  .tipcard .tbody ul{margin:0 0 10px;padding-left:18px}
+  .tipcard .tbody li{margin-bottom:8px}
+  .tipcard .src{font-size:12px;color:var(--muted);border-top:2px dashed var(--line);padding-top:8px;margin-top:6px}
+  .tipcard a{color:var(--deepgreen);font-weight:700}
+  .diagram{display:block;width:100%;height:auto;margin:8px 0;background:var(--pale);border:2.5px solid var(--ink);border-radius:12px}
+  .tag{display:inline-block;background:var(--pale);border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;padding:0 7px;margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -228,6 +242,117 @@
   </div>
 </section>
 
+<!-- ============ TIPS ============ -->
+<section id="view-tips" class="hide">
+  <div class="card" style="padding:12px 14px">
+    <div class="hint" style="margin:0">Baktips per thema. Waar bronnen het oneens zijn staat dat erbij. <span class="tag">suggestie</span> betekent: mijn eigen idee, niet uit een bron.</div>
+  </div>
+
+  <details class="card tipcard" open>
+    <summary>Na het bakken</summary>
+    <div class="tbody">
+      <ul>
+        <li><b>Snijd het brood niet meteen.</b> Het brood houdt nog veel vocht vast en het kruim zet op terwijl het afkoelt. Te vroeg snijden geeft een zacht, plakkerig kruim. Een gewoon zuurdesembrood heeft ruim 3 uur op een rooster nodig, roggebrood en dichte broden langer. Wacht niet veel langer dan zo'n 8 uur, anders droogt het te veel uit (volgens één bron).</li>
+        <li><b>Meet de kerntemperatuur.</b> Steek een thermometer in het midden. De bronnen verschillen: King Arthur noemt ongeveer 88 tot 91 °C voor een gewoon, zacht brood en 96 tot 99 °C voor dichte of vochtige broden zoals roggebrood; een andere gids noemt 96 tot 98 °C voor zuurdesem. Het kookpunt van water begrenst de kern op ongeveer 99 °C. America's Test Kitchen waarschuwt dat de kern de streeftemperatuur al kan hebben terwijl het brood nog niet gaar is: kijk ook naar de kleur van de korst en klop op de onderkant (een hol geluid is goed). Op grote hoogte ongeveer 3 °C lager.</li>
+      </ul>
+      <div class="src">Bronnen: <a href="https://www.busbysbakery.com/cooling-sourdough-bread/" target="_blank" rel="noopener">Busby's Bakery</a>, <a href="https://www.thefreshloaf.com/node/62278/why-do-i-have-let-bread-cool-i-cut-it" target="_blank" rel="noopener">The Fresh Loaf</a>, <a href="https://www.kingarthurbaking.com/blog/2017/04/07/using-a-thermometer-with-yeast-bread" target="_blank" rel="noopener">King Arthur</a>, <a href="https://www.americastestkitchen.com/how-tos/5719-testing-bread-for-doneness" target="_blank" rel="noopener">America's Test Kitchen</a>. Veel van de tijden zijn ervaring van bakkers, geen metingen.</div>
+    </div>
+  </details>
+
+  <details class="card tipcard">
+    <summary>Stoom in je oven</summary>
+    <div class="tbody">
+      <ul>
+        <li><b>Braadpan of Dutch oven met deksel</b> (of een cloche): de gebruikelijkste manier. Haal het deksel er na ongeveer 20 minuten af. Bak op een massieve ondergrond (steen, staal of bakplaat), zodat de stoom er niet onderuit ontsnapt.</li>
+        <li><b>Omgekeerde kom of braadslede over het brood:</b> een grote metalen kom of een aluminium braadslede houdt het vocht van het deeg zelf vast. Volgens The Perfect Loaf is dat makkelijker dan een Dutch oven.</li>
+        <li><b>Plantenspuit:</b> besproei de ovenwanden als het brood erin gaat en nog eens na een paar minuten. De bronnen zijn het er niet over eens of dit veel helpt.</li>
+        <li><b>Hete pan of lavastenen met kokend water</b> onder in de oven: dat gaf in tests van King Arthur stoom, maar het is omslachtiger.</li>
+        <li><b>IJsklontjes in een hete pan:</b> dit noemde jij; ik vond er in mijn zoekresultaten geen bron over. <span class="tag">suggestie</span> Probeer het en schrijf het resultaat in de notities van je logboek.</li>
+      </ul>
+      <p><b>Let op:</b> draag ovenhandschoenen. Stoom verbrandt flink, en Modernist Cuisine noemt het lastig om in een thuisoven voldoende, constant en veilig stoom te maken.</p>
+      <div class="src">Bronnen: <a href="https://www.kingarthurbaking.com/blog/2024/04/26/baking-bread-with-steam-at-home" target="_blank" rel="noopener">King Arthur</a>, <a href="https://www.theperfectloaf.com/baking-with-steam-in-your-home-oven/" target="_blank" rel="noopener">The Perfect Loaf</a>, <a href="https://reviewed.com/cooking/features/steam-bath-vs-dutch-oven-which-makes-better-bread" target="_blank" rel="noopener">Reviewed</a>, <a href="https://modernistcuisine.com/2024/04/" target="_blank" rel="noopener">Modernist Cuisine</a>.</div>
+    </div>
+  </details>
+
+  <details class="card tipcard">
+    <summary>Laat de klok los, gebruik je zintuigen</summary>
+    <div class="tbody">
+      <ul>
+        <li>De gids van The Sourdough Journey (de PDF die jij gebruikt) zegt het zelf: een geschatte tijd is de minst nauwkeurige methode om het einde van de bulkrijs te bepalen. Ervaren bakkers leren naar het deeg te kijken.</li>
+        <li>Gebruik je ogen, je handen en je neus: hoeveel is het deeg gegroeid, hoe ziet het oppervlak eruit, hoe voelt het aan en hoe ruikt het. De gids heeft hier een apart systeem voor (de Bulk-o-Matic, negen kenmerken).</li>
+        <li><b>Lees het kruim na het bakken.</b> Onderrijsd deeg had meer bulkrijs nodig, overrijsd deeg minder. Pas per bak kleine stappen aan tot je je eigen sweet spot hebt.</li>
+        <li>Schrijf het in de notities van je logboek: wat zag, voelde en rook je, hoe lang duurde het, en hoe was het kruim? <span class="tag">suggestie</span></li>
+        <li>Een doorzichtige bak met een elastiekje of een streep op het niveau laat de groei van je deeg of starter goed zien (zoals in het GIFje bij Starter). <span class="tag">suggestie</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="card tipcard">
+    <summary>Insnijden</summary>
+    <div class="tbody">
+      <p>Met de insnijding bepaal je waar het brood openscheurt. Het patroon, de hoek en de diepte van de sneden bepalen hoe snel het brood uitzet en of er een <b>oor</b> ontstaat: het opstaande randje korst langs de snede.</p>
+      <svg class="diagram" viewBox="0 0 440 150" role="img" aria-label="Schema van vier insnijpatronen: enkele snede, kruis, vierkant en diagonale sneden">
+        <g fill="#D9792B" stroke="#2A1A10" stroke-width="3">
+          <circle cx="55" cy="62" r="40"/><circle cx="165" cy="62" r="40"/><circle cx="275" cy="62" r="40"/><ellipse cx="385" cy="62" rx="48" ry="30"/>
+        </g>
+        <g fill="none" stroke="#FFF1D0" stroke-width="5" stroke-linecap="round">
+          <path d="M30 72 Q52 38 82 52"/>
+          <path d="M165 30 L165 94 M133 62 L197 62"/>
+          <rect x="259" y="46" width="32" height="32" rx="2"/>
+          <path d="M360 76 L374 50 M378 78 L392 52 M396 76 L410 50"/>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2A1A10" text-anchor="middle">
+          <text x="55" y="122">1 snede</text><text x="165" y="122">kruis</text><text x="275" y="122">vierkant</text><text x="385" y="122">schuine sneden</text>
+          <text x="55" y="138" font-weight="500">boule, groot oor</text><text x="165" y="138" font-weight="500">boule</text><text x="275" y="138" font-weight="500">boule</text><text x="385" y="138" font-weight="500">bâtard, stokbrood</text>
+        </g>
+      </svg>
+      <svg class="diagram" viewBox="0 0 440 150" role="img" aria-label="Schema van de messchuinte: 90 graden geeft geen oor, 30 tot 45 graden geeft een oor">
+        <g stroke="#2A1A10" stroke-width="3">
+          <path d="M20 100 Q110 70 200 100 L200 130 L20 130 Z" fill="#D9792B"/>
+          <path d="M240 100 Q330 70 420 100 L420 130 L240 130 Z" fill="#D9792B"/>
+        </g>
+        <!-- 90 graden: mes loodrecht -->
+        <g stroke="#2A1A10" stroke-width="3" stroke-linecap="round">
+          <path d="M110 30 L110 80" stroke-width="7"/>
+          <path d="M335 28 L375 86" stroke-width="7"/>
+        </g>
+        <g fill="none" stroke="#FFF1D0" stroke-width="4" stroke-linecap="round">
+          <path d="M110 76 L110 92"/>
+          <path d="M370 78 L384 90"/>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2A1A10" text-anchor="middle">
+          <text x="110" y="20">90°: gewoon een spleet</text><text x="330" y="20">30 tot 45°: oor</text>
+          <text x="110" y="146" font-weight="500">geen oor</text><text x="330" y="146" font-weight="500">mes schuin, bijna plat</text>
+        </g>
+      </svg>
+      <div class="hint" style="margin:0 0 10px">Eigen schematische tekeningen: indicatief, niet op schaal.</div>
+      <ul>
+        <li><b>Hoek:</b> een mes dat schuin staat (de bronnen noemen 30 tot 45°) geeft een oor. Recht naar beneden (90°) splijt het brood zonder oor.</li>
+        <li><b>Diepte:</b> ongeveer 6 mm tot 1,2 cm. Dieper kan het brood onder zijn eigen gewicht laten inzakken.</li>
+        <li><b>Eén of twee sneden</b> geven een grote opening en mogen iets dieper. Fijne, kleine sneden voor een sierpatroon hoeven het oppervlak alleen te breken.</li>
+        <li><b>Kruis op een boule:</b> snijd het midden iets dieper dan de andere sneden, zodat het midden dramatischer opent.</li>
+        <li><b>Vierkant:</b> markeer vier punten en verbind ze met vier rechte lijnen van ongeveer 1,2 cm diep.</li>
+        <li><b>Lange broden</b> (bâtard, stokbrood): korte schuine sneden.</li>
+      </ul>
+      <div class="src">Foto's en tekeningen van de patronen: <a href="https://www.kingarthurbaking.com/blog/2017/10/20/bread-scoring-techniques" target="_blank" rel="noopener">King Arthur</a>, <a href="https://www.kitchenaid.com/countertop-appliances/pinch-of-help/how-to-score-bread" target="_blank" rel="noopener">KitchenAid</a>, <a href="https://www.masterclass.com/articles/how-to-score-sourdough-bread" target="_blank" rel="noopener">MasterClass</a>, <a href="https://www.thefreshloaf.com/print/10121" target="_blank" rel="noopener">The Fresh Loaf</a>. Die afbeeldingen zijn van hen en staan daarom niet in deze app. De bronnen noemen soms net andere getallen voor hoek en diepte.</div>
+    </div>
+  </details>
+
+  <details class="card tipcard">
+    <summary>Probeer eens: de 7-minute score</summary>
+    <div class="tbody">
+      <ul>
+        <li><b>Wat is het?</b> Je snijdt het brood een tweede keer in, nadat het al een paar minuten bakt. De bekende variant heet de 5-minute score; het aantal minuten kan 5, 6 of 7 zijn.</li>
+        <li><b>Hoe in een recept:</b> na 7 minuten bakken gaat het deksel eraf. Je maakt dan een ondiepe snede van ongeveer 1,2 cm onder 45°, iets uit het midden, met een lame (bakmesje).</li>
+        <li><b>Doel:</b> het brood helpen uitzetten en een oor krijgen.</li>
+        <li><b>Resultaat is wisselend:</b> één blogger kreeg bij 6 minuten een oor dat het niet-ingesneden brood miste, maar bij een latere vergelijking spreidde het ingesneden brood meer uit en kreeg het minder oor. Vormen en rijstijd doen vaak meer dan het insnijdmoment.</li>
+        <li><b>Voorzichtig:</b> de oven en het deksel zijn heet, gebruik ovenhandschoenen. <span class="tag">suggestie</span> Probeer één keer en noteer in je logboek of het iets deed.</li>
+      </ul>
+      <div class="src">Bronnen: <a href="https://whattocooktoday.com/wprm_print/78082" target="_blank" rel="noopener">What to Cook Today (recept met 7-minute scoring)</a>, <a href="https://jennymorris.squarespace.com/blog/2024/10/20/utilizing-the-5-minute-score" target="_blank" rel="noopener">Jenny Morris (5-minute score)</a>.</div>
+    </div>
+  </details>
+</section>
+
 <!-- ============ LOGBOEK ============ -->
 <section id="view-log" class="hide">
   <div id="log"></div>
@@ -245,6 +370,7 @@
   <button id="tab-calc" class="on">🧮 Rekenen</button>
   <button id="tab-starter">🥣 Starter</button>
   <button id="tab-log">📖 Logboek</button>
+  <button id="tab-tips">💡 Tips</button>
 </nav>
 
 <dialog id="bulk-dialog">
@@ -674,17 +800,18 @@ document.getElementById("fb-copy").onclick = async () => {
 
 /* ---------- Navigatie ---------- */
 function show(which) {
-  for (const v of ["calc", "starter", "log"]) {
+  for (const v of ["calc", "starter", "log", "tips"]) {
     document.getElementById("view-" + v).classList.toggle("hide", which !== v);
     document.getElementById("tab-" + v).classList.toggle("on", which === v);
   }
-  document.getElementById("title").textContent = { calc: "Rekenen", starter: "Starter", log: "Logboek" }[which];
+  document.getElementById("title").textContent = { calc: "Rekenen", starter: "Starter", log: "Logboek", tips: "Tips" }[which];
   if (which === "log") { renderLog(); renderFeedback(); }
   window.scrollTo(0, 0);
 }
 document.getElementById("tab-calc").onclick = () => show("calc");
 document.getElementById("tab-starter").onclick = () => show("starter");
 document.getElementById("tab-log").onclick = () => show("log");
+document.getElementById("tab-tips").onclick = () => show("tips");
 
 renderResult();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
