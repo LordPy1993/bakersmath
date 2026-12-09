@@ -156,13 +156,13 @@
 
   <div class="card hide" id="volk-plan">
     <h2>Stappenplan 100% volkoren</h2>
-    <div class="hint" style="margin:0 0 10px">Samengevat uit het artikel; het recept daar is voor 2 broden van 900 g (917 g volkorenmeel, 89 % hydratatie). Tijden zijn vanaf het begin van de dag. Volkoren rijst sneller en neemt meer water op dan wit meel, en geeft een dichter brood. Het artikel raadt dit niet aan als eerste brood.</div>
+    <div class="hint" style="margin:0 0 10px">Samengevat uit het artikel. De hoeveelheden hieronder komen uit je invoer: <span id="plan-sum"></span> De verdeling over starter, autolyse en mengen volgt de verhoudingen uit het artikel (daar 917 g meel voor 2 broden van 900 g). Tijden zijn vanaf het begin van de dag. Volkoren rijst sneller en neemt meer water op dan wit meel, en geeft een dichter brood. Het artikel raadt dit niet aan als eerste brood.</div>
     <ol>
-      <li><b>Stevige starter (levain), 0 u:</b> 53 g volkorenmeel, 34 g water van 26 °C en 69 g starter tot een stevige bal kneden (65 % hydratatie). Laat 3 tot 4 uur rijzen bij ongeveer 26 °C, tot hij verdrievoudigd is, een koepel heeft en naar ei ruikt. Een vloeibare starter kan ook: neem dan minder water in het deeg.</li>
-      <li><b>Autolyse, na 1 uur:</b> 864 g volkorenmeel met 735 g water van 26 °C mengen tot er geen droog meel meer is. 90 tot 120 minuten warm laten rusten (korter blijft stug, langer verzwakt het gluten).</li>
-      <li><b>Mengen, na 3 uur:</b> levain in stukjes op het deeg, 25 g water erbij en ongeveer 10 minuten met de hand mengen. Dan 5 minuten rust, de laatste 25 g water met 19 g zout erbij en weer mengen, nog 5 minuten rust en een laatste ronde. Doel: deegtemperatuur 24 tot 25 °C en een goed ontwikkeld deeg.</li>
+      <li><b>Stevige starter (levain), 0 u:</b> <b class="v" data-v="lvFlour">–</b> g volkorenmeel, <b class="v" data-v="lvWater">–</b> g water van ongeveer 26 °C en <b class="v" data-v="lvStarter">–</b> g starter tot een stevige bal kneden (65 % hydratatie). Laat 3 tot 4 uur rijzen bij ongeveer 26 °C, tot hij verdrievoudigd is, een koepel heeft en naar ei ruikt. Een vloeibare starter kan ook: neem dan minder water in het deeg.</li>
+      <li><b>Autolyse, na 1 uur:</b> <b class="v" data-v="aFlour">–</b> g meel met <b class="v" data-v="aWater">–</b> g water van <b class="v" data-v="wTemp">–</b> °C mengen tot er geen droog meel meer is. 90 tot 120 minuten warm laten rusten (korter blijft stug, langer verzwakt het gluten).</li>
+      <li><b>Mengen, na 3 uur:</b> levain in stukjes op het deeg, <b class="v" data-v="mix">–</b> g water erbij en ongeveer 10 minuten met de hand mengen. Dan 5 minuten rust, de laatste <b class="v" data-v="mix">–</b> g water met <b class="v" data-v="salt">–</b> g zout erbij en weer mengen, nog 5 minuten rust en een laatste ronde. Doel: deegtemperatuur 24 tot 25 °C en een goed ontwikkeld deeg (samen <b class="v" data-v="dough">–</b> g deeg).</li>
       <li><b>Bulk, 3 tot 3,5 uur:</b> 60 minuten rusten, dan vouwen na 60, 90 en 120 minuten (natte handen), eventueel nog een keer bij 150 minuten. Mik op 30 tot 40 % groei. Volkoren verdubbelt niet: let op een licht bol, luchtig deeg dat zijn vorm houdt.</li>
-      <li><b>Verdelen en voorvormen:</b> zonder meel op het werkblad, in 2 gelijke stukken, tot rondjes. 30 tot 45 minuten laten rusten.</li>
+      <li><b>Verdelen en voorvormen:</b> zonder meel op het werkblad, in gelijke stukken (het artikel maakt 2 broden van ongeveer 900 g), tot rondjes. 30 tot 45 minuten laten rusten.</li>
       <li><b>Eindvorm:</b> strak opvouwen, tot een boule vormen en met de naad naar boven in een rijsmandje. Bestuif het mandje met rijstmeel (eventueel met roggemeel en grove zemelen).</li>
       <li><b>Koude rijs:</b> 10 minuten rusten en dan 10 tot 14 uur in de koelkast op 3 °C. Langer dan zo'n 14 uur geeft meer zuur en verzwakt het gluten. Direct uit de koelkast bakken.</li>
       <li><b>Bakken:</b> Dutch oven 1 uur voorverwarmen op de hoogste stand (260 °C), brood op bakpapier erin, insnijden onder 45°, deksel erop met een paar spuitjes water, en meteen terug naar 243 °C. 22 minuten met deksel, dan 14 minuten zonder. Bruint het te snel: de laatste 10 minuten op 232 °C.</li>
@@ -510,9 +510,29 @@ function renderResult() {
     .every(id => Number.isFinite(parseFloat(String(document.getElementById(id).value).replace(",", "."))));
   document.getElementById("lazy").classList.toggle("hide", !allFilled);
   renderTemp(r);
+  renderPlan(r);
   renderBulk(readInputs());
   renderStarter();
   return r;
+}
+
+/* Stappenplan volkoren: hoeveelheden uit de invoer, verdeeld volgens de verhoudingen van het artikel (917 g meel). */
+function renderPlan(r) {
+  const k = r.F / 917;
+  const lvFlour = 53 * k, lvWater = 34 * k, mixTotal = 50 * k;
+  const flourAdd = r.addWg + r.addWhite;
+  const vals = {
+    lvFlour: lvFlour, lvWater: lvWater, lvStarter: r.starter,
+    aFlour: Math.max(0, flourAdd - lvFlour),
+    aWater: Math.max(0, r.addWater - lvWater - mixTotal),
+    mix: mixTotal / 2, salt: r.salt, dough: r.doughWeight
+  };
+  document.querySelectorAll("#volk-plan .v").forEach(el => {
+    const key = el.dataset.v;
+    el.textContent = key === "wTemp" ? (r.waterTemp == null ? "–" : Math.round(r.waterTemp)) : round(vals[key]);
+  });
+  document.getElementById("plan-sum").textContent =
+    round(r.F) + " g meel, " + round(r.totalWater) + " g water, " + round(r.starter) + " g starter, " + round(r.salt) + " g zout.";
 }
 
 function renderTemp(r) {
@@ -573,8 +593,8 @@ document.getElementById("bulk-close").onclick = () => document.getElementById("b
 /* ---------- Soort brood ---------- */
 const KINDS = {
   sd:    { flour: 500, hyd: 75, starter: 20,  wg: 30,  salt: 2,   shyd: 100, stype: "wg", ddt: 26 },
-  // Artikel van Matthew James Duffy: 917 g meel, 89 % hydratatie, 69 g stevige starter (7,5 %, 65 % hydratatie, volkoren), 19 g zout
-  wg100: { flour: 917, hyd: 89, starter: 7.5, wg: 100, salt: 2.1, shyd: 65,  stype: "wg", ddt: 25 }
+  // Artikel van Matthew James Duffy (verhoudingen bij 917 g meel; hier 500 g): 89 % hydratatie, 69 g stevige starter (7,5 %, 65 % hydratatie, volkoren), 19 g zout
+  wg100: { flour: 500, hyd: 89, starter: 7.5, wg: 100, salt: 2.1, shyd: 65,  stype: "wg", ddt: 25 }
 };
 let kind = "sd";
 function setKind(k) {
@@ -585,7 +605,7 @@ function setKind(k) {
   document.getElementById("volk-plan").classList.toggle("hide", k !== "wg100");
   document.getElementById("bulk-art").classList.toggle("hide", k !== "wg100");
   document.getElementById("kind-note").textContent = k === "wg100"
-    ? "Ingevuld met de waarden uit het artikel (2 broden van 900 g). Je kunt alles nog aanpassen; het stappenplan staat hieronder."
+    ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 7,5 % starter), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
     : "Eigen invoer. Kies 100% volkoren om de waarden uit het artikel van Matthew James Duffy in te vullen; je kunt ze daarna nog aanpassen.";
   renderResult();
 }
