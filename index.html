@@ -186,7 +186,7 @@
       <li><b>Bakken:</b> Dutch oven 1 uur voorverwarmen op de hoogste stand (260 °C), brood op bakpapier erin, insnijden onder 45°, deksel erop met een paar spuitjes water, en meteen terug naar 243 °C. 22 minuten met deksel, dan 14 minuten zonder. Bruint het te snel: de laatste 10 minuten op 232 °C.</li>
       <li><b>Afkoelen:</b> klopt de onderkant hol, dan is het klaar. Een inwendige temperatuur noemt het artikel niet. Laat het brood helemaal afkoelen op een rooster voor het snijden.</li>
     </ol>
-    <div class="src">Bron: <a href="https://matthewjamesduffy.com/100-whole-wheat-sourdough/" target="_blank" rel="noopener">100% Whole Wheat Sourdough, Matthew James Duffy</a>. De app rekent zout als 2,1 % van het totale meel (19 g op 917 g); het artikel noemt 2,2 % van het autolyse-meel. Bij ander meel kan de hoeveelheid water anders uitpakken: het artikel gebruikt steengemalen meel en zegt dat fijner gemalen meel meer water opneemt.</div>
+    <div class="src">Bron: <a href="https://matthewjamesduffy.com/100-whole-wheat-sourdough/" target="_blank" rel="noopener">100% Whole Wheat Sourdough, Matthew James Duffy</a>. De app rekent met hele getallen: 8 % starter (artikel: 7,5 %) en 2 % zout (artikel: 2,1 % van het totale meel, 2,2 % van het autolyse-meel), en rondt de hoeveelheden af op hele grammen. Bij ander meel kan de hoeveelheid water anders uitpakken: het artikel gebruikt steengemalen meel en zegt dat fijner gemalen meel meer water opneemt.</div>
   </div>
   </div>
   </details>
@@ -532,6 +532,9 @@ const n = id => {
   return Number.isFinite(v) ? v : 0;
 };
 const round = x => Math.round(x * 10) / 10;
+// Bij 100% volkoren tonen we hele grammen (geen decimalen).
+const whole = () => !document.getElementById("volk-plan").classList.contains("hide");
+const shown = x => whole() ? Math.round(x) : round(x);
 
 /** Alle percentages als getal in %, bijv. 75 voor 75 %. */
 function calculate(i) {
@@ -598,13 +601,13 @@ function renderResult() {
     ["Volkorenmeel erbij", r.addWg],
     ["Witmeel erbij", r.addWhite],
     ["Zout", r.salt],
-  ].map(([k, v]) => `<tr><td>${k}</td><td>${round(v)} g</td></tr>`).join("");
+  ].map(([k, v]) => `<tr><td>${k}</td><td>${shown(v)} g</td></tr>`).join("");
   const subs = [
     ["Totaal meel", r.F],
     ["Totaal water", r.totalWater],
-  ].map(([k, v]) => `<tr class="sub"><td>${k}</td><td>${round(v)} g</td></tr>`).join("");
+  ].map(([k, v]) => `<tr class="sub"><td>${k}</td><td>${shown(v)} g</td></tr>`).join("");
   document.getElementById("result").innerHTML =
-    rows + subs + `<tr class="total"><td>Totaal deeggewicht</td><td>${round(r.doughWeight)} g</td></tr>`;
+    rows + subs + `<tr class="total"><td>Totaal deeggewicht</td><td>${shown(r.doughWeight)} g</td></tr>`;
   const w = document.getElementById("warn");
   w.classList.toggle("hide", r.warnings.length === 0);
   w.innerHTML = r.warnings.join("<br><br>");
@@ -637,12 +640,12 @@ function renderPlan(r) {
   });
   document.querySelectorAll("#plan .v").forEach(el => {
     const key = el.dataset.v;
-    el.textContent = key === "wTemp" ? (r.waterTemp == null ? "–" : Math.round(r.waterTemp)) : round(vals[key]);
+    el.textContent = key === "wTemp" ? (r.waterTemp == null ? "–" : Math.round(r.waterTemp)) : shown(vals[key]);
   });
   document.getElementById("sd-sum").textContent =
     round(r.F) + " g meel, " + round(r.totalWater) + " g water, " + round(r.starter) + " g starter, " + round(r.salt) + " g zout.";
   document.getElementById("plan-sum").textContent =
-    round(r.F) + " g meel, " + round(r.totalWater) + " g water, " + round(r.starter) + " g starter, " + round(r.salt) + " g zout.";
+    shown(r.F) + " g meel, " + shown(r.totalWater) + " g water, " + shown(r.starter) + " g starter, " + shown(r.salt) + " g zout.";
 }
 
 function renderTemp(r) {
@@ -703,8 +706,8 @@ document.getElementById("bulk-close").onclick = () => document.getElementById("b
 /* ---------- Soort brood ---------- */
 const KINDS = {
   sd:    { flour: 500, hyd: 75, starter: 20,  wg: 30,  salt: 2,   shyd: 100, stype: "wg", ddt: 26 },
-  // Artikel van Matthew James Duffy (verhoudingen bij 917 g meel; hier 500 g): 89 % hydratatie, 69 g stevige starter (7,5 %, 65 % hydratatie, volkoren), 19 g zout
-  wg100: { flour: 500, hyd: 89, starter: 7.5, wg: 100, salt: 2.1, shyd: 65,  stype: "wg", ddt: 25 }
+  // Artikel van Matthew James Duffy (verhoudingen bij 917 g meel; hier 500 g): 89 % hydratatie, 69 g stevige starter (7,5 %, hier afgerond op 8 %; 65 % hydratatie, volkoren), 19 g zout (hier 2 %)
+  wg100: { flour: 500, hyd: 89, starter: 8, wg: 100, salt: 2, shyd: 65,  stype: "wg", ddt: 25 }
 };
 let kind = "sd";
 function setKind(k) {
@@ -717,7 +720,7 @@ function setKind(k) {
   document.getElementById("plan-title").textContent = k === "wg100" ? "Stappenplan 100% volkoren" : "Stappenplan Tartine-stijl";
   document.getElementById("bulk-art").classList.toggle("hide", k !== "wg100");
   document.getElementById("kind-note").textContent = k === "wg100"
-    ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 7,5 % starter), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
+    ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 8 % starter, 2 % zout), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
     : "Eigen invoer. Kies 100% volkoren om de waarden uit het artikel van Matthew James Duffy in te vullen; je kunt ze daarna nog aanpassen.";
   renderResult();
 }

@@ -1,5 +1,5 @@
 // Cache de app-bestanden zodat hij ook zonder internet werkt.
-const CACHE = "zuurdesem-v20";
+const CACHE = "zuurdesem-v21";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
