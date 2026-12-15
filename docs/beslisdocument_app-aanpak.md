@@ -118,6 +118,7 @@
 - **Herziening 2026-12-15 (Noud): naam.** Het stappenplan bij Zuurdesem heet nu "Stappenplan in de stijl van Tartine" (was "Stappenplan Tartine-stijl"), in de kop, in de titel die bij het wisselen van soort brood wordt gezet en in de Tips-kaart met schema's.
 - **Herziening 2026-12-15 (Noud): toelichting weg uit het stappenplan.** De alinea over Fahrenheit/Celsius en over de tijden staat niet meer in de app; alleen de korte regel met bron blijft. De aanname (Fahrenheit, omgerekend) blijft hier vastgelegd: 75-80 °F = 24-27 °C, 500 °F = 260 °C, 450 °F = 232 °C.
 - **Herziening 2026-12-15 (Noud): levain-stap ingekort.** In de stap "Avond ervoor, levain" zijn de verwijzing naar het bedrag bij "Wat je afweegt" en de opmerking over de eetlepel oude starter van het origineel weggehaald. "Luchtig en bol" is vervangen door "wacht tot de starter minimaal verdubbeld is"; de drijfproef blijft.
+- **Herziening 2026-12-15 (Noud): watertemperatuur uit de autolyse-stap.** "(ongeveer 31 °C)" is weggehaald uit de stap Autolyse in het stappenplan in de stijl van Tartine; de temperatuur staat nog wel in de kaart Watertemperatuur.
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
