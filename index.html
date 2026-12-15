@@ -164,7 +164,7 @@
   </div>
 
   <details class="card tipcard" id="plan">
-  <summary id="plan-title">Stappenplan Tartine-stijl</summary>
+  <summary id="plan-title">Stappenplan in de stijl van Tartine</summary>
   <div class="tbody">
   <div id="sd-plan">
     <div class="hint" style="margin:0 0 10px">Stappenplan in de stijl van Tartine, in eigen woorden naar het recept van Tartine Bakery (<span id="sd-sum"></span>). De hoeveelheden komen uit je invoer; de verdeling over levain, autolyse en mengen volgt de verhoudingen van het origineel (daar 1000 g meel voor 2 broden). Temperaturen staan op de bronpagina zonder eenheid: ik ga uit van Fahrenheit en reken om (75 tot 80 °F is 24 tot 27 °C, 500 °F is 260 °C, 450 °F is 232 °C). Tijden zijn vanaf het begin van de dag; het levain staat eerst, de avond ervoor.</div>
@@ -363,7 +363,7 @@
     <div class="tbody">
       <p><b>De kern:</b> het deeg bepaalt, niet de klok. Een bakschema is een voorbeeld: je kunt het verschuiven met de koelkast, met de temperatuur en met hoeveel starter je gebruikt. De tijden hieronder zijn voorbeelden, geen vaste regels.</p>
 
-      <p><b>Schema 1: Tartine-stijl, avond starten, de volgende dag bakken</b> (zoals in het stappenplan bij Zuurdesem)</p>
+      <p><b>Schema 1: stappenplan in de stijl van Tartine, avond starten, de volgende dag bakken</b> (het stappenplan bij Zuurdesem)</p>
       <ol>
         <li>Avond ervoor, bijvoorbeeld 21:00: levain bouwen, 12 uur laten staan.</li>
         <li>9:00 autolyse (25 tot 40 minuten), daarna zout en water erbij.</li>
@@ -896,7 +896,7 @@ function setKind(k) {
   document.querySelectorAll("#kinds .chip").forEach(c => c.classList.toggle("on", c.dataset.kind === k));
   document.getElementById("volk-plan").classList.toggle("hide", k !== "wg100");
   document.getElementById("sd-plan").classList.toggle("hide", k === "wg100");
-  document.getElementById("plan-title").textContent = k === "wg100" ? "Stappenplan 100% volkoren" : "Stappenplan Tartine-stijl";
+  document.getElementById("plan-title").textContent = k === "wg100" ? "Stappenplan 100% volkoren" : "Stappenplan in de stijl van Tartine";
   document.getElementById("bulk-art").classList.toggle("hide", k !== "wg100");
   document.getElementById("kind-note").textContent = k === "wg100"
     ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 8 % starter, 2 % zout), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
