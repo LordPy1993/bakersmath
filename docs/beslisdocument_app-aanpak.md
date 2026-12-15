@@ -121,6 +121,7 @@
 - **Herziening 2026-12-15 (Noud): watertemperatuur uit de autolyse-stap.** "(ongeveer 31 °C)" is weggehaald uit de stap Autolyse in het stappenplan in de stijl van Tartine; de temperatuur staat nog wel in de kaart Watertemperatuur.
 - **Herziening 2026-12-15 (Noud): warme plek uit de bulkstap.** "op een warme plek, bij voorkeur 24 tot 27 °C" is weggehaald uit de bulkstap van het stappenplan in de stijl van Tartine ("vervang door het woordje weg", opgevat als: schrappen). De stap begint nu met "dek af en laat 30 minuten rijzen".
 - **Herziening 2026-12-15 (Noud): tekst bulkstap vastgesteld.** Noud plakte de gewenste tekst van de bulkstap in het stappenplan in de stijl van Tartine; die is letterlijk overgenomen, inclusief de nieuwe slotzin dat je misschien 45 minuten of langer moet wachten tussen het vouwen. De Uitleg-links erachter zijn blijven staan.
+- **Herziening 2026-12-15 (Noud): tekst "Verdelen en voorvormen".** De stap is vervangen door Nouds tekst: werkblad licht bemeelde, deeg erop storten, bovenkant bestuiven, in 2 gelijke stukken snijden (bij twee broden) en daarna kiezen tussen een korte benchrest of meteen vormen. Daarmee vervalt de vaste rust van 30 minuten uit het origineel en het omdraaien en vouwen van de snijranden (aangenomen als bedoeld; typefout "hetwerkblad" gecorrigeerd).
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
