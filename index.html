@@ -110,7 +110,11 @@
   .tipcard a{color:var(--deepgreen);font-weight:700}
   .diagram{display:block;width:100%;height:auto;margin:8px 0;background:var(--pale);border:2.5px solid var(--ink);border-radius:12px}
   .tag{display:inline-block;background:var(--pale);border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;padding:0 7px;margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
-  #tip-folds,#tip-starter{scroll-margin-top:80px}
+  #tip-folds,#tip-starter,#tip-vormen{scroll-margin-top:80px}
+  .vid{margin:0 0 14px}
+  .vid-box{position:relative;aspect-ratio:16/9;background:var(--ink);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+  .vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid-box button{position:absolute;inset:0;width:100%;height:100%;background:var(--pale);color:var(--ink);font-size:17px;font-weight:900;border-radius:0;box-shadow:none}
   .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   #volk-plan ol{margin:0 0 10px;padding-left:20px}
   #volk-plan li{margin-bottom:8px;font-size:15px}
@@ -170,7 +174,7 @@
       <li><b>Mengen, na 30 minuten:</b> strooi <b class="v" data-v="salt">–</b> g zout over het deeg, giet er <b class="v" data-v="sdMix">–</b> g water bij en knijp het erdoor. Dan met de hand rond de kom uitrekken en vouwen (pakken, trekken, duwen), 5 tot 10 keer, tot het deeg heel plakkerig en samenhangend is. Overbrengen naar een bak (samen <b class="v" data-v="dough">–</b> g deeg).</li>
       <li><b>Bulk, ongeveer 4 uur:</b> vier keer rekken en vouwen, om de 30 minuten (na 30, 60, 90 en 120 minuten), flink. Dan ongeveer 2 uur rusten. Mik op 20 tot 30 % groei met veel kleine luchtbelletjes. De tijd hangt van je keukentemperatuur af; kijk ook naar de bulktijd hieronder. <b>Het deeg bepaalt, niet de klok:</b> werk met de gluten mee. Geeft het deeg niet mee, wacht dan met coil folds, rekken en vouwen of kneden. Laat het tussen de manipulaties door rusten: soms elke 30 minuten, soms maar een keer per uur. <a href="#" class="goto-folds">Uitleg bij Tips</a>.</li>
       <li><b>Voorvormen:</b> zonder meel op het werkblad, het deeg in 2 helften (bij een klein brood: laat het heel), de randen naar binnen vouwen, omdraaien en tot een losse bol rollen. 30 minuten rusten onder een omgekeerde kom. Is de bol plat uitgelopen, vorm dan nog een keer voor en laat 40 minuten rusten.</li>
-      <li><b>Eindvorm:</b> bestuif de bovenkant, draai om, vouw in derden en draai de bol over een schoon werkblad voor spanning. Leg met de naad omhoog in een mandje met rijstmeel.</li>
+      <li><b>Eindvorm:</b> bestuif de bovenkant, draai om, vouw in derden en draai de bol over een schoon werkblad voor spanning. Leg met de naad omhoog in een mandje met rijstmeel. <a href="#" data-tip="tip-vormen">Video's bij Tips</a>.</li>
       <li><b>Koude rijs:</b> mandje in een plastic zak in de koelkast. Het boek noemt 8 uur, Leo vindt 18 tot 20 uur het mooist (opener kruim, meer smaak). Direct uit de koelkast bakken.</li>
       <li><b>Bakken:</b> oven op 230 °C met het rek onderin; brood op bakpapier in de hete Dutch oven (Leo gebruikt een Lodge combo cooker), insnijden, deksel erop. 20 minuten met deksel, dan 35 minuten zonder, tot donkerbruin. Hij zegt dat dit anders is dan in het boek door zijn hoogte en klimaat. Een inwendige temperatuur noemt het recept niet.</li>
       <li><b>Afkoelen:</b> minstens 1 uur op een rooster voor het snijden.</li>
@@ -185,7 +189,7 @@
       <li><b>Mengen, na 3 uur:</b> levain in stukjes op het deeg, <b class="v" data-v="mix">–</b> g water erbij en ongeveer 10 minuten met de hand mengen. Dan 5 minuten rust, de laatste <b class="v" data-v="mix">–</b> g water met <b class="v" data-v="salt">–</b> g zout erbij en weer mengen, nog 5 minuten rust en een laatste ronde. Doel: deegtemperatuur 24 tot 25 °C en een goed ontwikkeld deeg (samen <b class="v" data-v="dough">–</b> g deeg).</li>
       <li><b>Bulk, 3 tot 3,5 uur:</b> 60 minuten rusten, dan vouwen na 60, 90 en 120 minuten (natte handen), eventueel nog een keer bij 150 minuten. Mik op 30 tot 40 % groei. Volkoren verdubbelt niet: let op een licht bol, luchtig deeg dat zijn vorm houdt. <b>Het deeg bepaalt, niet de klok:</b> werk met de gluten mee. Geeft het deeg niet mee, wacht dan met coil folds, rekken en vouwen of kneden. Laat het tussen de manipulaties door rusten: soms elke 30 minuten, soms maar een keer per uur. De tijden voor het vouwen hierboven zijn dus een richtlijn. <a href="#" class="goto-folds">Uitleg bij Tips</a>.</li>
       <li><b>Verdelen en voorvormen:</b> zonder meel op het werkblad, in gelijke stukken (het artikel maakt 2 broden van ongeveer 900 g), tot rondjes. 30 tot 45 minuten laten rusten.</li>
-      <li><b>Eindvorm:</b> strak opvouwen, tot een boule vormen en met de naad naar boven in een rijsmandje. Bestuif het mandje met rijstmeel (eventueel met roggemeel en grove zemelen).</li>
+      <li><b>Eindvorm:</b> strak opvouwen, tot een boule vormen en met de naad naar boven in een rijsmandje. Bestuif het mandje met rijstmeel (eventueel met roggemeel en grove zemelen). <a href="#" data-tip="tip-vormen">Video's bij Tips</a>.</li>
       <li><b>Koude rijs:</b> 10 minuten rusten en dan 10 tot 14 uur in de koelkast op 3 °C. Langer dan zo'n 14 uur geeft meer zuur en verzwakt het gluten. Direct uit de koelkast bakken.</li>
       <li><b>Bakken:</b> Dutch oven 1 uur voorverwarmen op de hoogste stand (260 °C), brood op bakpapier erin, insnijden onder 45°, deksel erop met een paar spuitjes water, en meteen terug naar 243 °C. 22 minuten met deksel, dan 14 minuten zonder. Bruint het te snel: de laatste 10 minuten op 232 °C.</li>
       <li><b>Afkoelen:</b> klopt de onderkant hol, dan is het klaar. Een inwendige temperatuur noemt het artikel niet. Laat het brood helemaal afkoelen op een rooster voor het snijden.</li>
@@ -507,6 +511,23 @@
     </div>
   </details>
 
+  <details class="card tipcard" id="tip-vormen">
+    <summary>Vormen: twee video's</summary>
+    <div class="tbody">
+      <p>Twee korte video's over het vormen van een zuurdesembrood: een ovaal brood en een rond brood in een mandje (banneton). Ze laden pas als je op Afspelen tikt.</p>
+      <div class="vid">
+        <div class="vid-box"><button type="button" data-vimeo="760893400?h=463c53b7f3" data-title="Sourdough Shaping - Oval">▶ Afspelen: ovaal vormen</button></div>
+        <div class="hint" style="margin:6px 0 0">Sourdough Shaping - Oval (55 sec)</div>
+      </div>
+      <div class="vid">
+        <div class="vid-box"><button type="button" data-vimeo="760891444?h=5faaced7bb" data-title="Sourdough Shaping - Round Banneton">▶ Afspelen: rond vormen in een mandje</button></div>
+        <div class="hint" style="margin:6px 0 0">Sourdough Shaping - Round Banneton (49 sec)</div>
+      </div>
+      <div class="hint" style="margin:0 0 6px"><b>Let op:</b> de video's komen van Vimeo. Als je afspeelt, laadt de speler van Vimeo en heb je internet nodig; Vimeo kan dan cookies plaatsen (ik vraag Vimeo dat niet te volgen, maar dat is een verzoek). Offline werken ze niet.</div>
+      <div class="src">Video's van <a href="https://vimeo.com/nicolagallowayfood" target="_blank" rel="noopener">Nicola Galloway Food</a> op Vimeo, ingesloten met de speler van Vimeo; de video's zijn van haar, niet van deze app. Verdwijnen ze, dan heeft de maker ze offline gehaald of het insluiten uitgezet.</div>
+    </div>
+  </details>
+
   <details class="card tipcard">
     <summary>Insnijden</summary>
     <div class="tbody">
@@ -805,6 +826,16 @@ function setKind(k) {
     : "Eigen invoer. Kies 100% volkoren om de waarden uit het artikel van Matthew James Duffy in te vullen; je kunt ze daarna nog aanpassen.";
   renderResult();
 }
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-vimeo]"); if (!b) return;
+  const f = document.createElement("iframe");
+  f.src = "https://player.vimeo.com/video/" + b.dataset.vimeo + "&dnt=1";
+  f.title = b.dataset.title;
+  f.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+  f.setAttribute("allowfullscreen", "");
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  b.replaceWith(f);
+});
 document.addEventListener("click", ev => {
   const t = ev.target.closest("a[data-tip]"); if (!t) return;
   ev.preventDefault();
