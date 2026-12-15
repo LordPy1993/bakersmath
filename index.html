@@ -138,7 +138,7 @@
       <button type="button" class="chip on" data-kind="sd">Zuurdesem (standaard)</button>
       <button type="button" class="chip" data-kind="wg100">100% volkoren</button>
     </div>
-    <div id="kind-note" class="hint" style="margin:8px 0 0">Eigen invoer. Kies 100% volkoren om de waarden uit het artikel van Matthew James Duffy in te vullen; je kunt ze daarna nog aanpassen.</div>
+    <div id="kind-note" class="hint" style="margin:8px 0 0;display:none"></div>
   </div>
 
   <div class="card">
@@ -900,7 +900,8 @@ function setKind(k) {
   document.getElementById("bulk-art").classList.toggle("hide", k !== "wg100");
   document.getElementById("kind-note").textContent = k === "wg100"
     ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 8 % starter, 2 % zout), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
-    : "Eigen invoer. Kies 100% volkoren om de waarden uit het artikel van Matthew James Duffy in te vullen; je kunt ze daarna nog aanpassen.";
+    : "";
+  document.getElementById("kind-note").style.display = k === "wg100" ? "" : "none";
   renderResult();
 }
 document.addEventListener("click", ev => {
