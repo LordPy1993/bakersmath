@@ -110,7 +110,7 @@
   .tipcard a{color:var(--deepgreen);font-weight:700}
   .diagram{display:block;width:100%;height:auto;margin:8px 0;background:var(--pale);border:2.5px solid var(--ink);border-radius:12px}
   .tag{display:inline-block;background:var(--pale);border:2px solid var(--ink);border-radius:999px;font-size:11px;font-weight:800;padding:0 7px;margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
-  #tip-folds,#tip-starter,#tip-vormen{scroll-margin-top:80px}
+  .tipcard{scroll-margin-top:80px}
   .vid{margin:0 0 14px}
   .vid-box{position:relative;aspect-ratio:16/9;background:var(--ink);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
   .vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -169,30 +169,30 @@
   <div id="sd-plan">
     <div class="hint" style="margin:0 0 10px">Stappenplan in de stijl van Tartine, zoals Maurizio Leo (The Perfect Loaf) het uitwerkt: <span id="sd-sum"></span> De hoeveelheden komen uit je invoer. De verdeling over starter, autolyse en mengen volgt zijn verhoudingen (daar 1000 g meel: 70 % wit, 30 % volkoren, 79 % hydratatie, 250 g levain). Tijden zijn vanaf het begin van de dag; de avond ervoor staat eerst. Zijn recept maakt 2 broden.</div>
     <ol>
-      <li><b>Avond ervoor, levain:</b> meng <b class="v" data-v="sdOld">–</b> g oude starter, <b class="v" data-v="sdFlour">–</b> g volkorenmeel en <b class="v" data-v="sdWater">–</b> g water (samen <b class="v" data-v="lvTotal">–</b> g levain, het bedrag dat je hierboven als starter afweegt). Dek licht af en laat een nacht op het aanrecht staan. Leo voedt zijn starter met roggemeel; het boek gebruikt half volkoren en half wit. <b>Maak het levain iets groter dan nodig en houd 20 tot 30 g over</b> voor de volgende keer. <a href="#" data-tip="tip-starter">Meer bij Tips</a>.</li>
-      <li><b>Autolyse, 0 u:</b> doe het levain in een grote kom, voeg <b class="v" data-v="sdAWater">–</b> g water toe en verdeel het met de hand. Voeg <b class="v" data-v="sdAWg">–</b> g volkorenmeel en <b class="v" data-v="sdAWhite">–</b> g witmeel toe en meng tot er geen droog meel is. Deksel erop en 30 minuten rusten. Een meel-water-rust, geen echte autolyse; later laat hij het levain er zelf weg.</li>
-      <li><b>Mengen, na 30 minuten:</b> strooi <b class="v" data-v="salt">–</b> g zout over het deeg, giet er <b class="v" data-v="sdMix">–</b> g water bij en knijp het erdoor. Dan met de hand rond de kom uitrekken en vouwen (pakken, trekken, duwen), 5 tot 10 keer, tot het deeg heel plakkerig en samenhangend is. Overbrengen naar een bak (samen <b class="v" data-v="dough">–</b> g deeg).</li>
-      <li><b>Bulk, ongeveer 4 uur:</b> vier keer rekken en vouwen, om de 30 minuten (na 30, 60, 90 en 120 minuten), flink. Dan ongeveer 2 uur rusten. Mik op 20 tot 30 % groei met veel kleine luchtbelletjes. De tijd hangt van je keukentemperatuur af; kijk ook naar de bulktijd hieronder. <b>Het deeg bepaalt, niet de klok:</b> werk met de gluten mee. Geeft het deeg niet mee, wacht dan met coil folds, rekken en vouwen of kneden. Laat het tussen de manipulaties door rusten: soms elke 30 minuten, soms maar een keer per uur. <a href="#" class="goto-folds">Uitleg bij Tips</a>.</li>
+      <li><b>Avond ervoor, levain:</b> meng <b class="v" data-v="sdOld">–</b> g oude starter, <b class="v" data-v="sdFlour">–</b> g volkorenmeel en <b class="v" data-v="sdWater">–</b> g water (samen <b class="v" data-v="lvTotal">–</b> g levain, het bedrag dat je hierboven als starter afweegt). Dek licht af en laat een nacht op het aanrecht staan. Leo voedt zijn starter met roggemeel; het boek gebruikt half volkoren en half wit. <b>Maak het levain iets groter dan nodig en houd 20 tot 30 g over</b> voor de volgende keer. <a href="#" data-tip="tip-starter">Uitleg bij Tips (starter bewaren)</a> · <a href="#" data-tip="tip-chem">Uitleg bij Tips (fermentatie)</a>.</li>
+      <li><b>Autolyse, 0 u:</b> doe het levain in een grote kom, voeg <b class="v" data-v="sdAWater">–</b> g water toe en verdeel het met de hand. Voeg <b class="v" data-v="sdAWg">–</b> g volkorenmeel en <b class="v" data-v="sdAWhite">–</b> g witmeel toe en meng tot er geen droog meel is. Deksel erop en 30 minuten rusten. Een meel-water-rust, geen echte autolyse; later laat hij het levain er zelf weg. <a href="#" data-tip="tip-chem">Uitleg bij Tips (gluten en meel)</a>.</li>
+      <li><b>Mengen, na 30 minuten:</b> strooi <b class="v" data-v="salt">–</b> g zout over het deeg, giet er <b class="v" data-v="sdMix">–</b> g water bij en knijp het erdoor. Dan met de hand rond de kom uitrekken en vouwen (pakken, trekken, duwen), 5 tot 10 keer, tot het deeg heel plakkerig en samenhangend is. Overbrengen naar een bak (samen <b class="v" data-v="dough">–</b> g deeg). <a href="#" data-tip="tip-folds">Uitleg bij Tips (vouwen en kneden)</a>.</li>
+      <li><b>Bulk, ongeveer 4 uur:</b> vier keer rekken en vouwen, om de 30 minuten (na 30, 60, 90 en 120 minuten), flink. Dan ongeveer 2 uur rusten. Mik op 20 tot 30 % groei met veel kleine luchtbelletjes. De tijd hangt van je keukentemperatuur af; kijk ook naar de bulktijd hieronder. <b>Het deeg bepaalt, niet de klok:</b> werk met de gluten mee. Geeft het deeg niet mee, wacht dan met coil folds, rekken en vouwen of kneden. Laat het tussen de manipulaties door rusten: soms elke 30 minuten, soms maar een keer per uur. <a href="#" data-tip="tip-folds">Uitleg bij Tips (vouwen en kneden)</a> · <a href="#" data-tip="tip-zintuigen">Uitleg bij Tips (de klok loslaten)</a> · <a href="#" data-tip="tip-chem">Uitleg bij Tips (fermentatie)</a>.</li>
       <li><b>Voorvormen:</b> zonder meel op het werkblad, het deeg in 2 helften (bij een klein brood: laat het heel), de randen naar binnen vouwen, omdraaien en tot een losse bol rollen. 30 minuten rusten onder een omgekeerde kom. Is de bol plat uitgelopen, vorm dan nog een keer voor en laat 40 minuten rusten.</li>
-      <li><b>Eindvorm:</b> bestuif de bovenkant, draai om, vouw in derden en draai de bol over een schoon werkblad voor spanning. Leg met de naad omhoog in een mandje met rijstmeel. <a href="#" data-tip="tip-vormen">Video's bij Tips</a>.</li>
+      <li><b>Eindvorm:</b> bestuif de bovenkant, draai om, vouw in derden en draai de bol over een schoon werkblad voor spanning. Leg met de naad omhoog in een mandje met rijstmeel. <a href="#" data-tip="tip-vormen">Uitleg bij Tips (video's)</a> · <a href="#" data-tip="tip-materialen">Uitleg bij Tips (materialen)</a>.</li>
       <li><b>Koude rijs:</b> mandje in een plastic zak in de koelkast. Het boek noemt 8 uur, Leo vindt 18 tot 20 uur het mooist (opener kruim, meer smaak). Direct uit de koelkast bakken.</li>
-      <li><b>Bakken:</b> oven op 230 °C met het rek onderin; brood op bakpapier in de hete Dutch oven (Leo gebruikt een Lodge combo cooker), insnijden, deksel erop. 20 minuten met deksel, dan 35 minuten zonder, tot donkerbruin. Hij zegt dat dit anders is dan in het boek door zijn hoogte en klimaat. Een inwendige temperatuur noemt het recept niet.</li>
-      <li><b>Afkoelen:</b> minstens 1 uur op een rooster voor het snijden.</li>
+      <li><b>Bakken:</b> oven op 230 °C met het rek onderin; brood op bakpapier in de hete Dutch oven (Leo gebruikt een Lodge combo cooker), insnijden, deksel erop. 20 minuten met deksel, dan 35 minuten zonder, tot donkerbruin. Hij zegt dat dit anders is dan in het boek door zijn hoogte en klimaat. Een inwendige temperatuur noemt het recept niet. <a href="#" data-tip="tip-stoom">Uitleg bij Tips (stoom)</a> · <a href="#" data-tip="tip-insnijden">Uitleg bij Tips (insnijden)</a> · <a href="#" data-tip="tip-score">Uitleg bij Tips (7-minute score)</a> · <a href="#" data-tip="tip-materialen">Uitleg bij Tips (materialen)</a>.</li>
+      <li><b>Afkoelen:</b> minstens 1 uur op een rooster voor het snijden. <a href="#" data-tip="tip-nabakken">Uitleg bij Tips (na het bakken)</a> · <a href="#" data-tip="tip-parbake">Uitleg bij Tips (parbaken)</a> · <a href="#" data-tip="tip-store">Uitleg bij Tips (bewaren)</a>.</li>
     </ol>
     <div class="src">Bron: <a href="https://www.theperfectloaf.com/tartine-sourdough-country-loaf-bread-recipe" target="_blank" rel="noopener">Tartine Sourdough Country Bread Recipe, Maurizio Leo</a>, een aangepaste versie; het boek van Chad Robertson heb ik niet kunnen lezen. Het recept noemt geen temperaturen voor water, keuken of koelkast: gebruik hierboven de berekende watertemperatuur. De levain-verdeling (12 % oude starter) volgt zijn 31 g op 257 g.</div>
   </div>
   <div id="volk-plan" class="hide">
     <div class="hint" style="margin:0 0 10px">Samengevat uit het artikel. De hoeveelheden hieronder komen uit je invoer: <span id="plan-sum"></span> De verdeling over starter, autolyse en mengen volgt de verhoudingen uit het artikel (daar 917 g meel voor 2 broden van 900 g). Tijden zijn vanaf het begin van de dag. Volkoren rijst sneller en neemt meer water op dan wit meel, en geeft een dichter brood. Het artikel raadt dit niet aan als eerste brood.</div>
     <ol>
-      <li><b>Stevige starter (levain), 0 u:</b> <b class="v" data-v="lvFlour">–</b> g volkorenmeel, <b class="v" data-v="lvWater">–</b> g water van ongeveer 26 °C en <b class="v" data-v="lvStarter">–</b> g starter tot een stevige bal kneden (65 % hydratatie). Laat 3 tot 4 uur rijzen bij ongeveer 26 °C, tot hij verdrievoudigd is, een koepel heeft en naar ei ruikt. Een vloeibare starter kan ook: neem dan minder water in het deeg. <b>Maak iets meer levain dan nodig en houd 20 tot 30 g over</b> voor de volgende keer; het artikel bouwt ook met een buffer. <a href="#" data-tip="tip-starter">Meer bij Tips</a>.</li>
-      <li><b>Autolyse, na 1 uur:</b> <b class="v" data-v="aFlour">–</b> g meel met <b class="v" data-v="aWater">–</b> g water van <b class="v" data-v="wTemp">–</b> °C mengen tot er geen droog meel meer is. 90 tot 120 minuten warm laten rusten (korter blijft stug, langer verzwakt het gluten).</li>
-      <li><b>Mengen, na 3 uur:</b> levain in stukjes op het deeg, <b class="v" data-v="mix">–</b> g water erbij en ongeveer 10 minuten met de hand mengen. Dan 5 minuten rust, de laatste <b class="v" data-v="mix">–</b> g water met <b class="v" data-v="salt">–</b> g zout erbij en weer mengen, nog 5 minuten rust en een laatste ronde. Doel: deegtemperatuur 24 tot 25 °C en een goed ontwikkeld deeg (samen <b class="v" data-v="dough">–</b> g deeg).</li>
-      <li><b>Bulk, 3 tot 3,5 uur:</b> 60 minuten rusten, dan vouwen na 60, 90 en 120 minuten (natte handen), eventueel nog een keer bij 150 minuten. Mik op 30 tot 40 % groei. Volkoren verdubbelt niet: let op een licht bol, luchtig deeg dat zijn vorm houdt. <b>Het deeg bepaalt, niet de klok:</b> werk met de gluten mee. Geeft het deeg niet mee, wacht dan met coil folds, rekken en vouwen of kneden. Laat het tussen de manipulaties door rusten: soms elke 30 minuten, soms maar een keer per uur. De tijden voor het vouwen hierboven zijn dus een richtlijn. <a href="#" class="goto-folds">Uitleg bij Tips</a>.</li>
+      <li><b>Stevige starter (levain), 0 u:</b> <b class="v" data-v="lvFlour">–</b> g volkorenmeel, <b class="v" data-v="lvWater">–</b> g water van ongeveer 26 °C en <b class="v" data-v="lvStarter">–</b> g starter tot een stevige bal kneden (65 % hydratatie). Laat 3 tot 4 uur rijzen bij ongeveer 26 °C, tot hij verdrievoudigd is, een koepel heeft en naar ei ruikt. Een vloeibare starter kan ook: neem dan minder water in het deeg. <b>Maak iets meer levain dan nodig en houd 20 tot 30 g over</b> voor de volgende keer; het artikel bouwt ook met een buffer. <a href="#" data-tip="tip-starter">Uitleg bij Tips (starter bewaren)</a> · <a href="#" data-tip="tip-chem">Uitleg bij Tips (fermentatie)</a>.</li>
+      <li><b>Autolyse, na 1 uur:</b> <b class="v" data-v="aFlour">–</b> g meel met <b class="v" data-v="aWater">–</b> g water van <b class="v" data-v="wTemp">–</b> °C mengen tot er geen droog meel meer is. 90 tot 120 minuten warm laten rusten (korter blijft stug, langer verzwakt het gluten). <a href="#" data-tip="tip-chem">Uitleg bij Tips (gluten en meel)</a>.</li>
+      <li><b>Mengen, na 3 uur:</b> levain in stukjes op het deeg, <b class="v" data-v="mix">–</b> g water erbij en ongeveer 10 minuten met de hand mengen. Dan 5 minuten rust, de laatste <b class="v" data-v="mix">–</b> g water met <b class="v" data-v="salt">–</b> g zout erbij en weer mengen, nog 5 minuten rust en een laatste ronde. Doel: deegtemperatuur 24 tot 25 °C en een goed ontwikkeld deeg (samen <b class="v" data-v="dough">–</b> g deeg). <a href="#" data-tip="tip-folds">Uitleg bij Tips (vouwen en kneden)</a>.</li>
+      <li><b>Bulk, 3 tot 3,5 uur:</b> 60 minuten rusten, dan vouwen na 60, 90 en 120 minuten (natte handen), eventueel nog een keer bij 150 minuten. Mik op 30 tot 40 % groei. Volkoren verdubbelt niet: let op een licht bol, luchtig deeg dat zijn vorm houdt. <b>Het deeg bepaalt, niet de klok:</b> werk met de gluten mee. Geeft het deeg niet mee, wacht dan met coil folds, rekken en vouwen of kneden. Laat het tussen de manipulaties door rusten: soms elke 30 minuten, soms maar een keer per uur. De tijden voor het vouwen hierboven zijn dus een richtlijn. <a href="#" data-tip="tip-folds">Uitleg bij Tips (vouwen en kneden)</a> · <a href="#" data-tip="tip-zintuigen">Uitleg bij Tips (de klok loslaten)</a> · <a href="#" data-tip="tip-chem">Uitleg bij Tips (fermentatie)</a>.</li>
       <li><b>Verdelen en voorvormen:</b> zonder meel op het werkblad, in gelijke stukken (het artikel maakt 2 broden van ongeveer 900 g), tot rondjes. 30 tot 45 minuten laten rusten.</li>
-      <li><b>Eindvorm:</b> strak opvouwen, tot een boule vormen en met de naad naar boven in een rijsmandje. Bestuif het mandje met rijstmeel (eventueel met roggemeel en grove zemelen). <a href="#" data-tip="tip-vormen">Video's bij Tips</a>.</li>
+      <li><b>Eindvorm:</b> strak opvouwen, tot een boule vormen en met de naad naar boven in een rijsmandje. Bestuif het mandje met rijstmeel (eventueel met roggemeel en grove zemelen). <a href="#" data-tip="tip-vormen">Uitleg bij Tips (video's)</a> · <a href="#" data-tip="tip-materialen">Uitleg bij Tips (materialen)</a>.</li>
       <li><b>Koude rijs:</b> 10 minuten rusten en dan 10 tot 14 uur in de koelkast op 3 °C. Langer dan zo'n 14 uur geeft meer zuur en verzwakt het gluten. Direct uit de koelkast bakken.</li>
-      <li><b>Bakken:</b> Dutch oven 1 uur voorverwarmen op de hoogste stand (260 °C), brood op bakpapier erin, insnijden onder 45°, deksel erop met een paar spuitjes water, en meteen terug naar 243 °C. 22 minuten met deksel, dan 14 minuten zonder. Bruint het te snel: de laatste 10 minuten op 232 °C.</li>
-      <li><b>Afkoelen:</b> klopt de onderkant hol, dan is het klaar. Een inwendige temperatuur noemt het artikel niet. Laat het brood helemaal afkoelen op een rooster voor het snijden.</li>
+      <li><b>Bakken:</b> Dutch oven 1 uur voorverwarmen op de hoogste stand (260 °C), brood op bakpapier erin, insnijden onder 45°, deksel erop met een paar spuitjes water, en meteen terug naar 243 °C. 22 minuten met deksel, dan 14 minuten zonder. Bruint het te snel: de laatste 10 minuten op 232 °C. <a href="#" data-tip="tip-stoom">Uitleg bij Tips (stoom)</a> · <a href="#" data-tip="tip-insnijden">Uitleg bij Tips (insnijden)</a> · <a href="#" data-tip="tip-score">Uitleg bij Tips (7-minute score)</a> · <a href="#" data-tip="tip-materialen">Uitleg bij Tips (materialen)</a>.</li>
+      <li><b>Afkoelen:</b> klopt de onderkant hol, dan is het klaar. Een inwendige temperatuur noemt het artikel niet. Laat het brood helemaal afkoelen op een rooster voor het snijden. <a href="#" data-tip="tip-nabakken">Uitleg bij Tips (na het bakken)</a> · <a href="#" data-tip="tip-parbake">Uitleg bij Tips (parbaken)</a> · <a href="#" data-tip="tip-store">Uitleg bij Tips (bewaren)</a>.</li>
     </ol>
     <div class="src">Bron: <a href="https://matthewjamesduffy.com/100-whole-wheat-sourdough/" target="_blank" rel="noopener">100% Whole Wheat Sourdough, Matthew James Duffy</a>. De app rekent met hele getallen: 8 % starter (artikel: 7,5 %) en 2 % zout (artikel: 2,1 % van het totale meel, 2,2 % van het autolyse-meel), en rondt de hoeveelheden af op hele grammen. Bij ander meel kan de hoeveelheid water anders uitpakken: het artikel gebruikt steengemalen meel en zegt dat fijner gemalen meel meer water opneemt.</div>
   </div>
@@ -302,7 +302,7 @@
       <li>Weeg de oude starter af, voeg meel en water toe, roer goed en laat afgedekt staan op de gekozen temperatuur.</li>
       <li>De piek is het moment dat de starter het hoogst staat, met een koepel die net begint in te zakken. Kijk daarop in plaats van alleen op de klok: de sterkte van je starter en het soort meel veranderen de tijd.</li>
       <li>Gebruik de starter op of vlak voor zijn piek voor het beste resultaat.</li>
-      <li><b>Houd altijd wat starter over:</b> voed iets meer dan je nodig hebt (tel zelf bijvoorbeeld 20 tot 30 g bij de gewenste hoeveelheid op) en bewaar wat overblijft voor de volgende keer. <a href="#" data-tip="tip-starter">Meer bij Tips</a>. Bewaren in de koelkast en indrogen staat daar ook.</li>
+      <li><b>Houd altijd wat starter over:</b> voed iets meer dan je nodig hebt (tel zelf bijvoorbeeld 20 tot 30 g bij de gewenste hoeveelheid op) en bewaar wat overblijft voor de volgende keer. Bewaren in de koelkast en indrogen staat daar ook.</li>
       <li>Een grotere voedingsverhouding (meer meel en water per deel oude starter) duurt langer, en warmer is sneller. Dat is hoe de tijd hier wordt bepaald; de tijden komen uit online tabellen en zijn schattingen.</li>
     </ul>
     <div class="fb" data-module="starter"></div>
@@ -358,7 +358,7 @@
     </div>
   </details>
 
-  <details class="card tipcard">
+  <details class="card tipcard" id="tip-nabakken">
     <summary>Na het bakken</summary>
     <div class="tbody">
       <ul>
@@ -445,7 +445,7 @@
     </div>
   </details>
 
-  <details class="card tipcard">
+  <details class="card tipcard" id="tip-stoom">
     <summary>Stoom in je oven</summary>
     <div class="tbody">
       <ul>
@@ -460,7 +460,7 @@
     </div>
   </details>
 
-  <details class="card tipcard">
+  <details class="card tipcard" id="tip-zintuigen">
     <summary>Laat de klok los, gebruik je zintuigen</summary>
     <div class="tbody">
       <ul>
@@ -528,7 +528,7 @@
     </div>
   </details>
 
-  <details class="card tipcard">
+  <details class="card tipcard" id="tip-insnijden">
     <summary>Insnijden</summary>
     <div class="tbody">
       <p>Met de insnijding bepaal je waar het brood openscheurt. Het patroon, de hoek en de diepte van de sneden bepalen hoe snel het brood uitzet en of er een <b>oor</b> ontstaat: het opstaande randje korst langs de snede.</p>
@@ -579,7 +579,7 @@
     </div>
   </details>
 
-  <details class="card tipcard">
+  <details class="card tipcard" id="tip-score">
     <summary>Probeer eens: de 7-minute score</summary>
     <div class="tbody">
       <ul>

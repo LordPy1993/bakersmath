@@ -64,5 +64,6 @@ Afgedwongen:
 
 Nog niet afgedwongen, wel afgesproken:
 - Zout is 2 % van het totale meel en het totaalgewicht is meel + water + zout: alleen een afspraak, nog niet getest.
+- Heeft een stap in een stappenplan (op Rekenen) een bijbehorende kaart in Tips, dan staat achter die stap altijd een link "Uitleg bij Tips (onderwerp)" naar die kaart (afspraak van Noud, 2026-12-15). Nieuwe Tips-kaart of nieuwe stap: controleer de koppeling.
 
 *Powered by BRBNT · AI als Engineeringsdiscipline (Lutrea Group B.V.) · brbnt-project-setup v1.2*
