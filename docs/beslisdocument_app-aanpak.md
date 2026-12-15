@@ -119,6 +119,7 @@
 - **Herziening 2026-12-15 (Noud): toelichting weg uit het stappenplan.** De alinea over Fahrenheit/Celsius en over de tijden staat niet meer in de app; alleen de korte regel met bron blijft. De aanname (Fahrenheit, omgerekend) blijft hier vastgelegd: 75-80 °F = 24-27 °C, 500 °F = 260 °C, 450 °F = 232 °C.
 - **Herziening 2026-12-15 (Noud): levain-stap ingekort.** In de stap "Avond ervoor, levain" zijn de verwijzing naar het bedrag bij "Wat je afweegt" en de opmerking over de eetlepel oude starter van het origineel weggehaald. "Luchtig en bol" is vervangen door "wacht tot de starter minimaal verdubbeld is"; de drijfproef blijft.
 - **Herziening 2026-12-15 (Noud): watertemperatuur uit de autolyse-stap.** "(ongeveer 31 °C)" is weggehaald uit de stap Autolyse in het stappenplan in de stijl van Tartine; de temperatuur staat nog wel in de kaart Watertemperatuur.
+- **Herziening 2026-12-15 (Noud): warme plek uit de bulkstap.** "op een warme plek, bij voorkeur 24 tot 27 °C" is weggehaald uit de bulkstap van het stappenplan in de stijl van Tartine ("vervang door het woordje weg", opgevat als: schrappen). De stap begint nu met "dek af en laat 30 minuten rijzen".
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
