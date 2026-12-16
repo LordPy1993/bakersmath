@@ -244,6 +244,7 @@
     <div class="tbody">
     <div class="range" id="bulk-range">–</div>
     <div id="bulk-note" class="hint" style="margin:0"></div>
+    <div id="bulk-sd" class="hint"><b>Waarom niet de 3 uur uit het stappenplan?</b> De tijd hierboven komt uit een andere gids, met een ander recept: die laat het deeg rijzen tot het verder gegroeid is (zie het percentage hierboven) en telt vanaf het moment dat de starter erin gaat. Het stappenplan in de stijl van Tartine stopt de bulk al bij 20 tot 30 % groei, en het origineel gaat uit van een warme plek (24 tot 27 °C); daarna rijst het deeg nog in het mandje. In een koelere keuken duurt die 3 uur dus vaak langer. Beide zijn richtlijnen: kijk naar de groei van het deeg.</div>
     <div id="bulk-art" class="hide">
       <div class="hint" style="margin:0 0 4px">Volgens het artikel over 100% volkoren</div>
       <div class="range">3 tot 3,5 uur</div>
@@ -403,7 +404,7 @@
     <summary>Na het bakken</summary>
     <div class="tbody">
       <ul>
-        <li><b>Snijd het brood niet meteen.</b> Het brood houdt nog veel vocht vast en het kruim zet op terwijl het afkoelt. Te vroeg snijden geeft een zacht, plakkerig kruim. Een gewoon zuurdesembrood heeft ruim 3 uur op een rooster nodig, roggebrood en dichte broden langer. Wacht niet veel langer dan zo'n 8 uur, anders droogt het te veel uit (volgens één bron).</li>
+        <li><b>Snijd het brood niet meteen.</b> Het brood houdt nog veel vocht vast en het kruim zet op terwijl het afkoelt. Te vroeg snijden geeft een zacht, plakkerig kruim. De bronnen noemen voor een gewoon zuurdesembrood ruim 3 uur op een rooster, roggebrood en dichte broden langer. Het stappenplan houdt ruim 1 tot 1,5 uur aan (eigen ervaring): dan is het brood goed te snijden, en langer wachten maakt het kruim nog iets steviger. Wacht niet veel langer dan zo'n 8 uur, anders droogt het te veel uit (volgens één bron).</li>
         <li><b>Meet de kerntemperatuur.</b> Steek een thermometer in het midden. De bronnen verschillen: King Arthur noemt ongeveer 88 tot 91 °C voor een gewoon, zacht brood en 96 tot 99 °C voor dichte of vochtige broden zoals roggebrood; een andere gids noemt 96 tot 98 °C voor zuurdesem. Het kookpunt van water begrenst de kern op ongeveer 99 °C. America's Test Kitchen waarschuwt dat de kern de streeftemperatuur al kan hebben terwijl het brood nog niet gaar is: kijk ook naar de kleur van de korst en klop op de onderkant (een hol geluid is goed). Op grote hoogte ongeveer 3 °C lager.</li>
       </ul>
       <div class="src">Bronnen: <a href="https://www.busbysbakery.com/cooling-sourdough-bread/" target="_blank" rel="noopener">Busby's Bakery</a>, <a href="https://www.thefreshloaf.com/node/62278/why-do-i-have-let-bread-cool-i-cut-it" target="_blank" rel="noopener">The Fresh Loaf</a>, <a href="https://www.kingarthurbaking.com/blog/2017/04/07/using-a-thermometer-with-yeast-bread" target="_blank" rel="noopener">King Arthur</a>, <a href="https://www.americastestkitchen.com/how-tos/5719-testing-bread-for-doneness" target="_blank" rel="noopener">America's Test Kitchen</a>. Veel van de tijden zijn ervaring van bakkers, geen metingen.</div>
@@ -415,7 +416,7 @@
     <div class="tbody">
       <p><b>Parbaken</b> is het brood maar voor een deel bakken, het invriezen en later in de oven afbakken. Zo heb je later bijna vers brood. De bronnen zijn het over de details niet eens; dit is wat ze zeggen.</p>
       <ul>
-        <li><b>Hoe lang:</b> een veelgenoemde richtlijn is ongeveer 75 tot 80 % van de normale baktijd, tot het brood net begint te kleuren. Rekenvoorbeeld: een bak van 40 minuten wordt 30 minuten. <span class="tag">rekenvoorbeeld</span> Bij het Tartine-plan (20 + 35 = 55 minuten) is dat ongeveer 41 minuten, bij het volkoren-plan (22 + 14 = 36 minuten) ongeveer 27 minuten.</li>
+        <li><b>Hoe lang:</b> een veelgenoemde richtlijn is ongeveer 75 tot 80 % van de normale baktijd, tot het brood net begint te kleuren. Rekenvoorbeeld: een bak van 40 minuten wordt 30 minuten. <span class="tag">rekenvoorbeeld</span> Bij het stappenplan in de stijl van Tartine (20 minuten met deksel en 20 tot 40 zonder, samen 40 tot 60 minuten) is dat ongeveer 30 tot 45 minuten, bij het volkoren-plan (22 + 14 = 36 minuten) ongeveer 27 minuten.</li>
         <li><b>Gaar genoeg:</b> één bron noemt een kerntemperatuur van ongeveer 90 °C (194 °F) om het brood stabiel te maken.</li>
         <li><b>Afkoelen, inpakken, invriezen:</b> eerst helemaal laten afkoelen, dan luchtdicht inpakken. De bronnen noemen 4 tot 8 weken voor het beste resultaat; een handelsbron zegt dat parbaken tot 12 maanden kan, maar dat is voor fabrieksbrood.</li>
         <li><b>Afbakken:</b> direct uit de vriezer in de oven, niet eerst ontdooien. Hoe lang verschilt: één forumschrijver zegt ongeveer twee keer de resterende baktijd, een andere bron noemt 10 tot 15 minuten op normale ovenhitte. Test het zelf en kijk naar de korst en de bodem.</li>
@@ -899,6 +900,7 @@ function setKind(k) {
   document.getElementById("sd-plan").classList.toggle("hide", k === "wg100");
   document.getElementById("plan-title").textContent = k === "wg100" ? "Stappenplan 100% volkoren" : "Stappenplan in de stijl van Tartine";
   document.getElementById("bulk-art").classList.toggle("hide", k !== "wg100");
+  document.getElementById("bulk-sd").classList.toggle("hide", k === "wg100");
   document.getElementById("kind-note").textContent = k === "wg100"
     ? "Ingevuld met de verhoudingen uit het artikel (89 % hydratatie, 8 % starter, 2 % zout), voor 500 g meel. Je kunt alles nog aanpassen; het stappenplan hieronder rekent met je invoer."
     : "";
@@ -1038,6 +1040,7 @@ document.getElementById("save").addEventListener("click", async () => {
     date: Date.now(),
     name: nameEl.value.trim() || "Brood " + new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "numeric" }),
     notes: "",
+    kind,
     inputs, result,
     photo: null
   };
@@ -1050,8 +1053,12 @@ document.getElementById("save").addEventListener("click", async () => {
 });
 
 /* ---------- Logboek ---------- */
+const KIND_LABEL = { sd: "Zuurdesem", wg100: "100% volkoren" };
+// Oudere bakken hebben nog geen soort: 100 % volkoren in de invoer telt dan als de volkoren-module.
+const kindOf = e => KINDS[e.kind] ? e.kind : (e.inputs && +e.inputs.wg === 100 ? "wg100" : "sd");
 const urls = [];
 async function renderLog() {
+  await Promise.all([...pendingNotes.keys()].map(saveNote));
   urls.splice(0).forEach(u => URL.revokeObjectURL(u));
   const list = await allEntries();
   const box = document.getElementById("log");
@@ -1060,7 +1067,7 @@ async function renderLog() {
     return;
   }
   box.innerHTML = list.map(e => {
-    const r = e.result, i = e.inputs;
+    const r = e.result, i = e.inputs, k = kindOf(e);
     let thumb = `<div class="thumb">🍞</div>`, big = "";
     if (e.photo) {
       const u = URL.createObjectURL(e.photo); urls.push(u);
@@ -1070,7 +1077,7 @@ async function renderLog() {
     return `
     <details class="card entry" data-id="${e.id}">
       <summary>${thumb}<div><div class="t">${esc(e.name)}</div>
-        <div class="s">${fmtDate(e.date)} · ${round(r.F)} g meel · ${i.hyd}% hydratatie</div></div>
+        <div class="s">${fmtDate(e.date)} · ${KIND_LABEL[k]} · ${round(r.F)} g meel · ${i.hyd}% hydratatie</div></div>
         ${e.photo ? "" : `<button type="button" class="secondary quick" data-photo="${e.id}" style="margin-left:auto">📷 Foto</button>`}</summary>
       <div class="body">
         ${big}
@@ -1109,6 +1116,7 @@ document.getElementById("log").addEventListener("click", async ev => {
   }
   if (b.dataset.reuse) {
     const e = await get(b.dataset.reuse);
+    setKind(kindOf(e));              // eerst de soort (zet stappenplan en presets), daarna de eigen waarden
     for (const k of ["flour","hyd","starter","wg","salt","shyd","stype","room","ddt","sttemp","mix"])
       if (e.inputs[k] != null) document.getElementById(k).value = e.inputs[k];
     document.getElementById("name").value = e.name;
@@ -1116,11 +1124,29 @@ document.getElementById("log").addEventListener("click", async ev => {
     show("calc");
   }
 });
-document.getElementById("log").addEventListener("change", async ev => {
+// Notities: opslaan tijdens het typen (na een korte pauze), en meteen als je het vak verlaat of de app wegklikt.
+const pendingNotes = new Map(), noteTimers = new Map();
+async function saveNote(id) {
+  clearTimeout(noteTimers.get(id)); noteTimers.delete(id);
+  if (!pendingNotes.has(id)) return;
+  const value = pendingNotes.get(id); pendingNotes.delete(id);
+  const e = (await allEntries()).find(x => x.id === id);
+  if (e && e.notes !== value) { e.notes = value; await putEntry(e); }
+}
+const flushNotes = () => [...pendingNotes.keys()].forEach(saveNote);
+document.getElementById("log").addEventListener("input", ev => {
   const t = ev.target.closest("textarea[data-notes]"); if (!t) return;
-  const e = (await allEntries()).find(x => x.id === +t.dataset.notes);
-  e.notes = t.value; await putEntry(e);
+  const id = +t.dataset.notes;
+  pendingNotes.set(id, t.value);
+  clearTimeout(noteTimers.get(id));
+  noteTimers.set(id, setTimeout(() => saveNote(id), 600));
 });
+document.getElementById("log").addEventListener("change", ev => {
+  const t = ev.target.closest("textarea[data-notes]"); if (!t) return;
+  pendingNotes.set(+t.dataset.notes, t.value); saveNote(+t.dataset.notes);
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushNotes(); });
+window.addEventListener("pagehide", flushNotes);
 document.getElementById("photo-edit").addEventListener("change", async ev => {
   const f = ev.target.files[0]; ev.target.value = "";
   if (!f || photoTarget == null) return;
