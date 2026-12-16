@@ -676,6 +676,16 @@
 <!-- ============ LOGBOEK ============ -->
 <section id="view-log" class="hide">
   <div id="log"></div>
+  <div class="card" id="backup-card">
+    <h2>Back-up</h2>
+    <div class="hint" style="margin:0 0 10px">Je logboek staat alleen op deze telefoon. Bewaar af en toe een back-up, bijvoorbeeld in Google Drive of op je computer: dan raak je niets kwijt bij een nieuwe telefoon. Het bestand bevat al je bakken, notities, foto's en feedback. Terugzetten voegt alleen bakken toe die er nog niet zijn.</div>
+    <div class="row">
+      <button type="button" class="secondary" id="bk-export">💾 Back-up maken</button>
+      <button type="button" class="secondary" id="bk-import">📂 Back-up terugzetten</button>
+    </div>
+    <div class="hint" id="bk-last"></div>
+  </div>
+  <input id="bk-file" type="file" accept=".json,application/json" class="hide">
   <details class="card" id="fb-box" style="padding:14px">
     <summary id="fb-sum" style="cursor:pointer;font-weight:600">Feedback</summary>
     <div id="fb-list"></div>
@@ -1224,6 +1234,116 @@ document.getElementById("fb-copy").onclick = async () => {
   catch (e) { prompt("Kopiëren lukte niet automatisch. Selecteer en kopieer deze tekst:", text); }
 };
 
+/* ---------- Back-up (plan backup-en-delen, F0) ---------- */
+// Eén JSON-bestand met alle bakken (foto's als data-URL) en alle feedback.
+// Terugzetten voegt alleen toe wat er nog niet is (zelfde id wordt overgeslagen).
+const blobToDataUrl = b => new Promise((res, rej) => {
+  const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b);
+});
+function dataUrlToBlob(u) {
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(u);
+  if (!m) throw new Error("een foto in het bestand is ongeldig");
+  const bin = atob(m[2]), a = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k);
+  return new Blob([a], { type: m[1] });
+}
+const IN_NUM = ["flour", "hyd", "starter", "wg", "salt", "shyd", "room", "ddt"];
+const IN_REQ = ["flour", "hyd", "starter", "salt"];
+const IN_SEL = { stype: ["wg", "white"], sttemp: ["room", "cold"], mix: ["hand", "machine"] };
+const IN_DEFAULT = { flour: 500, hyd: 75, starter: 20, wg: 30, salt: 2, shyd: 100, stype: "wg", room: 20, ddt: 26, sttemp: "room", mix: "hand" };
+// Invoer van buiten (back-up of recept-link): alleen bekende velden, alleen eindige, niet-negatieve getallen.
+function cleanInputs(i) {
+  if (!i || typeof i !== "object") throw new Error("de invoer ontbreekt");
+  const o = {};
+  for (const k of IN_NUM) {
+    if (i[k] == null || i[k] === "") { if (IN_REQ.includes(k)) throw new Error("'" + k + "' ontbreekt"); continue; }
+    const v = Number(i[k]);
+    if (!Number.isFinite(v) || v < 0 || v > 100000) throw new Error("'" + k + "' is geen geldig getal");
+    o[k] = v;
+  }
+  for (const [k, opts] of Object.entries(IN_SEL)) {
+    if (i[k] == null) continue;
+    if (!opts.includes(i[k])) throw new Error("'" + k + "' heeft een onbekende waarde");
+    o[k] = i[k];
+  }
+  return o;
+}
+function cleanEntry(e) {
+  if (!e || typeof e !== "object" || !Number.isFinite(e.id) || !Number.isFinite(e.date)) throw new Error("een bak mist zijn id of datum");
+  const inputs = cleanInputs(e.inputs);
+  return {
+    id: e.id, date: e.date,
+    name: String(e.name == null ? "Brood" : e.name).slice(0, 200),
+    notes: String(e.notes == null ? "" : e.notes).slice(0, 20000),
+    kind: KINDS[e.kind] ? e.kind : (+inputs.wg === 100 ? "wg100" : "sd"),
+    inputs,
+    result: calculate({ ...IN_DEFAULT, ...inputs }),   // opnieuw berekend, niet overgenomen
+    photo: e.photo == null ? null : dataUrlToBlob(String(e.photo))
+  };
+}
+function cleanFb(f) {
+  if (!f || typeof f !== "object" || !Number.isFinite(f.id) || !Number.isFinite(f.date)) throw new Error("een feedbackregel mist zijn id of datum");
+  const actual = Number(f.actual);
+  return {
+    id: f.id, date: f.date,
+    module: String(f.module == null ? "" : f.module).slice(0, 40),
+    rating: f.rating === "goed" || f.rating === "slecht" ? f.rating : null,
+    reason: String(f.reason == null ? "" : f.reason).slice(0, 5000),
+    actual: f.actual != null && Number.isFinite(actual) ? actual : null,
+    inputs: f.inputs && typeof f.inputs === "object" ? f.inputs : null,
+    result: f.result && typeof f.result === "object" ? f.result : null
+  };
+}
+function renderBackupInfo(extra) {
+  const t = +localStorage.getItem("stinkbrood-laatste-backup");
+  document.getElementById("bk-last").textContent =
+    (extra ? extra + " " : "") + (t ? "Laatste back-up op deze telefoon: " + fmtDate(t) + "." : "Op deze telefoon is nog geen back-up gemaakt.");
+}
+document.getElementById("bk-export").onclick = async () => {
+  try {
+    const log = await allEntries(), fb = await allFb();
+    const data = {
+      app: "STINKBROOD", formaat: 1, gemaakt: new Date().toISOString(),
+      log: await Promise.all(log.map(async e => ({ ...e, photo: e.photo ? await blobToDataUrl(e.photo) : null }))),
+      feedback: fb
+    };
+    const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "stinkbrood-backup-" + new Date().toLocaleDateString("sv-SE") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    localStorage.setItem("stinkbrood-laatste-backup", String(Date.now()));
+    renderBackupInfo("Back-up gemaakt: " + log.length + " bak(ken), " + fb.length + " feedbackregel(s). Bewaar het bestand op een veilige plek.");
+  } catch (e) { alert("Back-up maken mislukt: " + e.message); }
+};
+document.getElementById("bk-import").onclick = () => document.getElementById("bk-file").click();
+document.getElementById("bk-file").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if (!f) return;
+  let data, log, fb;
+  try {
+    try { data = JSON.parse(await f.text()); } catch (_) { throw new Error("het bestand is geen leesbare back-up"); }
+    if (!data || data.app !== "STINKBROOD" || data.formaat !== 1 || !Array.isArray(data.log))
+      throw new Error("dit is geen back-up van STINKBROOD");
+    log = data.log.map(cleanEntry);                                  // eerst alles controleren...
+    fb = (Array.isArray(data.feedback) ? data.feedback : []).map(cleanFb);
+  } catch (e) { alert("Terugzetten mislukt, er is niets veranderd: " + e.message + "."); return; }
+  try {
+    const haveLog = new Set((await allEntries()).map(e => e.id)), haveFb = new Set((await allFb()).map(x => x.id));
+    const newLog = log.filter(e => !haveLog.has(e.id)), newFb = fb.filter(x => !haveFb.has(x.id));
+    const d = await db();
+    await new Promise((res, rej) => {                                // ...dan in één keer schrijven
+      const t = d.transaction(["log", "feedback"], "readwrite");
+      newLog.forEach(e => t.objectStore("log").put(e));
+      newFb.forEach(x => t.objectStore("feedback").put(x));
+      t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error("afgebroken"));
+    });
+    await renderLog(); await renderFeedback();
+    renderBackupInfo("Teruggezet: " + newLog.length + " bak(ken) toegevoegd, " + (log.length - newLog.length) + " stonden er al; " + newFb.length + " feedbackregel(s) toegevoegd.");
+  } catch (e) { alert("Terugzetten mislukt: " + e.message); }
+});
+
 /* ---------- Navigatie ---------- */
 function show(which) {
   for (const v of ["calc", "starter", "log", "tips"]) {
@@ -1231,7 +1351,7 @@ function show(which) {
     document.getElementById("tab-" + v).classList.toggle("on", which === v);
   }
   document.getElementById("title").textContent = { calc: "Rekenen", starter: "Starter", log: "Logboek", tips: "Tips" }[which];
-  if (which === "log") { renderLog(); renderFeedback(); }
+  if (which === "log") { renderLog(); renderFeedback(); renderBackupInfo(); }
   window.scrollTo(0, 0);
 }
 document.getElementById("tab-calc").onclick = () => show("calc");
