@@ -136,6 +136,7 @@
   4. Afkoeltijd: de kaart Na het bakken noemt de ruim 3 uur van de bronnen en daarnaast de ruim 1-1,5 uur uit het stappenplan (eigen ervaring), in plaats van elkaar tegen te spreken. Nouds stap is niet aangepast.
   5. Notities worden opgeslagen tijdens het typen (na 0,6 s pauze), bij het verlaten van het vak, bij het wisselen naar het logboek en als de app wordt weggeklikt (visibilitychange/pagehide). Eerder alleen bij het verlaten van het vak.
   Getest in de lokale browser (volkoren opslaan en terugzetten, notities, links, console). Groep 2 tot en met 5 en het gedeelde logboek staan nog open; het gedeelde logboek vraagt een plan via brbnt-plan.
+- **Besluit 2026-12-16 (Noud): melding "Je recept wijkt af van dat in de gids" blijft.** In de review (groep 2) stelde Claude voor deze melding bij Rijstijd bulk weg te halen of slimmer te maken, omdat hij bij de standaardinstelling (30 % volkoren, gids 10 %) altijd verschijnt. Noud: "maakt niet uit". De melding blijft ongewijzigd; dit punt uit groep 2 vervalt.
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
