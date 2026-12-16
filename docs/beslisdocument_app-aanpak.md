@@ -137,6 +137,7 @@
   5. Notities worden opgeslagen tijdens het typen (na 0,6 s pauze), bij het verlaten van het vak, bij het wisselen naar het logboek en als de app wordt weggeklikt (visibilitychange/pagehide). Eerder alleen bij het verlaten van het vak.
   Getest in de lokale browser (volkoren opslaan en terugzetten, notities, links, console). Groep 2 tot en met 5 en het gedeelde logboek staan nog open; het gedeelde logboek vraagt een plan via brbnt-plan.
 - **Besluit 2026-12-16 (Noud): melding "Je recept wijkt af van dat in de gids" blijft.** In de review (groep 2) stelde Claude voor deze melding bij Rijstijd bulk weg te halen of slimmer te maken, omdat hij bij de standaardinstelling (30 % volkoren, gids 10 %) altijd verschijnt. Noud: "maakt niet uit". De melding blijft ongewijzigd; dit punt uit groep 2 vervalt.
+- **Herziening 2026-12-16 (Noud): Starter-tab, keukentemperatuur 17 tot 30 °C.** Het veld "Temperatuur tijdens het rijzen van de starter" heet nu "Keukentemperatuur (°C)". Er is een knop voor elke hele graad van 17 tot en met 30 (was 20, 22, 24, 26, 28), het veld zelf heeft 17 als minimum en 30 als maximum, en buiten dat bereik verschijnt een melding. Noud: "keuketemperatuur noemen aub en ik wil daar elk getal tussen 17-30 kunnen invoeren". Kleine afgebakende wijziging, buiten het plan backup-en-delen.
 
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.

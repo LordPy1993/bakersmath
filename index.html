@@ -276,12 +276,10 @@
     <input id="s_amount" type="number" inputmode="decimal" value="100">
     <button type="button" class="secondary quick" id="s_from_recipe" style="margin-top:8px">Neem de starter uit het recept over</button>
     <div style="height:12px"></div>
-    <label for="s_temp">Temperatuur tijdens het rijzen van de starter (°C)</label>
-    <input id="s_temp" type="number" inputmode="decimal" value="24">
+    <label for="s_temp">Keukentemperatuur (°C)</label>
+    <input id="s_temp" type="number" inputmode="numeric" value="24" min="17" max="30" step="1">
     <div class="chips" data-chips="s_temp">
-      <button type="button" class="chip" data-v="20">20°</button><button type="button" class="chip" data-v="22">22°</button>
-      <button type="button" class="chip" data-v="24">24°</button><button type="button" class="chip" data-v="26">26°</button>
-      <button type="button" class="chip" data-v="28">28°</button>
+      <button type="button" class="chip" data-v="17">17°</button><button type="button" class="chip" data-v="18">18°</button><button type="button" class="chip" data-v="19">19°</button><button type="button" class="chip" data-v="20">20°</button><button type="button" class="chip" data-v="21">21°</button><button type="button" class="chip" data-v="22">22°</button><button type="button" class="chip" data-v="23">23°</button><button type="button" class="chip" data-v="24">24°</button><button type="button" class="chip" data-v="25">25°</button><button type="button" class="chip" data-v="26">26°</button><button type="button" class="chip" data-v="27">27°</button><button type="button" class="chip" data-v="28">28°</button><button type="button" class="chip" data-v="29">29°</button><button type="button" class="chip" data-v="30">30°</button>
     </div>
     <div style="height:12px"></div>
     <label for="s_hours">Na hoeveel uur wil je de starter gebruiken?</label>
@@ -959,6 +957,7 @@ function renderStarter() {
   let R = 1 + (H / f - 5) / 1.3;
   ratio.textContent = "–"; res.innerHTML = ""; peak.textContent = "";
   if (G <= 0 || H <= 0) { warn.classList.add("hide"); return; }
+  if (T < 17 || T > 30) msgs.push("Vul een keukentemperatuur tussen 17 en 30 °C in; daarbuiten klopt de schatting niet.");
   if (R < 1) msgs.push("Zo snel is de starter bij " + T + " °C niet klaar: zelfs 1:1:1 duurt ongeveer " + fmtH(5 * f) + " uur. Kies een warmere plek of meer tijd. Hieronder staat 1:1:1.");
   if (R > 20) msgs.push("Dat is veel tijd voor een gewone voeding (meer dan 1:20:20). Zet de starter koeler, of voed hem later; hieronder staat 1:20:20.");
   R = Math.min(20, Math.max(1, Math.round(R * 2) / 2));
