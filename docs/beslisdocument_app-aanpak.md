@@ -145,6 +145,8 @@
 
 - **Herziening 2026-12-17 (Noud): "Opslaan in logboek" heet "Save my bake".** Het kopje en de knop onderaan Rekenen heten nu "Save my bake". Noud: "''opslaan in logboek'' verander dit in ''save my bake''". Kleine afgebakende wijziging.
 
+- **Herziening 2026-12-17 (Noud): Tips-kaart Bronnen.** Onderaan Tips staat een kaart "Bronnen" met een link naar de FAQ over het maken van een starter van The Sourdough Journey (thesourdoughjourney.com/faq-starter-creation). Noud: "voeg bij tips ook een kopje bronnen toe met daarin deze link". Alleen een link, geen overgenomen tekst. Kleine afgebakende wijziging.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.
