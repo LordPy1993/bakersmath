@@ -2,8 +2,8 @@
 plan: starter-afstemmen
 titel: Starter afstemmen op je eigen starter
 versie: 1
-status: vrijgegeven        # berekend door de skill, nooit met de hand gezet
-voortgang: F0 ▶ · F1 ▶           # berekend door de skill
+status: in-uitvoering        # berekend door de skill, nooit met de hand gezet
+voortgang: F0 ✅ · F1 ▶           # berekend door de skill
 opgesteld: 2026-12-17
 opgesteld_door: Claude Code (claude-opus-5-5), in opdracht van Noud Egberts
 beslisser: Noud Egberts (eigenaar van de app)
@@ -71,8 +71,8 @@ Een fase mag starten als de vrijgave voor die fase er is én alle besluiten waar
 
 | Fase | Status | Scope | Acceptatie (toetsbaar) | Hangt af van | Omvang | Gepland model en effort | Commit-prefix |
 |---|---|---|---|---|---|---|---|
-| F0 | ▶ vrijgegeven | Kaart Mijn starter afstemmen: meting invoeren, bewaren, tonen en wissen | (1) In de lokale browser bewaart een geldige meting een regel met module `starter-meting` en de juiste uren (ook over middernacht: 23:00 tot 07:00 is 8 uur). (2) Een ongeldige meting (0 g, temperatuur 40, 0 uur) geeft een melding en bewaart niets. (3) De meting staat in de lijst op de Starter-tab en is te wissen. (4) Metingen staan niet in de feedbacklijst en het tellertje in het Logboek. (5) Een back-up met een meting zet die meting terug. (6) De berekening op de Starter-tab is ongewijzigd. (7) `CACHE` verhoogd, geen consolefouten. | B1, B3 | S | claude-opus-5-5, medium | `F0:` |
-| F1 | ▶ vrijgegeven, na F0 | De persoonlijke snelheid toepassen op verhouding en piek, met melding en schakelaar | (1) Met de meting 20 g : 90 g : 90 g, 20 °C, 23:00 tot 07:00 toont de Starter-tab een factor van ongeveer 0,59 ("ongeveer 41 % minder tijd dan de standaard") en een kleinere verhouding voor dezelfde gewenste tijd dan zonder meting. (2) Met meerdere metingen volgt de factor de regel uit B2. (3) Schakelaar uit, of geen metingen: verhouding en piek exact gelijk aan nu (vergeleken voor 17, 24 en 30 °C en 4, 8 en 24 uur). (4) De factor blijft binnen 0,4 tot 2,5, ook bij een extreme meting. (5) `CACHE` verhoogd, geen consolefouten. (6) Noud bevestigt dat de afstemming op zijn A54 werkt en dat de uitkomst bij zijn starter past. | F0, B2 | S | claude-opus-5-5, medium | `F1:` |
+| F0 | ✅ gebouwd | Kaart Mijn starter afstemmen: meting invoeren, bewaren, tonen en wissen | (1) In de lokale browser bewaart een geldige meting een regel met module `starter-meting` en de juiste uren (ook over middernacht: 23:00 tot 07:00 is 8 uur). (2) Een ongeldige meting (0 g, temperatuur 40, 0 uur) geeft een melding en bewaart niets. (3) De meting staat in de lijst op de Starter-tab en is te wissen. (4) Metingen staan niet in de feedbacklijst en het tellertje in het Logboek. (5) Een back-up met een meting zet die meting terug. (6) De berekening op de Starter-tab is ongewijzigd. (7) `CACHE` verhoogd, geen consolefouten. | B1, B3 | S | claude-opus-5-5, medium | `F0:` |
+| F1 | ▶ vrijgegeven | De persoonlijke snelheid toepassen op verhouding en piek, met melding en schakelaar | (1) Met de meting 20 g : 90 g : 90 g, 20 °C, 23:00 tot 07:00 toont de Starter-tab een factor van ongeveer 0,59 ("ongeveer 41 % minder tijd dan de standaard") en een kleinere verhouding voor dezelfde gewenste tijd dan zonder meting. (2) Met meerdere metingen volgt de factor de regel uit B2. (3) Schakelaar uit, of geen metingen: verhouding en piek exact gelijk aan nu (vergeleken voor 17, 24 en 30 °C en 4, 8 en 24 uur). (4) De factor blijft binnen 0,4 tot 2,5, ook bij een extreme meting. (5) `CACHE` verhoogd, geen consolefouten. (6) Noud bevestigt dat de afstemming op zijn A54 werkt en dat de uitkomst bij zijn starter past. | F0, B2 | S | claude-opus-5-5, medium | `F1:` |
 
 Werkafspraak: één fase per keer, groene tests vóór de volgende fase, commit-berichten beginnen met de fase-prefix.
 
@@ -101,6 +101,7 @@ Alleen aanvullen, nooit herschrijven. Alle meetgegevens per fase; het beslisdocu
 
 | Fase | Start | Einde | Opdracht van | Uitgevoerd door | Effort | Tokens invoer / uitvoer | Commits | Bron |
 |---|---|---|---|---|---|---|---|---|
+| F0 | 2026-12-17 09:32 | 2026-12-17 09:34 | Noud Egberts | Claude Code (claude-opus-5-5), sessie 43cd1f5a-b0d4-4a31-9933-60738980e652 | high | 26 / 11.896 | ced017d | transcript (Claude Code 2.1.347) |
 
 Tokens zijn invoer en uitvoer zonder cache. Is een waarde niet te meten, dan staat er "onbekend"; nooit een schatting.
 
@@ -109,12 +110,21 @@ Vóórdat een fase als gebouwd wordt gemarkeerd, is elk acceptatiecriterium uit 
 
 | Fase | Tijdstip | Criterium | Controle en uitkomst | Oordeel |
 |---|---|---|---|---|
+| F0 | 2026-12-17 09:34 | (1) Een geldige meting bewaart een regel met module `starter-meting` en de juiste uren, ook over middernacht | Lokale browser (localhost:8765, lege testdatabase): 20 : 90 : 90 g, 20 °C, gevoed 23:00, piek 07:00, Meting opslaan. Uitkomst: 1 regel in store feedback, module starter-meting, actual 8, inputs {oud 20, meel 90, water 90, temp 20}, result {verwacht 13.51, factor 0.592}; melding 'piek na 8 uur, de standaard schat 13,5 uur'. | gehaald |
+| F0 | 2026-12-17 09:34 | (2) Een ongeldige meting geeft een melding en bewaart niets | 0 g oude starter: 'Vul de oude starter, het meel en het water in, groter dan 0 g.'; 40 °C: 'Vul een keukentemperatuur tussen 10 en 35 °C in.'; 23:00 tot 23:00: 'Tussen voeden en piek moet minstens 1 uur zitten.' Aantal metingen bleef na elk geval 1. (Een eerste versie telde gelijke tijden als 24 uur; hersteld vóór deze toetsing.) | gehaald |
+| F0 | 2026-12-17 09:34 | (3) De meting staat in de lijst op de Starter-tab en is te wissen | Lijst toonde '17 dec 2026: 20 : 90 : 90 g bij 20 °C, piek na 8 uur, De standaard schat 13,5 uur' met wisknop; na klik en bevestigen 0 metingen en 'Nog geen metingen.' | gehaald |
+| F0 | 2026-12-17 09:34 | (4) Metingen staan niet in de feedbacklijst en het tellertje in het Logboek | Met 1 meting opgeslagen: Logboek toont 'Feedback (0)' en 'Nog geen feedback. Geef die onder een berekening met 👍 of 👎.' | gehaald |
+| F0 | 2026-12-17 09:34 | (5) Een back-up met een meting zet die meting terug | Back-up maken onderschept: stinkbrood-backup-2026-12-17.json bevat de meting (actual 8, inputs gelijk). Meting gewist, bestand teruggezet via het bestandsveld: meting terug met dezelfde gegevens en zichtbaar in de lijst. | gehaald |
+| F0 | 2026-12-17 09:34 | (6) De berekening op de Starter-tab is ongewijzigd | Voor 17, 24 en 30 °C met 4, 8 en 24 uur de getoonde verhouding en oude starter vergeleken met de oorspronkelijke formule, onafhankelijk nagerekend in de console: 0 verschillen (9 gevallen). | gehaald |
+| F0 | 2026-12-17 09:34 | (7) `CACHE` verhoogd, geen consolefouten | sw.js opgehaald met fetch no-store: zuurdesem-v52 (was v51); read_console_messages (alleen fouten) na alle tests: geen meldingen. | gehaald |
 
 ## 12. Afwijkingen
 Ook een afwijkend model of afwijkende effort ten opzichte van "Gepland model en effort" (punt 7) staat hier, met de reden of "reden onbekend".
 
 | Fase | Wat week af van het plan | Waarom |
 |---|---|---|
+| F0 | Effort gemeten 'high', gepland 'medium' | reden onbekend (de sessie draaide al op deze stand) |
+| F0 | De controle '1 tot 48 uur' is 'minstens 1 uur' geworden; gelijke tijden voor voeden en piek worden afgekeurd | Met twee klokvelden kan het verschil nooit 24 uur of meer zijn, dus een bovengrens heeft geen zin; gelijke tijden zijn vrijwel altijd een invulfout |
 
 ## 13. Wijzigingslog
 | Versie | Datum | Wat | Geraakt | Gevolg voor vrijgave |

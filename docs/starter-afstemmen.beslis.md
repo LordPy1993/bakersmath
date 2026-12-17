@@ -4,14 +4,14 @@ titel: Starter afstemmen op je eigen starter
 plan: starter-afstemmen.plan.md
 beslisser: Noud Egberts (eigenaar van de app)
 voorgelegd: 2026-12-17 09:31
-status: vrijgegeven        # berekend door de skill, nooit met de hand gezet
+status: in-uitvoering        # berekend door de skill, nooit met de hand gezet
 ---
 
 > Legenda: ✅ akkoord of klaar · ✏️ akkoord, maar anders · ⏳ nog niet beoordeeld · 🔨 wordt gebouwd · ▶ vrijgegeven, nog niet gestart · ○ nog niet vrijgegeven · ⚠ vrijgave vervallen door planwijziging
 
 # Beslisdocument: Starter afstemmen op je eigen starter
 
-> **Nu van jou gevraagd:** niets. F0 en F1 mogen worden gebouwd.
+> **Nu van jou gevraagd:** niets. F0 is gebouwd; F1 wordt nu gebouwd. Na F1 vraag ik je om het op je A54 te testen.
 > **Later nodig:** niets.
 
 De Starter-tab rekent nu met één schatting voor iedereen. Jouw starter is sneller: 1 : 4,5 : 4,5 om 23:00 was om 08:15 al over de piek, terwijl de app bij 20 °C ongeveer 13,5 uur schat. Met dit plan vul je na een voeding in wanneer de piek was, en de app past de voedingsverhouding daarop aan. Dat geldt alleen op jouw telefoon: wie de app op een andere telefoon gebruikt, rekent gewoon met de standaard of met zijn eigen metingen. Het werk is verdeeld in twee fasen.
@@ -21,7 +21,7 @@ Een fase mag pas starten als de vrijgave er staat én alle besluiten waar de fas
 
 | Fase | Wat wordt gebouwd | Vrijgave | Door, wanneer | Leunt op | Gebouwd |
 |---|---|---|---|---|---|
-| F0 | Kaart Mijn starter afstemmen: meting invoeren, bewaren, tonen en wissen | ✅ ja, op planversie 1 | Noud Egberts · 2026-12-17 09:32 | B1, B3 | - |
+| F0 | Kaart Mijn starter afstemmen: meting invoeren, bewaren, tonen en wissen | ✅ ja, op planversie 1 | Noud Egberts · 2026-12-17 09:32 | B1, B3 | ✅ 2026-12-17 09:34 |
 | F1 | De app rekent met de snelheid van jouw starter, met melding en schakelaar | ✅ ja, op planversie 1 | Noud Egberts · 2026-12-17 09:32 | B2 | - |
 
 Letterlijk akkoord (F0 en F1, via chat): "Akkoord, bouw F0 en F1 op planversie 1"
@@ -99,5 +99,6 @@ Alleen aanvullen, nooit herschrijven. De technische uitvoeringsdetails staan in 
 | 2026-12-17 09:31 | Plan en beslisdocument voorgelegd aan Noud | Claude Code (claude-opus-5-5) |
 | 2026-12-17 09:32 | B1 tot en met B3 besloten: ons voorstel, via keuzeknoppen in de chat | Noud Egberts |
 | 2026-12-17 09:32 | Vrijgave F0 en F1 op planversie 1, via chat (Noud Egberts eerder bevestigd als beslisser op 2026-12-16 22:59, plan backup-en-delen) | Noud Egberts |
+| 2026-12-17 09:34 | F0 gebouwd en getoetst (7 van 7 criteria gehaald), commit ced017d | Claude Code (claude-opus-5-5) |
 
 *Powered by BRBNT · AI als Engineeringsdiscipline (Lutrea Group B.V.) · brbnt-plan v1.2*
