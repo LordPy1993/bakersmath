@@ -143,6 +143,8 @@
 
 - **Herziening 2026-12-17 (Noud): aanmoediging om op gevoel te bakken.** Bovenaan de kaarten Watertemperatuur en Rijstijd bulk (op Rekenen) staat nu, vetgedrukt: "Ik moedig je aan dit vooral in het begin los te laten, zodat je leert bakken op gevoel." Noud: "zet bovenaan bij het kopje watertemperatuur en rijstijd bulk" deze zin. Kleine afgebakende wijziging.
 
+- **Herziening 2026-12-17 (Noud): "Opslaan in logboek" heet "Save my bake".** Het kopje en de knop onderaan Rekenen heten nu "Save my bake". Noud: "''opslaan in logboek'' verander dit in ''save my bake''". Kleine afgebakende wijziging.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.
