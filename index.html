@@ -308,6 +308,26 @@
     </ul>
     <div class="fb" data-module="starter"></div>
   </div>
+  <details class="card tipcard" id="card-meting">
+    <summary>Mijn starter afstemmen</summary>
+    <div class="tbody">
+    <p>Vul na een voeding in wat je voerde en wanneer de piek was. Zo leert de app hoe snel jouw starter is. Dit blijft op deze telefoon; wie de app ergens anders gebruikt, merkt er niets van.</p>
+    <button type="button" class="secondary quick" id="m_fill">Neem de hoeveelheden van hierboven over</button>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="m_old">Oude starter (g)</label><input id="m_old" type="number" inputmode="decimal"></div>
+      <div><label for="m_flour">Meel (g)</label><input id="m_flour" type="number" inputmode="decimal"></div>
+      <div><label for="m_water">Water (g)</label><input id="m_water" type="number" inputmode="decimal"></div>
+      <div><label for="m_temp">Keukentemperatuur (°C)</label><input id="m_temp" type="number" inputmode="decimal"></div>
+      <div><label for="m_fed">Gevoed om</label><input id="m_fed" type="time"></div>
+      <div><label for="m_peak">Piek om (ongeveer)</label><input id="m_peak" type="time"></div>
+    </div>
+    <div class="hint" style="margin:6px 0 10px">Was hij al over de piek toen je keek? Schat dan hoe laat de piek ongeveer was.</div>
+    <div id="m_msg" class="warn hide"></div>
+    <button type="button" class="block" id="m_save">Meting opslaan</button>
+    <div id="m_done" class="hint"></div>
+    <div id="m_list" style="margin-top:8px"></div>
+    </div>
+  </details>
   <div class="card" style="padding:8px">
     <img class="gif tall" src="media/starter.gif" alt="Starter in een glazen pot met elastiekjes om het niveau te markeren, terwijl hij rijst" loading="lazy">
     <div class="hint" style="padding:0 6px 4px">Tip: een elastiekje om de pot laat zien hoe ver de starter stijgt.</div>
@@ -950,6 +970,7 @@ document.getElementById("kinds").addEventListener("click", ev => {
 // tijd halveert per 8 °C warmer. Schatting op basis van online tabellen.
 function peakHours(R, temp) { return (5 + 1.3 * (R - 1)) * Math.pow(2, (24 - temp) / 8); }
 
+let lastFeed = null;   // laatst berekende voeding, voor "Neem de hoeveelheden van hierboven over"
 function renderStarter() {
   const G = n("s_amount"), T = n("s_temp"), H = n("s_hours"), h = n("shyd") / 100;
   const warn = document.getElementById("s_warn"), ratio = document.getElementById("s_ratio");
@@ -965,6 +986,7 @@ function renderStarter() {
   R = Math.min(20, Math.max(1, Math.round(R * 2) / 2));
   const old = G / (1 + R * (1 + h));
   const flour = R * old, water = R * old * h;
+  lastFeed = { old, flour, water, T };
   ratio.textContent = "1 : " + String(R).replace(".", ",") + " : " + String(R * h).replace(".", ",");
   res.innerHTML =
     `<tr><td>Oude starter</td><td>${round(old)} g</td></tr>` +
@@ -1216,7 +1238,7 @@ document.querySelectorAll(".fb").forEach(box => {
 });
 
 async function renderFeedback() {
-  const list = await allFb();
+  const list = (await allFb()).filter(f => f.module !== "starter-meting");
   const goed = list.filter(f => f.rating === "goed").length;
   document.getElementById("fb-sum").textContent = "Feedback (" + list.length + (list.length ? ": " + goed + " goed, " + (list.length - goed) + " slecht" : "") + ")";
   document.getElementById("fb-list").innerHTML = list.length ? list.map(f => `
@@ -1234,6 +1256,67 @@ document.getElementById("fb-copy").onclick = async () => {
   try { await navigator.clipboard.writeText(text); alert("Gekopieerd: " + list.length + " feedbackregel(s). Plak ze in de chat."); }
   catch (e) { prompt("Kopiëren lukte niet automatisch. Selecteer en kopieer deze tekst:", text); }
 };
+
+/* ---------- Mijn starter afstemmen (plan starter-afstemmen, F0) ---------- */
+// Een meting is een regel in de store feedback met module "starter-meting":
+// zo gaat hij mee in de back-up (besluit B3) en blijft hij op deze telefoon.
+const mVal = id => parseFloat(document.getElementById(id).value.replace(",", "."));
+const toMin = v => { const m = /^(\d{1,2}):(\d{2})/.exec(v || ""); return m ? +m[1] * 60 + +m[2] : null; };
+function fillMeting() {
+  if (!lastFeed) return;
+  document.getElementById("m_old").value = Math.round(lastFeed.old);
+  document.getElementById("m_flour").value = Math.round(lastFeed.flour);
+  document.getElementById("m_water").value = Math.round(lastFeed.water);
+  document.getElementById("m_temp").value = lastFeed.T;
+}
+document.getElementById("m_fill").onclick = fillMeting;
+document.getElementById("card-meting").addEventListener("toggle", ev => {
+  if (ev.target.open && !document.getElementById("m_old").value) fillMeting();
+});
+async function renderMeting() {
+  const list = (await allFb()).filter(f => f.module === "starter-meting");
+  document.getElementById("m_list").innerHTML = list.length
+    ? "<div class=hint style='margin:0'>Jouw metingen (nieuwste eerst)</div>" + list.map(f => {
+        const i = f.inputs || {};
+        return `<div class="fbitem" style="display:flex;align-items:center;gap:8px"><div>${fmtDate(f.date)}: ${round(i.oud)} : ${round(i.meel)} : ${round(i.water)} g bij ${i.temp} °C, piek na ${fmtH(f.actual)} uur
+          <br><span class="hint">De standaard schat ${fmtH(f.result && f.result.verwacht)} uur</span></div>
+          <button type="button" class="secondary quick" data-mdel="${f.id}" style="margin-left:auto" aria-label="Meting wissen">🗑️</button></div>`;
+      }).join("")
+    : '<div class="hint">Nog geen metingen.</div>';
+}
+document.getElementById("m_list").addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-mdel]"); if (!b) return;
+  if (!confirm("Deze meting wissen?")) return;
+  try { await tx("readwrite", s => s.delete(+b.dataset.mdel), "feedback"); }
+  catch (e) { alert("Wissen mislukt: " + e.message); return; }
+  renderMeting();
+});
+document.getElementById("m_save").onclick = async () => {
+  const oud = mVal("m_old"), meel = mVal("m_flour"), water = mVal("m_water"), temp = mVal("m_temp");
+  const fed = toMin(document.getElementById("m_fed").value), pk = toMin(document.getElementById("m_peak").value);
+  const msg = document.getElementById("m_msg"), done = document.getElementById("m_done");
+  const errs = [];
+  if (!(oud > 0) || !(meel > 0) || !(water > 0)) errs.push("Vul de oude starter, het meel en het water in, groter dan 0 g.");
+  if (!(temp >= 10 && temp <= 35)) errs.push("Vul een keukentemperatuur tussen 10 en 35 °C in.");
+  let uren = null;
+  if (fed == null || pk == null) errs.push("Vul in hoe laat je voerde en hoe laat de piek was.");
+  else {
+    let d = pk - fed; if (d < 0) d += 24 * 60;
+    uren = Math.round(d / 60 * 100) / 100;
+    if (uren < 1) errs.push("Tussen voeden en piek moet minstens 1 uur zitten.");
+  }
+  msg.classList.toggle("hide", errs.length === 0); msg.innerHTML = errs.join("<br>"); done.textContent = "";
+  if (errs.length) return;
+  const verwacht = peakHours(meel / oud, temp);
+  try {
+    await putFb({ id: Date.now(), date: Date.now(), module: "starter-meting", rating: null, reason: "",
+      actual: uren, inputs: { oud, meel, water, temp }, result: { verwacht: Math.round(verwacht * 100) / 100, factor: Math.round(uren / verwacht * 1000) / 1000 } });
+  } catch (e) { alert("Opslaan mislukt: " + e.message); return; }
+  document.getElementById("m_fed").value = ""; document.getElementById("m_peak").value = "";
+  done.textContent = "Meting opgeslagen: piek na " + fmtH(uren) + " uur, de standaard schat " + fmtH(verwacht) + " uur.";
+  renderMeting();
+};
+renderMeting();
 
 /* ---------- Back-up (plan backup-en-delen, F0) ---------- */
 // Eén JSON-bestand met alle bakken (foto's als data-URL) en alle feedback.
@@ -1340,7 +1423,7 @@ document.getElementById("bk-file").addEventListener("change", async ev => {
       newFb.forEach(x => t.objectStore("feedback").put(x));
       t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error("afgebroken"));
     });
-    await renderLog(); await renderFeedback();
+    await renderLog(); await renderFeedback(); renderMeting();
     renderBackupInfo("Teruggezet: " + newLog.length + " bak(ken) toegevoegd, " + (log.length - newLog.length) + " stonden er al; " + newFb.length + " feedbackregel(s) toegevoegd.");
   } catch (e) { alert("Terugzetten mislukt: " + e.message); }
 });
