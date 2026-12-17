@@ -148,3 +148,4 @@
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.
+- Feedbackknop onder elke tab (Rekenen, Starter, Logboek, Tips) waarmee gebruikers Noud een bericht sturen. Gevraagd door Noud op 2026-12-17; opties: mail naar zijn adres (werkt voor iedereen, adres wordt openbaar) of een GitHub-melding (vraagt een GitHub-account). Mail rechtstreeks naar GitHub bestaat niet. Noud: "laat feedback voor nu even zitten"; geparkeerd, nog geen keuze.

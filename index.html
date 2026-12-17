@@ -295,6 +295,10 @@
   <div class="card">
     <h2>Zo voed je hem</h2>
     <div id="s_warn" class="warn hide"></div>
+    <div id="s_afstem" class="hint hide" style="margin:0 0 10px;padding:8px 10px;border:2px dashed var(--line);border-radius:10px">
+      <div id="s_afstem_txt"></div>
+      <label style="display:flex;align-items:center;gap:8px;margin:6px 0 0;font-weight:700"><input type="checkbox" id="s_afstem_aan" style="width:auto;margin:0"> Gebruik mijn afstemming</label>
+    </div>
     <div class="hint" style="margin:0">Voedingsverhouding (starter : meel : water)</div>
     <div class="range" id="s_ratio">–</div>
     <table id="s_result"></table>
@@ -970,13 +974,20 @@ document.getElementById("kinds").addEventListener("click", ev => {
 // tijd halveert per 8 °C warmer. Schatting op basis van online tabellen.
 function peakHours(R, temp) { return (5 + 1.3 * (R - 1)) * Math.pow(2, (24 - temp) / 8); }
 
+// Persoonlijke afstemming (plan starter-afstemmen, F1): factor op de standaard piektijd,
+// berekend uit de eigen metingen in renderMeting(); 1 = standaard.
+let meetK = null;   // { K, n } of null zonder metingen
+const AFSTEM_KEY = "stinkbrood-afstemming";
+const afstemAan = () => localStorage.getItem(AFSTEM_KEY) !== "uit";
+const starterK = () => (meetK && afstemAan()) ? meetK.K : 1;
 let lastFeed = null;   // laatst berekende voeding, voor "Neem de hoeveelheden van hierboven over"
 function renderStarter() {
   const G = n("s_amount"), T = n("s_temp"), H = n("s_hours"), h = n("shyd") / 100;
   const warn = document.getElementById("s_warn"), ratio = document.getElementById("s_ratio");
   const res = document.getElementById("s_result"), peak = document.getElementById("s_peak");
   const msgs = [];
-  const f = Math.pow(2, (24 - T) / 8);
+  const K = starterK();
+  const f = Math.pow(2, (24 - T) / 8) * K;
   let R = 1 + (H / f - 5) / 1.3;
   ratio.textContent = "–"; res.innerHTML = ""; peak.textContent = "";
   if (G <= 0 || H <= 0) { warn.classList.add("hide"); return; }
@@ -993,8 +1004,8 @@ function renderStarter() {
     `<tr><td>Meel</td><td>${round(flour)} g</td></tr>` +
     `<tr><td>Water</td><td>${round(water)} g</td></tr>` +
     `<tr class="total"><td>Totaal na voeden</td><td>${round(G)} g</td></tr>`;
-  const exp = peakHours(R, T);
-  peak.textContent = "Verwachte piek bij " + T + " °C: ongeveer " + fmtH(exp) + " uur (afgerond op een voedingsverhouding in halve stappen).";
+  const exp = peakHours(R, T) * K;
+  peak.textContent = "Verwachte piek bij " + T + " °C: ongeveer " + fmtH(exp) + " uur (afgerond op een voedingsverhouding in halve stappen" + (K !== 1 ? ", afgestemd op jouw starter" : "") + ").";
   if (old < 5) msgs.push("Er is maar " + round(old) + " g oude starter nodig: weeg heel precies, of maak meer starter.");
   warn.classList.toggle("hide", msgs.length === 0);
   warn.innerHTML = msgs.join("<br><br>");
@@ -1273,8 +1284,36 @@ document.getElementById("m_fill").onclick = fillMeting;
 document.getElementById("card-meting").addEventListener("toggle", ev => {
   if (ev.target.open && !document.getElementById("m_old").value) fillMeting();
 });
+// Besluit B2: meetkundig gemiddelde van de factor van de laatste 5 metingen, begrensd op 0,4 tot 2,5.
+function berekenK(list) {
+  const ks = [];
+  for (const f of list) {
+    const i = f.inputs || {}, oud = +i.oud, meel = +i.meel, temp = +i.temp, uren = +f.actual;
+    if (!(oud > 0 && meel > 0 && temp >= 10 && temp <= 35 && uren >= 1 && uren <= 48)) continue;
+    ks.push(uren / peakHours(meel / oud, temp));
+    if (ks.length === 5) break;
+  }
+  if (!ks.length) return null;
+  const g = Math.exp(ks.reduce((a, k) => a + Math.log(k), 0) / ks.length);
+  return { K: Math.min(2.5, Math.max(0.4, g)), n: ks.length };
+}
+function renderAfstem() {
+  const box = document.getElementById("s_afstem");
+  box.classList.toggle("hide", !meetK);
+  if (meetK) {
+    const pct = Math.round(Math.abs(1 - meetK.K) * 100);
+    const wat = pct === 0 ? "ongeveer even snel als de standaard" : "ongeveer " + pct + " % " + (meetK.K < 1 ? "minder" : "meer") + " tijd dan de standaard";
+    document.getElementById("s_afstem_txt").innerHTML = "<b>Afgestemd op jouw starter:</b> " + wat + " (" + meetK.n + (meetK.n === 1 ? " meting" : " metingen") + ", zie Mijn starter afstemmen)." + (afstemAan() ? "" : " Staat uit: hieronder staat de standaard.");
+    document.getElementById("s_afstem_aan").checked = afstemAan();
+  }
+}
+document.getElementById("s_afstem_aan").addEventListener("change", ev => {
+  if (ev.target.checked) localStorage.removeItem(AFSTEM_KEY); else localStorage.setItem(AFSTEM_KEY, "uit");
+  renderAfstem(); renderResult();
+});
 async function renderMeting() {
   const list = (await allFb()).filter(f => f.module === "starter-meting");
+  meetK = berekenK(list); renderAfstem(); renderResult();
   document.getElementById("m_list").innerHTML = list.length
     ? "<div class=hint style='margin:0'>Jouw metingen (nieuwste eerst)</div>" + list.map(f => {
         const i = f.inputs || {};
