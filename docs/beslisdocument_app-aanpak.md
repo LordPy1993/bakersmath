@@ -139,6 +139,10 @@
 - **Besluit 2026-12-16 (Noud): melding "Je recept wijkt af van dat in de gids" blijft.** In de review (groep 2) stelde Claude voor deze melding bij Rijstijd bulk weg te halen of slimmer te maken, omdat hij bij de standaardinstelling (30 % volkoren, gids 10 %) altijd verschijnt. Noud: "maakt niet uit". De melding blijft ongewijzigd; dit punt uit groep 2 vervalt.
 - **Herziening 2026-12-16 (Noud): Starter-tab, keukentemperatuur 17 tot 30 °C.** Het veld "Temperatuur tijdens het rijzen van de starter" heet nu "Keukentemperatuur (°C)". Er is een knop voor elke hele graad van 17 tot en met 30 (was 20, 22, 24, 26, 28), het veld zelf heeft 17 als minimum en 30 als maximum, en buiten dat bereik verschijnt een melding. Noud: "keuketemperatuur noemen aub en ik wil daar elk getal tussen 17-30 kunnen invoeren". Kleine afgebakende wijziging, buiten het plan backup-en-delen.
 
+- **Herziening 2026-12-17 (Noud): "erbij" weg in Wat je afweegt.** De regels "Water erbij", "Volkorenmeel erbij" en "Witmeel erbij" heten nu "Water", "Volkorenmeel" en "Witmeel", op Rekenen en in de tabel van een bak in het Logboek. Noud: "'erbij'' mag weg in wat je afweegt". Kleine afgebakende wijziging.
+
+- **Herziening 2026-12-17 (Noud): aanmoediging om op gevoel te bakken.** Bovenaan de kaarten Watertemperatuur en Rijstijd bulk (op Rekenen) staat nu, vetgedrukt: "Ik moedig je aan dit vooral in het begin los te laten, zodat je leert bakken op gevoel." Noud: "zet bovenaan bij het kopje watertemperatuur en rijstijd bulk" deze zin. Kleine afgebakende wijziging.
+
 ## Nog open
 - Of de volledige tabel uit de gids zichtbaar moet zijn (zie besluit 5): beslissing van Noud.
 - Hosting (GitHub Pages / Netlify) en eventuele export/back-up van het logboek.

@@ -202,6 +202,7 @@
   <details class="card tipcard" id="card-water">
     <summary>Watertemperatuur</summary>
     <div class="tbody">
+    <div class="hint" style="margin:0 0 10px"><b>Ik moedig je aan dit vooral in het begin los te laten, zodat je leert bakken op gevoel.</b></div>
     <label for="room">Temperatuur van je keuken (°C)</label>
     <input id="room" type="number" inputmode="decimal" value="20">
     <div class="chips" data-chips="room">
@@ -242,6 +243,7 @@
   <details class="card tipcard" id="card-bulk">
     <summary>Rijstijd bulk <button type="button" class="info" id="info-btn" aria-label="Toon de temperatuurtabel">ⓘ</button></summary>
     <div class="tbody">
+    <div class="hint" style="margin:0 0 10px"><b>Ik moedig je aan dit vooral in het begin los te laten, zodat je leert bakken op gevoel.</b></div>
     <div class="range" id="bulk-range">–</div>
     <div id="bulk-note" class="hint" style="margin:0"></div>
     <div id="bulk-sd" class="hint"><b>Waarom niet de 3 uur uit het stappenplan?</b> De tijd hierboven komt uit een andere gids, met een ander recept: die laat het deeg rijzen tot het verder gegroeid is (zie het percentage hierboven) en telt vanaf het moment dat de starter erin gaat. Het stappenplan in de stijl van Tartine stopt de bulk al bij 20 tot 30 % groei, en het origineel gaat uit van een warme plek (24 tot 27 °C); daarna rijst het deeg nog in het mandje. In een koelere keuken duurt die 3 uur dus vaak langer. Beide zijn richtlijnen: kijk naar de groei van het deeg.</div>
@@ -786,9 +788,9 @@ function renderResult() {
   const r = calculate(readInputs());
   const rows = [
     ["Starter", r.starter],
-    ["Water erbij", r.addWater],
-    ["Volkorenmeel erbij", r.addWg],
-    ["Witmeel erbij", r.addWhite],
+    ["Water", r.addWater],
+    ["Volkorenmeel", r.addWg],
+    ["Witmeel", r.addWhite],
     ["Zout", r.salt],
   ].map(([k, v]) => `<tr><td>${k}</td><td>${shown(v)} g</td></tr>`).join("");
   const subs = [
@@ -1092,9 +1094,9 @@ async function renderLog() {
         ${big}
         <table>
           <tr><td>Starter</td><td>${round(r.starter)} g</td></tr>
-          <tr><td>Water erbij</td><td>${round(r.addWater)} g</td></tr>
-          <tr><td>Volkorenmeel erbij</td><td>${round(r.addWg)} g</td></tr>
-          <tr><td>Witmeel erbij</td><td>${round(r.addWhite)} g</td></tr>
+          <tr><td>Water</td><td>${round(r.addWater)} g</td></tr>
+          <tr><td>Volkorenmeel</td><td>${round(r.addWg)} g</td></tr>
+          <tr><td>Witmeel</td><td>${round(r.addWhite)} g</td></tr>
           <tr><td>Zout</td><td>${round(r.salt)} g</td></tr>
           ${r.waterTemp != null && i.room != null ? `<tr><td>Watertemperatuur</td><td>${Math.round(r.waterTemp)} °C</td></tr>` : ""}
           <tr class="sub"><td>Totaal meel / water</td><td>${round(r.F)} / ${round(r.totalWater)} g</td></tr>
